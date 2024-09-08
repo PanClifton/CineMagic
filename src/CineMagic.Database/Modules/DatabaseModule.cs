@@ -11,7 +11,7 @@ namespace CineMagic.Database.Modules
             builder.Register(ctx =>
             {
                 var configuration = ctx.Resolve<IConfiguration>();
-                var connectionString = configuration["ConfigurationKeys.AresDatabase.ConnectionString"];
+                var connectionString = configuration["database-connection-string"];
                 
 
                 return new ContextConfigurattion(connectionString);

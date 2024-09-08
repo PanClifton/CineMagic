@@ -18,12 +18,7 @@ namespace CineMagic.Api
         {
             services.AddControllers();
             services.AddEndpointsApiExplorer();
-            services.AddSwaggerGen();
-            services.AddDbContext<CineMagicDatabaseContext>(options =>
-            {
-                options.UseMySQL("server=localhost;user=root;password=password;database=cine_magic_database");
-
-            });
+            services.AddSwaggerGen();          
         }
 
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILogger<Startup> logger)

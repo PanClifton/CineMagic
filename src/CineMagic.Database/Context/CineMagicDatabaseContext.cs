@@ -11,12 +11,6 @@ namespace CineMagic.Database.Context
 
         public CineMagicDatabaseContext(DbContextOptions<CineMagicDatabaseContext> options) : base (options)
         {
-        }   
-
-        public CineMagicDatabaseContext() { }
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
-            modelBuilder.ApplyConfigurationsFromAssembly(GetType().Assembly);
-        }
+        }          
     }
 }

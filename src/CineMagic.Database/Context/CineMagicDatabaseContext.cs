@@ -10,6 +10,7 @@ namespace CineMagic.Database.Context
     public class CineMagicDatabaseContext : DbContext
     {
         private readonly ContextConfiguration _contextConfiguration;
+
         public DbSet<Movie> Movies { get; set; }
 
         public CineMagicDatabaseContext(ContextConfiguration configuration)

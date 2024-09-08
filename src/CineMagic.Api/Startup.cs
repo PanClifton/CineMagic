@@ -14,8 +14,7 @@ namespace CineMagic.Api
 
         public void ConfigureServices(IServiceCollection services)
         {
-            services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+            services.AddControllers();            
             services.AddEndpointsApiExplorer();
             services.AddSwaggerGen();
             services.AddDbContext<CineMagicDatabaseContext>();
@@ -23,18 +22,14 @@ namespace CineMagic.Api
 
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILogger<Startup> logger)
         {
-
             app.UseHsts();
-
             app.UseHttpsRedirection();
             app.UseRouting();
-
             app.UseAuthentication();
             app.UseAuthorization();
             app.UseEndpoints(endpoints => { endpoints.MapControllers(); });
             app.UseSwagger();
             app.UseSwaggerUI();
         }
-
     }
 }

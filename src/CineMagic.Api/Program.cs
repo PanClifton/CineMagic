@@ -7,6 +7,7 @@ public static class Program
         var builder = CreateHostBuilder(args);
         builder.Build().Run();
     }
+
     public static IHostBuilder CreateHostBuilder(string[] args) =>
         Host.CreateDefaultBuilder(args)
             .ConfigureWebHostDefaults(webBuilder =>

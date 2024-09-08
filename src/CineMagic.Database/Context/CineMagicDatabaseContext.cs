@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 namespace CineMagic.Database.Context
 {
     public class CineMagicDatabaseContext : DbContext
-    {       
+    {      
 
         public DbSet<Movie> Movies { get; set; }
 

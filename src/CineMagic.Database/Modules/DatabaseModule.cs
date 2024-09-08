@@ -30,9 +30,8 @@ namespace CineMagic.Database.Modules
                 );
 
                 return new CineMagicDatabaseContext(dbContextOptionsBuilder.Options);
-            })
-                //.InstancePerRequest() add migration dont work
-                .InstancePerLifetimeScope();
+            });
+               
 
             builder.Register<DatabaseMigrator>(ctx =>
             {

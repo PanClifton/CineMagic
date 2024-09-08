@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\CineMagic.Database.Entities\CineMagic.Database.Entities.csproj" />
+  </ItemGroup>
+
 </Project>

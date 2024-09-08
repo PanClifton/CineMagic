@@ -1,10 +1,10 @@
 ﻿namespace CineMagic.Database.Configurations
 {
-    public class ContextConfigurattion
+    public class ContextConfiguration
     {
         public string ConnectionString { get; }
 
-        public ContextConfigurattion(string connectionString)
+        public ContextConfiguration(string connectionString)
         {
             ConnectionString = connectionString;
         }

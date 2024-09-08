@@ -1,5 +1,6 @@
 ﻿using Autofac;
 using CineMagic.Database.Configurations;
+using CineMagic.Database.Context;
 using Microsoft.Extensions.Configuration;
 
 namespace CineMagic.Database.Modules
@@ -12,10 +13,16 @@ namespace CineMagic.Database.Modules
             {
                 var configuration = ctx.Resolve<IConfiguration>();
                 var connectionString = configuration["database-connection-string"];
-                
 
-                return new ContextConfigurattion(connectionString);
+                return new ContextConfiguration(connectionString);
+
             }).SingleInstance();
+
+            builder.Register(ctx =>
+            {
+                var contextConfiguration = ctx.Resolve<ContextConfiguration>();
+                return new CineMagicDatabaseContext(contextConfiguration);
+            }).InstancePerRequest();
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using CineMagic.Database.Entities;
+﻿using CineMagic.Database.Configurations;
+using CineMagic.Database.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.VisualBasic;
 using System.Reflection.Metadata;
@@ -8,12 +9,17 @@ namespace CineMagic.Database.Context
 {
     public class CineMagicDatabaseContext : DbContext
     {
+        private readonly ContextConfiguration _contextConfiguration;
         public DbSet<Movie> Movies { get; set; }
-              
+
+        public CineMagicDatabaseContext(ContextConfiguration configuration)
+        {
+            _contextConfiguration = configuration;
+        }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseMySQL("server=localhost;user=root;password=password;database=cine_magic_database");
+            optionsBuilder.UseMySQL(_contextConfiguration.ConnectionString);
         }
     }
 }

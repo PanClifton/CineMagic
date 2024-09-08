@@ -17,8 +17,7 @@ namespace CineMagic.Api
         {
             services.AddControllers();            
             services.AddEndpointsApiExplorer();
-            services.AddSwaggerGen();
-            services.AddDbContext<CineMagicDatabaseContext>();
+            services.AddSwaggerGen();     
         }
 
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILogger<Startup> logger)
@@ -30,8 +29,7 @@ namespace CineMagic.Api
             app.UseAuthorization();
             app.UseEndpoints(endpoints => { endpoints.MapControllers(); });
             app.UseSwagger();
-            app.UseSwaggerUI();
-            app.PrepareDatabase();
+            app.UseSwaggerUI();         
         }
     }
 }

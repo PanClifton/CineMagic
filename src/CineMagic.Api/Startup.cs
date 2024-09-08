@@ -1,4 +1,5 @@
-﻿using CineMagic.Database.Context;
+﻿using CineMagic.Api.Extensions;
+using CineMagic.Database.Context;
 using Microsoft.AspNetCore.Builder;
 
 namespace CineMagic.Api
@@ -22,7 +23,7 @@ namespace CineMagic.Api
 
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILogger<Startup> logger)
         {
-            app.UseHsts();
+            app.UseHsts();            
             app.UseHttpsRedirection();
             app.UseRouting();
             app.UseAuthentication();
@@ -30,6 +31,7 @@ namespace CineMagic.Api
             app.UseEndpoints(endpoints => { endpoints.MapControllers(); });
             app.UseSwagger();
             app.UseSwaggerUI();
+            app.PrepareDatabase();
         }
     }
 }

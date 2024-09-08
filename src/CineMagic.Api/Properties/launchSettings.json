@@ -9,6 +9,15 @@
     }
   },
   "profiles": {
+    "Api": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "index.html",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:5201"
+    },
     "http": {
       "commandName": "Project",
       "dotnetRunMessages": true,

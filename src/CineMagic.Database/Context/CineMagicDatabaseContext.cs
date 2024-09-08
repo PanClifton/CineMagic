@@ -13,7 +13,7 @@ namespace CineMagic.Database.Context
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseMySQL("server=localhost;database=library;user=user;password=password");
+            optionsBuilder.UseMySQL("server=localhost;user=root;password=password;database=cine_magic_database");
         }
     }
 }

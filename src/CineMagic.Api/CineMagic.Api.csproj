@@ -14,4 +14,8 @@
     <Folder Include="Controllers\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\CineMagic.Database\CineMagic.Database.csproj" />
+  </ItemGroup>
+
 </Project>

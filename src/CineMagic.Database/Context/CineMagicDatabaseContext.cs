@@ -9,10 +9,7 @@ namespace CineMagic.Database.Context
     public class CineMagicDatabaseContext : DbContext
     {
         public DbSet<Movie> Movies { get; set; }
-
-        public CineMagicDatabaseContext(DbContextOptions<CineMagicDatabaseContext> options) : base(options)
-        {
-        }
+              
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

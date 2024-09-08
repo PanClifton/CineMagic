@@ -2,6 +2,7 @@
 using CineMagic.Database.Configurations;
 using CineMagic.Database.Context;
 using CineMagic.Database.Migrator;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 
 namespace CineMagic.Database.Modules
@@ -22,13 +23,26 @@ namespace CineMagic.Database.Modules
             builder.Register(ctx =>
             {
                 var contextConfiguration = ctx.Resolve<ContextConfiguration>();
-                return new CineMagicDatabaseContext(contextConfiguration);
-            }).InstancePerRequest();
+
+                var dbContextOptionsBuilder = new DbContextOptionsBuilder<CineMagicDatabaseContext>();
+                dbContextOptionsBuilder.UseMySQL(
+                    contextConfiguration.ConnectionString
+                );
+
+                return new CineMagicDatabaseContext(dbContextOptionsBuilder.Options);
+            })
+                //.InstancePerRequest() add migration dont work
+                .InstancePerLifetimeScope();
 
             builder.Register<DatabaseMigrator>(ctx =>
             {
                 var contextConfiguration = ctx.Resolve<ContextConfiguration>();
-                return new DatabaseMigrator(new CineMagicDatabaseContext(contextConfiguration));
+
+                var dbContextOptionsBuilder = new DbContextOptionsBuilder<CineMagicDatabaseContext>();
+                dbContextOptionsBuilder.UseMySQL(
+                    contextConfiguration.ConnectionString
+                );
+                return new DatabaseMigrator(new CineMagicDatabaseContext(dbContextOptionsBuilder.Options));
             }).As<IStartable>();
         }
     }

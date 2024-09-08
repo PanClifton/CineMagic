@@ -16,8 +16,7 @@ namespace CineMagic.Api.Extensions
             {
                 var dbContext = serviceScope
                    .ServiceProvider
-                   .GetRequiredService<CineMagicDatabaseContext>();
-              
+                   .GetRequiredService<CineMagicDatabaseContext>();             
 
                 dbContext.Database.Migrate();
             }

@@ -1,0 +1,15 @@
+version: '3'
+services:
+ db:
+   image: mysql:latest
+   container_name: cine_magic_database
+   ports:
+     - "3306:3306"
+   restart: on-failure
+   environment:
+     - MYSQL_ROOT_PASSWORD=password
+     - MYSQL_DATABASE=cine_magic_database
+   healthcheck:
+      test: [CMD, mysqladmin, ping]
+      interval: 1s
+      retries: 60

@@ -1,0 +1,1 @@
+cd  /mnt/c/repos/CineMagic/CineMagic/src

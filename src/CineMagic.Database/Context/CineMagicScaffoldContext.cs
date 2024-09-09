@@ -4,13 +4,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CineMagic.Database.Context
 {
-    public class CineMagicDatabaseContext : DbContext
-    {      
+    public class CineMagicScaffoldContext : DbContext
+    {
 
         public DbSet<Movie> Movies { get; set; }
 
-        public CineMagicDatabaseContext(DbContextOptions<CineMagicDatabaseContext> options) : base (options)
+        public CineMagicScaffoldContext(DbContextOptions<CineMagicScaffoldContext> options) : base(options)
         {
-        }          
+        }
     }
 }

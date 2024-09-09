@@ -24,12 +24,12 @@ namespace CineMagic.Database.Modules
             {
                 var contextConfiguration = ctx.Resolve<ContextConfiguration>();
 
-                var dbContextOptionsBuilder = new DbContextOptionsBuilder<CineMagicDatabaseContext>();
+                var dbContextOptionsBuilder = new DbContextOptionsBuilder<CineMagicScaffoldContext>();
                 dbContextOptionsBuilder.UseMySQL(
                     contextConfiguration.ConnectionString
                 );
 
-                return new CineMagicDatabaseContext(dbContextOptionsBuilder.Options);
+                return new CineMagicScaffoldContext(dbContextOptionsBuilder.Options);
             });
                
 
@@ -37,11 +37,11 @@ namespace CineMagic.Database.Modules
             {
                 var contextConfiguration = ctx.Resolve<ContextConfiguration>();
 
-                var dbContextOptionsBuilder = new DbContextOptionsBuilder<CineMagicDatabaseContext>();
+                var dbContextOptionsBuilder = new DbContextOptionsBuilder<CineMagicScaffoldContext>();
                 dbContextOptionsBuilder.UseMySQL(
                     contextConfiguration.ConnectionString
                 );
-                return new DatabaseMigrator(new CineMagicDatabaseContext(dbContextOptionsBuilder.Options));
+                return new DatabaseMigrator(new CineMagicScaffoldContext(dbContextOptionsBuilder.Options));
             }).As<IStartable>();
         }
     }

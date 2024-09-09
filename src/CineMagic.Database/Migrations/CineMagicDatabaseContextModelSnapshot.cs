@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace CineMagic.Database.Migrations
 {
-    [DbContext(typeof(CineMagicDatabaseContext))]
+    [DbContext(typeof(CineMagicScaffoldContext))]
     partial class CineMagicDatabaseContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)

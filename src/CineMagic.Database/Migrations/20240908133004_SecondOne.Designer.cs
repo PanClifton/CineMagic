@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace CineMagic.Database.Migrations
 {
-    [DbContext(typeof(CineMagicDatabaseContext))]
+    [DbContext(typeof(CineMagicScaffoldContext))]
     [Migration("20240908133004_SecondOne")]
     partial class SecondOne
     {

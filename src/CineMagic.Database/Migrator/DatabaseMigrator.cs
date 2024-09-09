@@ -6,9 +6,9 @@ namespace CineMagic.Database.Migrator
 {
     public class DatabaseMigrator : IStartable
     {
-        private readonly CineMagicDatabaseContext _context;
+        private readonly CineMagicScaffoldContext _context;
 
-        public DatabaseMigrator(CineMagicDatabaseContext context)
+        public DatabaseMigrator(CineMagicScaffoldContext context)
         {
             _context = context;
         }

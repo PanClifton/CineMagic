@@ -7,6 +7,7 @@ namespace CineMagic.Database.Context
     public class CineMagicScaffoldContext : DbContext
     {
         private readonly ContextConfiguration _contextConfiguration;
+
         public DbSet<MovieEntity> Movies { get; set; }
 
         public CineMagicScaffoldContext(ContextConfiguration configuration)

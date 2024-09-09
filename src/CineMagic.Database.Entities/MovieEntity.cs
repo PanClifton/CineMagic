@@ -10,5 +10,7 @@ namespace CineMagic.Database.Entities
         public string Description { get; set; }
 
         public string Year { get; set; }
+
+        public string Genre { get; set; }
     }
 }

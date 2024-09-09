@@ -20,29 +20,9 @@ namespace CineMagic.Database.Modules
 
             }).SingleInstance();
 
-            builder.Register(ctx =>
-            {
-                var contextConfiguration = ctx.Resolve<ContextConfiguration>();
+            builder.RegisterType<CineMagicScaffoldContext>().AsSelf();
 
-                var dbContextOptionsBuilder = new DbContextOptionsBuilder<CineMagicScaffoldContext>();
-                dbContextOptionsBuilder.UseMySQL(
-                    contextConfiguration.ConnectionString
-                );
-
-                return new CineMagicScaffoldContext(dbContextOptionsBuilder.Options);
-            });
-               
-
-            builder.Register<DatabaseMigrator>(ctx =>
-            {
-                var contextConfiguration = ctx.Resolve<ContextConfiguration>();
-
-                var dbContextOptionsBuilder = new DbContextOptionsBuilder<CineMagicScaffoldContext>();
-                dbContextOptionsBuilder.UseMySQL(
-                    contextConfiguration.ConnectionString
-                );
-                return new DatabaseMigrator(new CineMagicScaffoldContext(dbContextOptionsBuilder.Options));
-            }).As<IStartable>();
+            builder.RegisterType<DatabaseMigrator>().As<IStartable>();
         }
     }
 }

@@ -7,8 +7,10 @@ services:
      - "3306:3306"
    restart: on-failure
    environment:
-     - MYSQL_ROOT_PASSWORD=password
+     - MYSQL_ROOT_PASSWORD=password 
      - MYSQL_DATABASE=cine_magic_database
+   volumes:
+      - ./mysql-init:/docker-entrypoint-initdb.d     
    healthcheck:
       test: [CMD, mysqladmin, ping]
       interval: 1s

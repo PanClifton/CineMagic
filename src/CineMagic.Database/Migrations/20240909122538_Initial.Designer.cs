@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CineMagic.Database.Migrations
 {
     [DbContext(typeof(CineMagicScaffoldContext))]
-    [Migration("20240909122142_Initial")]
+    [Migration("20240909122538_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -22,7 +22,7 @@ namespace CineMagic.Database.Migrations
                 .HasAnnotation("ProductVersion", "8.0.8")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
-            modelBuilder.Entity("CineMagic.Database.Entities.Movie", b =>
+            modelBuilder.Entity("CineMagic.Database.Entities.MovieEntity", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -42,7 +42,7 @@ namespace CineMagic.Database.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Movies");
+                    b.ToTable("Movie");
                 });
 #pragma warning restore 612, 618
         }

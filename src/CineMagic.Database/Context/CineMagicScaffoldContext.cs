@@ -5,7 +5,7 @@ namespace CineMagic.Database.Context
 {
     public class CineMagicScaffoldContext : DbContext
     {
-        public DbSet<Movie> Movies { get; set; }
+        public DbSet<MovieEntity> Movies { get; set; }
 
         public CineMagicScaffoldContext(DbContextOptions<CineMagicScaffoldContext> options) : base(options)
         {

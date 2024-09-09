@@ -22,9 +22,7 @@ namespace CineMagic.Api
         }
 
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILogger<Startup> logger)
-        {
-            app.UseHsts();
-            app.UseHttpsRedirection();
+        {      
             app.UseRouting();
             app.UseAuthentication();
             app.UseAuthorization();

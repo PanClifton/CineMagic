@@ -14,9 +14,10 @@ namespace CineMagic.Database.Modules
             builder.Register(ctx =>
             {
                 var configuration = ctx.Resolve<IConfiguration>();
-                var connectionString = configuration["database-connection-string"];
+                var rootConnectionString = configuration["Database:ConnectionStrings:root-user"];
+                var readWriteConnectionString = configuration["Database:ConnectionStrings:read-write-user"];
 
-                return new ContextConfiguration(connectionString);
+                return new ContextConfiguration(rootConnectionString, readWriteConnectionString);
 
             }).SingleInstance();
 

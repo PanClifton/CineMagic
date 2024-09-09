@@ -19,7 +19,7 @@ namespace CineMagic.Database.Context
             if (!optionsBuilder.IsConfigured)
             {
                 optionsBuilder.UseMySQL(
-                    _contextConfiguration.ConnectionString
+                    _contextConfiguration.RootUserConnectionString
                 );
             }
         }

@@ -2,11 +2,13 @@
 {
     public class ContextConfiguration
     {
-        public string ConnectionString { get; }
+        public string RootUserConnectionString { get; }
+        public string ReadWriteUserConnectionString { get; }
 
-        public ContextConfiguration(string connectionString)
+        public ContextConfiguration(string rootUserconnectionString, string readWriteUserConnectionString)
         {
-            ConnectionString = connectionString;
+            RootUserConnectionString = rootUserconnectionString;
+            ReadWriteUserConnectionString = readWriteUserConnectionString;
         }
     }
 }

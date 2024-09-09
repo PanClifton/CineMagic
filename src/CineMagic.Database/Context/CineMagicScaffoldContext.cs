@@ -12,7 +12,7 @@ namespace CineMagic.Database.Context
 
         public CineMagicScaffoldContext(ContextConfiguration configuration)
         {
-            _contextConfiguration = configuration;
+            _contextConfiguration = configuration;          
         }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

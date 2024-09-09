@@ -1,9 +1,4 @@
-﻿using CineMagic.Api.Extensions;
-using CineMagic.Database.Context;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.EntityFrameworkCore;
-
-namespace CineMagic.Api
+﻿namespace CineMagic.Api
 {
     public class Startup
     {

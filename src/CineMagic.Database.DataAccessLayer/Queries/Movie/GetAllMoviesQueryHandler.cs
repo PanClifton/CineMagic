@@ -1,5 +1,5 @@
 ﻿
-namespace CineMagic.Database.DataAccessLayer.Handlers.Movie
+namespace CineMagic.Database.DataAccessLayer.Queries.Movie
 {
     internal class GetAllMoviesQueryHandler
     {

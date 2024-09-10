@@ -1,22 +1,28 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Autofac;
 using CineMagic.Database.Modules;
+using CineMagic.Database.Repository;
+using CineMagic.Database.Entities;
+using CineMagic.Database.Context;
 
 namespace CineMagic.Integration.Tests.Database
 {
     public class DatabaseIntegrationTestFixture
     {
-        public IContainer Container { get; }
+        public IRepository<MovieEntity> MovieRepository { get; }
+        public CineMagicContext DatabaseContext { get; }
 
         public DatabaseIntegrationTestFixture()
         {
-            Container = CreateAutofacContainerBuilder();
+            var _container = CreateAutofacContainerBuilder();
+            MovieRepository = _container.Resolve<IRepository<MovieEntity>>();
+            DatabaseContext = _container.Resolve<CineMagicContext>();
         }
 
         private static IContainer CreateAutofacContainerBuilder()
         {
             var configuration = new ConfigurationBuilder()
-                          .AddUserSecrets<DatabaseIntegrationTestFixture>()                        
+                          .AddUserSecrets<DatabaseIntegrationTestFixture>()
                           .Build();
 
             var builder = new ContainerBuilder();
@@ -24,11 +30,6 @@ namespace CineMagic.Integration.Tests.Database
 
             builder.RegisterModule(new DatabaseModule());
             return builder.Build();
-        }
-
-        public override bool Equals(object? obj)
-        {
-            return obj is DatabaseIntegrationTestFixture fixture;
-        }
+        }       
     }
 }

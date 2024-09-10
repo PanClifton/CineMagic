@@ -21,7 +21,7 @@ namespace CineMagic.Database.Modules
 
             }).SingleInstance();
 
-            builder.RegisterType<CineMagicContext>().AsSelf().InstancePerRequest();
+            builder.RegisterType<CineMagicContext>().AsSelf();//.InstancePerRequest();
             builder.RegisterType<CineMagicScaffoldContext>().AsSelf();            
             builder.RegisterGeneric(typeof(Repository<>)).As(typeof(IRepository<>));
 

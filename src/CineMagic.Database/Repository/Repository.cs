@@ -8,12 +8,10 @@ namespace CineMagic.Database.Repository
     public class Repository<TEntity> : IRepository<TEntity> where TEntity : Entity
     {
         private DbSet<TEntity> _entities { get; }
-        private readonly CineMagicContext _context;
 
         public Repository(CineMagicContext context)
         {
-            _context = context;
-            _entities = _context.Set<TEntity>();
+            _entities = context.Set<TEntity>();
         }
 
         public async Task DeletetAsync(TEntity entity, CancellationToken cancellationToken)
@@ -33,7 +31,7 @@ namespace CineMagic.Database.Repository
 
         public async Task InsertAsync(TEntity entity, CancellationToken cancellationToken)
         {
-            await _entities.AddAsync(entity);
+            var test = await _entities.AddAsync(entity);
         }
 
         public Task UpdateAsync(TEntity entity, CancellationToken cancellationToken)

@@ -3,13 +3,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CineMagic.Database.Context
 {
-    public class CineMagicContext : DbContext
+    public class CineMagicContext : CineMagicScaffoldContext
     {
-        private readonly ContextConfiguration _contextConfiguration;     
+        private readonly ContextConfiguration _contextConfiguration;
 
-        public CineMagicContext(ContextConfiguration configuration)
+        public CineMagicContext(ContextConfiguration configuration) : base(configuration)
         {
-            _contextConfiguration = configuration;          
+            _contextConfiguration = configuration;
         }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -17,7 +17,7 @@ namespace CineMagic.Database.Context
             if (!optionsBuilder.IsConfigured)
             {
                 optionsBuilder.UseMySQL(
-                    _contextConfiguration.ReadWriteUserConnectionString
+                    _contextConfiguration.RootUserConnectionString
                 );
             }
         }

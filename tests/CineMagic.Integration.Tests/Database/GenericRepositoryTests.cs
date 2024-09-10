@@ -1,5 +1,6 @@
 ﻿using Autofac;
 using CineMagic.Database.Context;
+using CineMagic.Database.Entities;
 
 namespace CineMagic.Integration.Tests.Database
 {
@@ -12,9 +13,19 @@ namespace CineMagic.Integration.Tests.Database
         }
 
         [Fact]
-        public void Test()
+        public async Task Test()
         {
-            var context = _fixture.Container.Resolve<CineMagicScaffoldContext>();
+            var movie = new MovieEntity()
+            {
+                Title = "title",
+                Genre = "test",
+                Description = "description",
+                Year = "1983"
+            };
+
+            //await _fixture.MovieRepository.InsertAsync(movie, CancellationToken.None);
+            await _fixture.DatabaseContext.Movies.AddAsync(movie, CancellationToken.None);
+            await _fixture.DatabaseContext.SaveChangesAsync();
         }
     }
 }

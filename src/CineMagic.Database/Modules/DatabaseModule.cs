@@ -2,7 +2,6 @@
 using CineMagic.Database.Configurations;
 using CineMagic.Database.Context;
 using CineMagic.Database.Migrator;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 
 namespace CineMagic.Database.Modules

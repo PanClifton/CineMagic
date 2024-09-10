@@ -2,6 +2,7 @@
 using CineMagic.Database.Configurations;
 using CineMagic.Database.Context;
 using CineMagic.Database.Migrator;
+using CineMagic.Database.Repository;
 using Microsoft.Extensions.Configuration;
 
 namespace CineMagic.Database.Modules
@@ -21,7 +22,8 @@ namespace CineMagic.Database.Modules
             }).SingleInstance();
 
             builder.RegisterType<CineMagicContext>().AsSelf().InstancePerRequest();
-            builder.RegisterType<CineMagicScaffoldContext>().AsSelf();
+            builder.RegisterType<CineMagicScaffoldContext>().AsSelf();            
+            builder.RegisterGeneric(typeof(Repository<>)).As(typeof(IRepository<>));
 
             builder.RegisterType<DatabaseMigrator>().As<IStartable>();
         }

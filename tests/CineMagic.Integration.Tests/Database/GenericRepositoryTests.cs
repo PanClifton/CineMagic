@@ -17,13 +17,14 @@ namespace CineMagic.Integration.Tests.Database
         {
             var movie = new MovieEntity()
             {
-                Title = "title",
+                Title = "tototo",
                 Genre = "test",
                 Description = "description",
-                Year = "1983"
+                Year = "1983",
+                Rating = 4
             };
                        
-            await _fixture.DatabaseContext.Movies.AddAsync(movie, CancellationToken.None);
+            await _fixture.MovieRepository.InsertAsync(movie, CancellationToken.None);
             await _fixture.DatabaseContext.SaveChangesAsync();
         }
     }

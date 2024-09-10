@@ -22,8 +22,7 @@ namespace CineMagic.Integration.Tests.Database
                 Description = "description",
                 Year = "1983"
             };
-
-            //await _fixture.MovieRepository.InsertAsync(movie, CancellationToken.None);
+                       
             await _fixture.DatabaseContext.Movies.AddAsync(movie, CancellationToken.None);
             await _fixture.DatabaseContext.SaveChangesAsync();
         }

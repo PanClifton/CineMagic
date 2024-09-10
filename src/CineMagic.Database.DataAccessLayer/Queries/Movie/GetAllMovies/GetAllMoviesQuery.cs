@@ -1,3 +1,6 @@
-﻿namespace CineMagic.Database.DataAccessLayer.Queries.Movie;
+﻿using CineMagic.Database.Entities;
+using MediatR;
 
-public sealed record GetAllMoviesQuery();
+namespace CineMagic.Database.DataAccessLayer.Queries.Movie;
+
+public sealed record GetAllMoviesQuery() : IRequest<IEnumerable<MovieEntity>>;

@@ -3,7 +3,9 @@
 namespace CineMagic.Models.Error
 {
     public class Cinerror : IError
-    { 
+    {
+        public static readonly string CinerrorCodeKey = nameof(CinerrorCodeKey);
+
         public List<IError> Reasons { get; }
 
         public string Message { get; }

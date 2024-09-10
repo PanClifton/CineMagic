@@ -1,27 +1,26 @@
 ﻿namespace CineMagic.Models.Error.Builder
 {
-    public class CinerrorBuilder : ICinerrorBuilder, IWithMetadataBuilder
+    public class CinerrorBuilder : ICinerrorBuilder, IWithCinerrorCodeBuilder, ICompleteBuild
     {
         private string _message = string.Empty;
 
-        public Dictionary<string, object> _metadata = new();
+        private readonly Dictionary<string, object> _metadata = new();
 
-        public IWithMetadataBuilder WithErrorMessage(string message)
+        public IWithCinerrorCodeBuilder WithErrorMessage(string message)
         {
             _message = message;
            return this;
         }
 
-        public IWithMetadataBuilder WithMatdata(string key, object metadata)
+        public ICompleteBuild WithCinerrorCode(CinerrorCode metadata)
         {
-            _metadata.Add(key, metadata);
+            _metadata.Add(Cinerror.CinerrorCodeKey, metadata);
             return this;
         }
 
         public Cinerror Build()
         {
             return new Cinerror(_message, _metadata);
-        }
-    }
-  
+        }       
+    }  
 }

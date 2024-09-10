@@ -2,12 +2,16 @@
 {
     public interface ICinerrorBuilder
     {
-        IWithMetadataBuilder WithErrorMessage(string message);
+        IWithCinerrorCodeBuilder WithErrorMessage(string message);
     }
 
-    public interface IWithMetadataBuilder
+    public interface IWithCinerrorCodeBuilder
     {
-        IWithMetadataBuilder WithMatdata(string key, object metadata);
+        ICompleteBuild WithCinerrorCode(CinerrorCode metadata);       
+    }
+
+    public interface ICompleteBuild
+    {
         Cinerror Build();
     }
 }

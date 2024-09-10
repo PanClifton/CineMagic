@@ -9,7 +9,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{67DA7938-6
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CineMagic.Api", "src\CineMagic.Api\CineMagic.Api.csproj", "{EA60C940-2EB9-4456-88B1-9E51A32C8812}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Data", "Data", "{1F69ED74-B12A-4815-8CA4-3BA713A146EE}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "01 - Data", "01 - Data", "{1F69ED74-B12A-4815-8CA4-3BA713A146EE}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CineMagic.Database.Entities", "src\CineMagic.Database.Entities\CineMagic.Database.Entities.csproj", "{CBA4AABE-0342-4545-AD15-A50C49BEBD27}"
 EndProject

@@ -19,6 +19,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMagic.Integration.Tests
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMagic.Database.DataAccessLayer", "src\CineMagic.Database.DataAccessLayer\CineMagic.Database.DataAccessLayer.csproj", "{7D293D0A-1AE1-41B6-AB07-F9DA44B1F44A}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "02 - Model", "02 - Model", "{25F36FCE-F633-4F05-8CCE-3439A182208A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMagic.Models.DataTransferObjects", "src\CineMagic.Models.DataTransferObjects\CineMagic.Models.DataTransferObjects.csproj", "{9DAF6289-5627-4B37-AC2D-AEAE1E2B10C7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -45,6 +49,10 @@ Global
 		{7D293D0A-1AE1-41B6-AB07-F9DA44B1F44A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7D293D0A-1AE1-41B6-AB07-F9DA44B1F44A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7D293D0A-1AE1-41B6-AB07-F9DA44B1F44A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9DAF6289-5627-4B37-AC2D-AEAE1E2B10C7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9DAF6289-5627-4B37-AC2D-AEAE1E2B10C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9DAF6289-5627-4B37-AC2D-AEAE1E2B10C7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9DAF6289-5627-4B37-AC2D-AEAE1E2B10C7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -56,6 +64,8 @@ Global
 		{F89E649E-5DAB-47F2-8AFB-6275809EAC81} = {1F69ED74-B12A-4815-8CA4-3BA713A146EE}
 		{49F558ED-E304-4B07-A7E8-8567B33E1DFE} = {67DA7938-6B0A-48C5-8B40-474DBDF29B1B}
 		{7D293D0A-1AE1-41B6-AB07-F9DA44B1F44A} = {1F69ED74-B12A-4815-8CA4-3BA713A146EE}
+		{25F36FCE-F633-4F05-8CCE-3439A182208A} = {D084FBBD-E0FA-46C9-B3E3-F496D99E7FCE}
+		{9DAF6289-5627-4B37-AC2D-AEAE1E2B10C7} = {25F36FCE-F633-4F05-8CCE-3439A182208A}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {6F5EF5D4-C821-4EEE-82B4-46F94C246379}

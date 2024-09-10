@@ -29,6 +29,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CineMagic.Api.Application",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMagic.Models.Error", "src\CineMagic.Models.Error\CineMagic.Models.Error.csproj", "{CB32E855-8946-4A0B-B602-20EF1E95D7E9}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMagic.Models.Error.Tests", "tests\CineMagic.Models.Error.Tests\CineMagic.Models.Error.Tests.csproj", "{20F28E62-02D6-47A6-94E6-3E24BF17682E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -67,6 +69,10 @@ Global
 		{CB32E855-8946-4A0B-B602-20EF1E95D7E9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CB32E855-8946-4A0B-B602-20EF1E95D7E9}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CB32E855-8946-4A0B-B602-20EF1E95D7E9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{20F28E62-02D6-47A6-94E6-3E24BF17682E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{20F28E62-02D6-47A6-94E6-3E24BF17682E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{20F28E62-02D6-47A6-94E6-3E24BF17682E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{20F28E62-02D6-47A6-94E6-3E24BF17682E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -83,6 +89,7 @@ Global
 		{DCF0F889-F173-4E12-9CFC-DA1BA1D58C19} = {D084FBBD-E0FA-46C9-B3E3-F496D99E7FCE}
 		{F47440F2-C8F7-42B1-8BC8-D04D41CEAA3D} = {DCF0F889-F173-4E12-9CFC-DA1BA1D58C19}
 		{CB32E855-8946-4A0B-B602-20EF1E95D7E9} = {25F36FCE-F633-4F05-8CCE-3439A182208A}
+		{20F28E62-02D6-47A6-94E6-3E24BF17682E} = {67DA7938-6B0A-48C5-8B40-474DBDF29B1B}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {6F5EF5D4-C821-4EEE-82B4-46F94C246379}

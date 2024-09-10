@@ -1,6 +1,7 @@
 ﻿using Autofac;
 using CineMagic.Database.Context;
 using CineMagic.Database.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace CineMagic.Integration.Tests.Database
 {
@@ -23,9 +24,19 @@ namespace CineMagic.Integration.Tests.Database
                 Year = "1983",
                 Rating = 4
             };
-                       
+
             await _fixture.MovieRepository.InsertAsync(movie, CancellationToken.None);
             await _fixture.DatabaseContext.SaveChangesAsync();
+
+
+        }
+
+        [Fact]
+        public async Task Get()
+        {
+            var movies = await _fixture.MovieRepository.GetByAsync(x => x.Title == "tototo", CancellationToken.None).ToListAsync();
+
+          
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 
+
 namespace CineMagic.Database.Entities
 {
     [Table("Movie")]

@@ -2,6 +2,7 @@
 using CineMagic.Database.Context;
 using CineMagic.Database.Entities;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace CineMagic.Database.Repository
 {
@@ -19,14 +20,14 @@ namespace CineMagic.Database.Repository
             throw new NotImplementedException();
         }
 
-        public IQueryable<TEntity> GetByAsync(Func<TEntity, bool> predicate, CancellationToken cancellationToken)
+        public IQueryable<TEntity> GetByAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken cancellationToken)
         {
-            return _entities.Where(predicate).AsQueryable();
+            return _entities.Where(predicate);
         }
 
         public Task<TEntity> GetByIdAsync(Guid Id, CancellationToken cancellationToken)
         {
-            throw new NotImplementedException();
+            return _entities.FirstAsync(x => x.Id == Id);
         }
 
         public async Task InsertAsync(TEntity entity, CancellationToken cancellationToken)

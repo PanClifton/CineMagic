@@ -1,12 +1,13 @@
-﻿using MediatR;
+﻿using FluentResults;
+using MediatR;
 
 namespace CineMagic.Database.DataAccessLayer.Commands.Movies.UpdateDirectors
 {
-    public class UpdateDirectorsCommandHandler : IRequestHandler<UpdateDirectorsCommand>
+    public class UpdateDirectorsCommandHandler : IRequestHandler<UpdateDirectorsCommand, Result>
     {
-        public Task Handle(UpdateDirectorsCommand request, CancellationToken cancellationToken)
-        {
-            throw new NotImplementedException();
+        public async Task<Result> Handle(UpdateDirectorsCommand request, CancellationToken cancellationToken)
+        {            
+            return Result.Ok();
         }
     }
 }

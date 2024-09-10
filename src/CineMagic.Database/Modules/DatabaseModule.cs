@@ -20,6 +20,7 @@ namespace CineMagic.Database.Modules
 
             }).SingleInstance();
 
+            builder.RegisterType<CineMagicContext>().AsSelf().InstancePerRequest();
             builder.RegisterType<CineMagicScaffoldContext>().AsSelf();
 
             builder.RegisterType<DatabaseMigrator>().As<IStartable>();

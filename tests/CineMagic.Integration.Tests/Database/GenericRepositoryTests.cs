@@ -26,7 +26,7 @@ namespace CineMagic.Integration.Tests.Database
             };
 
             await _fixture.MovieRepository.InsertAsync(movie, CancellationToken.None);
-            await _fixture.DatabaseContext.SaveChangesAsync();
+            await _fixture.UnitOfWork.SaveChangesAsync(CancellationToken.None);
 
 
         }

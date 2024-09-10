@@ -10,9 +10,9 @@ namespace CineMagic.Models.Error
 
         public Dictionary<string, object> Metadata { get; }
 
-        internal Cinerror(List<IError> reasons, string message, Dictionary<string, object> metadata)
+        internal Cinerror(string message, Dictionary<string, object> metadata)
         {
-            Reasons = reasons;
+            Reasons = new List<IError>();
             Message = message;
             Metadata = metadata;
         }

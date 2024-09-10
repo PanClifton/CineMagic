@@ -11,4 +11,8 @@
     <PackageReference Include="MediatR.Extensions.Autofac.DependencyInjection" Version="12.1.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\CineMagic.Models.DataTransferObjects\CineMagic.Models.DataTransferObjects.csproj" />
+  </ItemGroup>
+
 </Project>

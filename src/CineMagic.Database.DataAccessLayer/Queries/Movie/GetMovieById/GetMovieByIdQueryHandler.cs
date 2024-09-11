@@ -17,7 +17,7 @@ namespace CineMagic.Database.DataAccessLayer.Queries.Movie.GetMovieById
 
         public async Task<Result<MovieEntity>> Handle(GetMovieByIdQuery request, CancellationToken cancellationToken)
         {
-            var movies = await _movieRepository.GetByIdAsync(request.movieId, cancellationToken);
+            var movies = await _movieRepository.GetByIdAsync(request.MovieId, cancellationToken);
             return Result.Ok(movies);
         }
     }

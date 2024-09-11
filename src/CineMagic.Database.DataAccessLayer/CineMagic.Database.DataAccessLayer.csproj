@@ -14,6 +14,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CineMagic.Database.Entities\CineMagic.Database.Entities.csproj" />
+    <ProjectReference Include="..\CineMagic.Database\CineMagic.Database.csproj" />
     <ProjectReference Include="..\CineMagic.Models.DataTransferObjects\CineMagic.Models.DataTransferObjects.csproj" />
   </ItemGroup>
 

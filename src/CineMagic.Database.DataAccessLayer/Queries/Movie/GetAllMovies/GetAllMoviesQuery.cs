@@ -1,4 +1,5 @@
-﻿using CineMagic.Database.Entities;
+﻿using CineMagic.Database.DataAccessLayer.Requests;
+using CineMagic.Database.Entities;
 using FluentResults;
 using MediatR;
 

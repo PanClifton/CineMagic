@@ -17,7 +17,7 @@ namespace CineMagic.Integration.Tests.DataAccess
         [Fact]
         public async Task GetAlMoviesCommad()
         {
-            var result = _fixture.DataRequestDispatcher.ProcessAsync(new GetAllMoviesQuery(), CancellationToken.None);
+            var result = await _fixture.DataRequestDispatcher.ProcessAsync(new GetAllMoviesQuery(), CancellationToken.None);
         }
 
     }

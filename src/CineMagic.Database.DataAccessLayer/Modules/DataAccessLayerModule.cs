@@ -1,6 +1,8 @@
 ﻿using Autofac;
 using MediatR.Extensions.Autofac.DependencyInjection.Builder;
 using MediatR.Extensions.Autofac.DependencyInjection;
+using AutoMapper.Contrib.Autofac.DependencyInjection;
+using CineMagic.Database.DataAccessLayer.Mappig;
 
 namespace CineMagic.Database.DataAccessLayer.Modules
 {
@@ -18,6 +20,8 @@ namespace CineMagic.Database.DataAccessLayer.Modules
 
             builder.RegisterType<DataRequestDispatcher>()
              .As<IDataRequestDispatcher>().SingleInstance();
+
+            builder.RegisterAutoMapper(typeof(MappingProfile).Assembly);
         }
     }
 }

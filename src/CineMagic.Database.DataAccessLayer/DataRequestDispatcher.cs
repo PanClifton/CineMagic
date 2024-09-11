@@ -5,22 +5,28 @@ using FluentResults;
 using MediatR;
 using CineMagic.Database.Entities;
 using CineMagic.Models.DataTransferObjects;
+using AutoMapper;
 
 namespace CineMagic.Database.DataAccessLayer
 {
     public class DataRequestDispatcher : IDataRequestDispatcher
     {
         private readonly IMediator _mediator;
+        private readonly IMapper _mapper;
 
-        public DataRequestDispatcher(IMediator mediator)
+        public DataRequestDispatcher(IMediator mediator, IMapper mapper)
         {
             _mediator = mediator;
+            _mapper = mapper;
         }
 
-        public async Task<Result> ProcessAsync<TEntity>(QueryRequest<Result<IEnumerable<TEntity>>> request, CancellationToken cancellationToken) where TEntity : Entity
+        public async Task<Result<IEnumerable<DTO>>> ProcessAsync<TEntity, DTO>(QueryRequest<Result<IEnumerable<TEntity>>> request, CancellationToken cancellationToken)
+                    where TEntity : Entity
+                    where DTO : DataTransferObject
         {
             var response = await _mediator.Send(request, cancellationToken);
-            return Result.Ok();
+            var mappedResult = response.Value.Select(entity =>  _mapper.Map<DTO>(entity));
+            return Result.Ok(mappedResult);
         }
 
         public async Task<Result<DTO>> ProcessAsync<TEntity, DTO>(QueryRequest<Result<TEntity>> request, CancellationToken cancellationToken) 
@@ -28,7 +34,9 @@ namespace CineMagic.Database.DataAccessLayer
             where DTO : DataTransferObject
         {
             var response = await _mediator.Send(request, cancellationToken);
-            return Result.Ok();
+
+            var mappedResult = _mapper.Map<DTO>(response.Value);
+            return Result.Ok(mappedResult);
         }
     }
 }

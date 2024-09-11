@@ -1,0 +1,14 @@
+﻿using AutoMapper;
+using CineMagic.Database.Entities;
+using CineMagic.Models.DataTransferObjects;
+
+namespace CineMagic.Database.DataAccessLayer.Mappig
+{
+    public class MappingProfile : Profile
+    {
+        public MappingProfile() 
+        {
+            CreateMap<MovieEntity, MovieDto>().ReverseMap();
+        } 
+    }
+}

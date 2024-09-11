@@ -1,6 +1,7 @@
 ﻿using CineMagic.Database.DataAccessLayer.Queries.Movie;
 using CineMagic.Database.DataAccessLayer.Queries.Movie.GetMovieById;
 using CineMagic.Database.Entities;
+using CineMagic.Models.DataTransferObjects;
 using FluentResults;
 
 
@@ -25,7 +26,7 @@ namespace CineMagic.Integration.Tests.DataAccess
         [Fact]
         public async Task GetMovieByIdQuery()
         {
-            var result = await _fixture.DataRequestDispatcher.ProcessAsync(new GetMovieByIdQuery(Guid.Parse("11b5ff5e-32d9-4ae3-b29a-fb3154df7393")), CancellationToken.None);
+            var result = await _fixture.DataRequestDispatcher.ProcessAsync<MovieEntity, MovieDto>(new GetMovieByIdQuery(Guid.Parse("11b5ff5e-32d9-4ae3-b29a-fb3154df7393")), CancellationToken.None);
         }
 
     }

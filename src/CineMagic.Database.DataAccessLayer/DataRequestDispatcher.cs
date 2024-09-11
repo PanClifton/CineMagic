@@ -4,6 +4,7 @@ using CineMagic.Models.Error;
 using FluentResults;
 using MediatR;
 using CineMagic.Database.Entities;
+using CineMagic.Models.DataTransferObjects;
 
 namespace CineMagic.Database.DataAccessLayer
 {
@@ -22,7 +23,9 @@ namespace CineMagic.Database.DataAccessLayer
             return Result.Ok();
         }
 
-        public async Task<Result> ProcessAsync<TEntity>(QueryRequest<Result<TEntity>> request, CancellationToken cancellationToken) where TEntity : Entity
+        public async Task<Result<DTO>> ProcessAsync<TEntity, DTO>(QueryRequest<Result<TEntity>> request, CancellationToken cancellationToken) 
+            where TEntity : Entity
+            where DTO : DataTransferObject
         {
             var response = await _mediator.Send(request, cancellationToken);
             return Result.Ok();

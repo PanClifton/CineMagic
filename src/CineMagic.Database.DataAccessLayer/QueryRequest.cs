@@ -1,5 +1,4 @@
-﻿using MediatR;
-namespace CineMagic.Database.DataAccessLayer;
+﻿namespace CineMagic.Database.DataAccessLayer;
 
-public record QueryRequest<TResponse>() : IRequest<TResponse>;
+public record QueryRequest<TResponse> : DataRequest<TResponse>;
 

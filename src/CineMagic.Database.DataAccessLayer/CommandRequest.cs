@@ -2,5 +2,5 @@
 using MediatR;
 namespace CineMagic.Database.DataAccessLayer;
 
-public record CommandRequest() : IRequest<Result<Unit>>;
+public record CommandRequest : DataRequest<Result<Unit>>;
 

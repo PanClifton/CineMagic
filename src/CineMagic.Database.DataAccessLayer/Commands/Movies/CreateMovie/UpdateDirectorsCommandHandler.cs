@@ -1,7 +1,7 @@
 ﻿using FluentResults;
 using MediatR;
 
-namespace CineMagic.Database.DataAccessLayer.Commands.Movies.UpdateDirectors
+namespace CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie
 {
     public class UpdateDirectorsCommandHandler : IRequestHandler<UpdateDirectorsCommand, Result<Unit>>
     {

@@ -27,7 +27,7 @@ namespace CineMagic.Integration.Tests.DataAccess
         [Fact]
         public async Task GetMovieByIdQuery()
         {
-            var result = await _fixture.DataRequestDispatcher.ProcessAsync<MovieEntity, MovieDto>(new GetMovieByIdQuery(Guid.Parse("B1b5ff5e-32d9-4ae3-b29a-fb3154df7393")), CancellationToken.None);
+            var result = await _fixture.DataRequestDispatcher.ProcessAsync<MovieEntity, MovieDto>(new GetMovieByIdQuery(Guid.Parse("c0006131-df7c-4b3f-ab0f-234df8c0390e")), CancellationToken.None);
         }
 
         [Fact]

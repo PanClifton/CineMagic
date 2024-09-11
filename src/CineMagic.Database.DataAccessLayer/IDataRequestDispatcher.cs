@@ -2,6 +2,7 @@
 using CineMagic.Database.Entities;
 using CineMagic.Models.DataTransferObjects;
 using FluentResults;
+using MediatR;
 
 namespace CineMagic.Database.DataAccessLayer
 {
@@ -14,5 +15,8 @@ namespace CineMagic.Database.DataAccessLayer
         Task<Result<DTO>> ProcessAsync<TEntity, DTO>(QueryRequest<Result<TEntity>> request, CancellationToken cancellationToken)
                     where TEntity : Entity
                     where DTO : DataTransferObject;
+
+        Task<Result<Unit>> ProcessAsync(CommandRequest request, CancellationToken cancellationToken);
+         
     }
 }

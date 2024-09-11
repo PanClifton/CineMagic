@@ -43,5 +43,10 @@ namespace CineMagic.Database.DataAccessLayer
             var mappedResult = _mapper.Map<DTO>(response.ValueOrDefault);
             return Result.Ok(mappedResult);
         }
+
+        public async Task<Result<Unit>> ProcessAsync(CommandRequest request, CancellationToken cancellationToken) 
+        {
+           return await _mediator.Send(request, cancellationToken); 
+        }
     }
 }

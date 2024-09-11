@@ -21,6 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\CineMagic.Database.DataAccessLayer\CineMagic.Database.DataAccessLayer.csproj" />
     <ProjectReference Include="..\..\src\CineMagic.Database\CineMagic.Database.csproj" />
   </ItemGroup>
 

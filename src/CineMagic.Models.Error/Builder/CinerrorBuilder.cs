@@ -12,9 +12,9 @@
            return this;
         }
 
-        public ICompleteBuild WithCinerrorCode(CinerrorCode metadata)
+        public ICompleteBuild WithCinerrorCode(CinerrorCode code)
         {
-            _metadata.Add(Cinerror.CinerrorCodeKey, metadata);
+            _metadata.Add(Cinerror.CinerrorCodeKey, code);
             return this;
         }
 

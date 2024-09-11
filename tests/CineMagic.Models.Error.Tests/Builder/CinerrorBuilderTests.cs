@@ -1,4 +1,5 @@
 ﻿using CineMagic.Models.Error.Builder;
+using FluentResults;
 
 namespace CineMagic.Models.Error.Tests.Builder
 {

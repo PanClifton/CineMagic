@@ -31,7 +31,7 @@ namespace CineMagic.Models.Error.Tests.Extensions
         {
             // arrange
             var result = Result.Fail("error").WithErrorCode(CinerrorCode.NotFound);
-
+         
             // act
             Action act = () => result.WithErrorCode(CinerrorCode.NotFound);
 

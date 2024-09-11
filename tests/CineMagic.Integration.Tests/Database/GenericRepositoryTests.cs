@@ -32,9 +32,7 @@ namespace CineMagic.Integration.Tests.Database
         [Fact]
         public async Task Get()
         {
-            var movies = await _fixture.MovieRepository.GetByAsync(x => x.Title == "tototo", CancellationToken.None).ToListAsync();
-
-          
+            var movies = await _fixture.MovieRepository.GetByAsync(x => x.Title == "tototo", CancellationToken.None).ToListAsync();          
         }
     }
 }

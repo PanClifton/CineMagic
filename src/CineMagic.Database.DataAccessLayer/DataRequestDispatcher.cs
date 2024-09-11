@@ -1,6 +1,9 @@
 ﻿using CineMagic.Database.DataAccessLayer.Requests;
+using CineMagic.Models.Error.Extensions;
+using CineMagic.Models.Error;
 using FluentResults;
 using MediatR;
+using CineMagic.Database.Entities;
 
 namespace CineMagic.Database.DataAccessLayer
 {
@@ -13,13 +16,17 @@ namespace CineMagic.Database.DataAccessLayer
             _mediator = mediator;
         }
 
-        public async Task<Result> ProcessAsync<TResponse>(DataRequest<TResponse> request, CancellationToken cancellationToken) where TResponse : Result
+        public async Task<Result> ProcessAsync<TResponse, TEntity>(QueryRequest<Result<IEnumerable<TEntity>>> request, CancellationToken cancellationToken) where TEntity : Entity
+
         {
             var response = await _mediator.Send(request, cancellationToken);
+            return Result.Ok();
+        }
 
-           
-
-            return response;
+        public async Task<Result> ProcessAsync<TResponse, TEntity>(QueryRequest<Result<TEntity>> request, CancellationToken cancellationToken) where TEntity : Entity
+        {
+            var response = await _mediator.Send(request, cancellationToken);
+            return Result.Ok();
         }
     }
 }

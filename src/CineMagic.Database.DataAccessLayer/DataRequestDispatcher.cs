@@ -35,7 +35,12 @@ namespace CineMagic.Database.DataAccessLayer
         {
             var response = await _mediator.Send(request, cancellationToken);
 
-            var mappedResult = _mapper.Map<DTO>(response.Value);
+            if (response.ValueOrDefault is null)
+            {
+                return Result.Fail("Entity not found").WithErrorCode(CinerrorCode.NotFound);
+            }
+
+            var mappedResult = _mapper.Map<DTO>(response.ValueOrDefault);
             return Result.Ok(mappedResult);
         }
     }

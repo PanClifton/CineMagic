@@ -9,9 +9,9 @@ namespace CineMagic.Database.Interceptors
     internal class SaveChangesOnTimestampInterceptor : SaveChangesInterceptor
     {
         public override ValueTask<InterceptionResult<int>> SavingChangesAsync(
-        DbContextEventData eventData,
-        InterceptionResult<int> result,
-        CancellationToken cancellationToken = default)
+                                DbContextEventData eventData,
+                                InterceptionResult<int> result,
+                                CancellationToken cancellationToken = default)
         {
             if (eventData.Context is null)
             {

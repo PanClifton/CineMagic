@@ -33,7 +33,7 @@ namespace CineMagic.Integration.Tests.Database
         [Fact]
         public async Task TestUpf()
         {
-            var movie = await _fixture.MovieRepository.GetByIdAsync(Guid.Parse("cbbc11e1-f136-44d1-8766-5efaf9796e80"), CancellationToken.None);
+            var movie = await _fixture.MovieRepository.GetByIdAsync(Guid.Parse("49d40ee4-7fe1-4174-8bf7-bdec5c041eca"), CancellationToken.None);
 
             movie.Rating = 66666;
 

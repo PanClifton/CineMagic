@@ -19,16 +19,18 @@ namespace CineMagic.Integration.Tests.Database
         {
             var movie = new MovieEntity()
             {
-                Title = "tototo",
+                Title = "ddd",
                 Genre = "test",
                 Description = "v",
                 Year = "1983",
                 Rating = 4
             };
 
+            await _fixture.UnitOfWork.BeginTransactionAsync(CancellationToken.None);
             await _fixture.MovieRepository.InsertAsync(movie, CancellationToken.None);
 
             await _fixture.UnitOfWork.SaveChangesAsync(CancellationToken.None);
+            await _fixture.UnitOfWork.CommitTransactionAsync(CancellationToken.None);
         }
 
 

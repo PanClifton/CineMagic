@@ -21,7 +21,7 @@ namespace CineMagic.Integration.Tests.Database
             {
                 Title = "tototo",
                 Genre = "test",
-                Description = "description",
+                Description = "v",
                 Year = "1983",
                 Rating = 4
             };
@@ -35,8 +35,9 @@ namespace CineMagic.Integration.Tests.Database
         [Fact]
         public async Task TestUpf()
         {
-            var movie = await _fixture.MovieRepository.GetByIdAsync(Guid.Parse("0743a8cb-b94a-4d41-a847-e1d49db403d7"), CancellationToken.None);
+            var movie = await _fixture.MovieRepository.GetByIdAsync(Guid.Parse("cbbc11e1-f136-44d1-8766-5efaf9796e80"), CancellationToken.None);
 
+            movie.Rating = 666;
 
             _fixture.MovieRepository.Update(movie, CancellationToken.None);
             await _fixture.UnitOfWork.SaveChangesAsync(CancellationToken.None);

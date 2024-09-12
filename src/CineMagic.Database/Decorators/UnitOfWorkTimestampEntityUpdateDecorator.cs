@@ -1,7 +1,9 @@
 ﻿using CineMagic.Database.Context;
 using CineMagic.Database.Entities;
+using CineMagic.Database.Extensions;
 using CineMagic.Database.UnitOfWork;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace CineMagic.Database.Decorators
 {
@@ -33,13 +35,13 @@ namespace CineMagic.Database.Decorators
 
         public async Task SaveChangesAsync(CancellationToken cancellationToken)
         {
-            var timestampEntities = _context.ChangeTracker.Entries<TimestampEntity>()
-                  .Where(e => e.State == EntityState.Added)
+            List<EntityEntry<TimestampEntity>> timestampEntities = _context.ChangeTracker.Entries<TimestampEntity>()
+                  .Where(e => e.State == EntityState.Added || e.State == EntityState.Modified)
                   .ToList();
 
             foreach (var entry in timestampEntities)
             {
-                entry.Entity.CreatedAt = DateTime.UtcNow;
+                entry.SetTimestamps();
             }
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);

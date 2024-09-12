@@ -31,7 +31,7 @@ namespace CineMagic.Integration.Tests.DataAccess
         [Fact]
         public async Task CreateMovieCommand()
         {
-            var movie = new MovieDto(Guid.NewGuid(), "title", "t-800", "yello", "scfi", 1);
+            var movie = new MovieDto(Guid.NewGuid(), "title", "t-800", "fffyello", "scfi", 1);
             var command = new CreateMovieCommand(movie);
             var result = await _fixture.DataRequestDispatcher.ProcessAsync(command, CancellationToken.None);
         }

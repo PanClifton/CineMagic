@@ -4,7 +4,7 @@
 namespace CineMagic.Database.Entities
 {
     [Table("Movie")]
-    public class MovieEntity : Entity
+    public class MovieEntity : TimestampEntity
     {
         public string Title { get; set; }
 

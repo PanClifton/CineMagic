@@ -2,6 +2,7 @@
 using CineMagic.Database.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
+using System.Xml;
 
 namespace CineMagic.Database.UnitOfWork
 {
@@ -31,8 +32,15 @@ namespace CineMagic.Database.UnitOfWork
 
         public async Task SaveChangesAsync(CancellationToken cancellationToken)
         {
-
             var entries = _context.ChangeTracker.Entries().ToList();
+
+            foreach (var entry in entries)
+            {
+                if (entry.Entity is TimestampEntity myEntity)
+                {
+                    myEntity.CreatedAt = DateTime.UtcNow;
+                }
+            }
 
             await _context.SaveChangesAsync(cancellationToken);
 

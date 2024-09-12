@@ -1,6 +1,8 @@
 ﻿using CineMagic.Database.Configurations;
 using CineMagic.Database.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata;
+using System.Reflection.Metadata;
 
 namespace CineMagic.Database.Context
 {
@@ -23,6 +25,6 @@ namespace CineMagic.Database.Context
                     _contextConfiguration.RootUserConnectionString
                 );
             }
-        }
+        }     
     }
 }

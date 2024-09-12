@@ -1,4 +1,7 @@
 ﻿using CineMagic.Database.Context;
+using CineMagic.Database.Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace CineMagic.Database.UnitOfWork
 {
@@ -12,7 +15,7 @@ namespace CineMagic.Database.UnitOfWork
         }
 
         public async Task BeginTransactionAsync(CancellationToken cancellationToken)
-        {
+        {            
             await _context.Database.BeginTransactionAsync(cancellationToken);
         }
 
@@ -28,7 +31,26 @@ namespace CineMagic.Database.UnitOfWork
 
         public async Task SaveChangesAsync(CancellationToken cancellationToken)
         {
+
+            var entries = _context.ChangeTracker.Entries().ToList();
+
             await _context.SaveChangesAsync(cancellationToken);
+
+            foreach (var entry in entries)
+            {
+                if (entry.State == EntityState.Added)
+                {
+                    Console.WriteLine("Entity was added");
+                }
+                else if (entry.State == EntityState.Modified)
+                {
+                    Console.WriteLine("Entity was modified");
+                }
+                else if (entry.State == EntityState.Deleted)
+                {
+                    Console.WriteLine("Entity was deleted");
+                }
+            }
         }
     }
 }

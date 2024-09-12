@@ -2,14 +2,14 @@
 
 public record MovieDto : DataTransferObject
 {
-    public string Title { get; set; }
+    public string Title { get; }
 
-    public string Description { get; set; }
+    public string Description { get;  }
 
-    public string Year { get; set; }
+    public string Year { get; }
 
-    public string Genre { get; set; }
-    public int Rating { get; set; }
+    public string Genre { get; }
+    public int Rating { get; }
 
     public MovieDto(Guid id, string title, string description, string year, string genre, int rating) : base(id)
     {

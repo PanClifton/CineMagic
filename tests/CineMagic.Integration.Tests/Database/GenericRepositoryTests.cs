@@ -2,6 +2,7 @@
 using CineMagic.Database.Context;
 using CineMagic.Database.Entities;
 using Microsoft.EntityFrameworkCore;
+using static Org.BouncyCastle.Crypto.Engines.SM2Engine;
 
 namespace CineMagic.Integration.Tests.Database
 {
@@ -26,13 +27,21 @@ namespace CineMagic.Integration.Tests.Database
             };
 
             await _fixture.MovieRepository.InsertAsync(movie, CancellationToken.None);
+
             await _fixture.UnitOfWork.SaveChangesAsync(CancellationToken.None);
         }
 
+
         [Fact]
-        public async Task Get()
+        public async Task TestUpf()
         {
-            var movies = await _fixture.MovieRepository.GetByAsync(x => x.Title == "tototo", CancellationToken.None).ToListAsync();          
+            var movie = await _fixture.MovieRepository.GetByIdAsync(Guid.Parse("0743a8cb-b94a-4d41-a847-e1d49db403d7"), CancellationToken.None);
+
+
+            _fixture.MovieRepository.Update(movie, CancellationToken.None);
+            await _fixture.UnitOfWork.SaveChangesAsync(CancellationToken.None);
         }
+
+
     }
 }

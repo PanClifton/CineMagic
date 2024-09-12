@@ -9,7 +9,7 @@ namespace CineMagic.Database.Repository
         IQueryable<TEntity> GetByAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken cancellationToken);
         Task InsertAsync(TEntity entity, CancellationToken cancellationToken);
         Task DeletetAsync(TEntity entity, CancellationToken cancellationToken);
-        Task UpdateAsync(TEntity entity, CancellationToken cancellationToken);
+        void Update(TEntity entity, CancellationToken cancellationToken);
 
     }
 }

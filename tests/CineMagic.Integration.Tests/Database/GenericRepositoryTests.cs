@@ -1,8 +1,4 @@
-﻿using Autofac;
-using CineMagic.Database.Context;
-using CineMagic.Database.Entities;
-using Microsoft.EntityFrameworkCore;
-using static Org.BouncyCastle.Crypto.Engines.SM2Engine;
+﻿using CineMagic.Database.Entities;
 
 namespace CineMagic.Integration.Tests.Database
 {

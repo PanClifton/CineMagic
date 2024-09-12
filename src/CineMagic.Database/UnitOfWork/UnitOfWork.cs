@@ -36,7 +36,8 @@ namespace CineMagic.Database.UnitOfWork
 
             foreach (var entry in entries)
             {
-                if (entry.Entity is TimestampEntity myEntity)
+                if (entry.Entity is TimestampEntity myEntity &&
+                    entry.State == EntityState.Added)
                 {
                     myEntity.CreatedAt = DateTime.UtcNow;
                 }

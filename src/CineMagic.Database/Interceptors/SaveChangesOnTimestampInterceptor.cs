@@ -19,12 +19,11 @@ namespace CineMagic.Database.Interceptors
                     eventData, result, cancellationToken);
             }
 
-            IEnumerable<EntityEntry<TimestampEntity>> timestampEntities =
-              eventData
-                  .Context
-                  .ChangeTracker
-                  .Entries<TimestampEntity>()
-                  .Where(e => e.State == EntityState.Added || e.State == EntityState.Modified);
+            var timestampEntities = eventData
+                          .Context
+                          .ChangeTracker
+                          .Entries<TimestampEntity>()
+                          .Where(e => e.State == EntityState.Added || e.State == EntityState.Modified);
 
             foreach (var entry in timestampEntities)
             {

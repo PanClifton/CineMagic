@@ -15,7 +15,7 @@ namespace CineMagic.Integration.Tests.Database
         {
             var movie = new MovieEntity()
             {
-                Title = "ddd",
+                Title = "sssss",
                 Genre = "test",
                 Description = "v",
                 Year = "1983",

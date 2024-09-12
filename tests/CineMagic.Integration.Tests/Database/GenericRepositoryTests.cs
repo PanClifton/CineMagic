@@ -37,7 +37,7 @@ namespace CineMagic.Integration.Tests.Database
         {
             var movie = await _fixture.MovieRepository.GetByIdAsync(Guid.Parse("cbbc11e1-f136-44d1-8766-5efaf9796e80"), CancellationToken.None);
 
-            movie.Rating = 666;
+            movie.Rating = 66666;
 
             _fixture.MovieRepository.Update(movie, CancellationToken.None);
             await _fixture.UnitOfWork.SaveChangesAsync(CancellationToken.None);

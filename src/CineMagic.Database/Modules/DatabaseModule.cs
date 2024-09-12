@@ -1,7 +1,6 @@
 ﻿using Autofac;
 using CineMagic.Database.Configurations;
 using CineMagic.Database.Context;
-using CineMagic.Database.Decorators;
 using CineMagic.Database.Migrator;
 using CineMagic.Database.Repository;
 using CineMagic.Database.UnitOfWork;
@@ -28,8 +27,7 @@ namespace CineMagic.Database.Modules
             builder.RegisterGeneric(typeof(Repository<>)).As(typeof(IRepository<>));
 
             builder.RegisterType<DatabaseMigrator>().As<IStartable>();
-            builder.RegisterType<UnitOfWork.UnitOfWork>().As<IUnitOfWork>().SingleInstance();
-            builder.RegisterDecorator<UnitOfWorkTimestampEntityUpdateDecorator, IUnitOfWork>();
+            builder.RegisterType<UnitOfWork.UnitOfWork>().As<IUnitOfWork>().SingleInstance();  
         }
     }
 }

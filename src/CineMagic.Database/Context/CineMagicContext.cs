@@ -1,4 +1,5 @@
 ﻿using CineMagic.Database.Configurations;
+using CineMagic.Database.Interceptors;
 using Microsoft.EntityFrameworkCore;
 
 namespace CineMagic.Database.Context
@@ -18,7 +19,7 @@ namespace CineMagic.Database.Context
             {
                 optionsBuilder.UseMySQL(
                     _contextConfiguration.RootUserConnectionString
-                );
+                ).AddInterceptors(new SaveChangesOnTimestampInterceptor());
             }
         }
     }

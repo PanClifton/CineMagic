@@ -30,34 +30,7 @@ namespace CineMagic.Database.UnitOfWork
 
         public async Task SaveChangesAsync(CancellationToken cancellationToken)
         {
-            var entries = _context.ChangeTracker.Entries().ToList();
-
-            foreach (var entry in entries)
-            {
-                if (entry.Entity is TimestampEntity myEntity &&
-                    entry.State == EntityState.Added)
-                {
-                    myEntity.CreatedAt = DateTime.UtcNow;
-                }
-            }
-
-            await _context.SaveChangesAsync(cancellationToken);
-
-            foreach (var entry in entries)
-            {
-                if (entry.State == EntityState.Added)
-                {
-                    Console.WriteLine("Entity was added");
-                }
-                else if (entry.State == EntityState.Modified)
-                {
-                    Console.WriteLine("Entity was modified");
-                }
-                else if (entry.State == EntityState.Deleted)
-                {
-                    Console.WriteLine("Entity was deleted");
-                }
-            }
+            await _context.SaveChangesAsync(cancellationToken);          
         }
     }
 }

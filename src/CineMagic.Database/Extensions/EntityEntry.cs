@@ -1,0 +1,21 @@
+﻿using CineMagic.Database.Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+
+namespace CineMagic.Database.Extensions
+{
+    internal static class EntityEntry
+    {
+        internal static void SetTimestamps(this EntityEntry<TimestampEntity> entityEntryTimestampEntity)
+        {
+            if (entityEntryTimestampEntity.State == EntityState.Added)
+            {
+                entityEntryTimestampEntity.Entity.CreatedAt = DateTime.UtcNow;
+            }
+            if (entityEntryTimestampEntity.State == EntityState.Modified)
+            {
+                entityEntryTimestampEntity.Entity.LastUpdatedAt = DateTime.UtcNow;
+            }
+        }
+    }
+}

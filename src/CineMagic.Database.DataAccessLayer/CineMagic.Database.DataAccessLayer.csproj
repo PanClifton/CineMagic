@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="13.0.1" />
+    <PackageReference Include="AutoMapper.Contrib.Autofac.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="FluentResults" Version="3.16.0" />
+    <PackageReference Include="MediatR" Version="12.4.1" />
+    <PackageReference Include="MediatR.Extensions.Autofac.DependencyInjection" Version="12.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CineMagic.Database.Entities\CineMagic.Database.Entities.csproj" />
+    <ProjectReference Include="..\CineMagic.Database\CineMagic.Database.csproj" />
+    <ProjectReference Include="..\CineMagic.Models.DataTransferObjects\CineMagic.Models.DataTransferObjects.csproj" />
+    <ProjectReference Include="..\CineMagic.Models.Error\CineMagic.Models.Error.csproj" />
+  </ItemGroup>
+
+</Project>

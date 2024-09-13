@@ -1,9 +1,10 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 
+
 namespace CineMagic.Database.Entities
 {
     [Table("Movie")]
-    public class MovieEntity : Entity
+    public class MovieEntity : TimestampEntity
     {
         public string Title { get; set; }
 
@@ -12,5 +13,6 @@ namespace CineMagic.Database.Entities
         public string Year { get; set; }
 
         public string Genre { get; set; }
+        public int Rating { get; set; }
     }
 }

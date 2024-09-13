@@ -23,6 +23,6 @@ namespace CineMagic.Database.Context
                     _contextConfiguration.RootUserConnectionString
                 );
             }
-        }
+        }     
     }
 }

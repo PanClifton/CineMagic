@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CineMagic.Database.Migrator
 {
-    public class DatabaseMigrator : IStartable
+    public sealed class DatabaseMigrator : IStartable
     {
         private readonly CineMagicScaffoldContext _context;
 

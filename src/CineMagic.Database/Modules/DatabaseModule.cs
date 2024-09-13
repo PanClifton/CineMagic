@@ -1,8 +1,11 @@
 ﻿using Autofac;
 using CineMagic.Database.Configurations;
 using CineMagic.Database.Context;
+using CineMagic.Database.Interceptors;
 using CineMagic.Database.Migrator;
-using Microsoft.EntityFrameworkCore;
+using CineMagic.Database.Repository;
+using CineMagic.Database.UnitOfWork;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
 
 namespace CineMagic.Database.Modules
@@ -21,9 +24,13 @@ namespace CineMagic.Database.Modules
 
             }).SingleInstance();
 
-            builder.RegisterType<CineMagicScaffoldContext>().AsSelf();
+            builder.RegisterType<CineMagicContext>().AsSelf().InstancePerLifetimeScope();
+            builder.RegisterType<SaveChangesOnTimestampInterceptor>().As<IInterceptor>().InstancePerLifetimeScope();
+            builder.RegisterType<CineMagicScaffoldContext>().AsSelf().InstancePerLifetimeScope();
+            builder.RegisterGeneric(typeof(Repository<>)).As(typeof(IRepository<>));
 
             builder.RegisterType<DatabaseMigrator>().As<IStartable>();
+            builder.RegisterType<UnitOfWork.UnitOfWork>().As<IUnitOfWork>().SingleInstance();  
         }
     }
 }

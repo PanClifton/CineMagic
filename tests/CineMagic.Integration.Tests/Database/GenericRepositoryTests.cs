@@ -36,7 +36,7 @@ namespace CineMagic.Integration.Tests.Database
         }
 
         [Fact]
-        public async Task TestUpf()
+        public async Task Update_WhenCalled_ShouldUpdate()
         {
             var movie = await _fixture.MovieRepository.GetByIdAsync(Guid.Parse("71e85393-e087-4b5f-aa25-80b6a8919fd5"), CancellationToken.None);
 
@@ -53,7 +53,7 @@ namespace CineMagic.Integration.Tests.Database
 
         public async Task DisposeAsync()
         {
-            CleanUpDatabase();
+            await CleanUpDatabase();
         }
 
         private static MovieEntity DummyMovieEntity => new MovieEntity()
@@ -68,10 +68,10 @@ namespace CineMagic.Integration.Tests.Database
 
         private async Task CleanUpDatabase()
         {
-            foreach(var movieId in _movieIdsToDelete)
+            foreach (var movieId in _movieIdsToDelete)
             {
                 var movie = await _fixture.DatabaseContext.Movies.FindAsync(movieId);
-                if(movie is null)
+                if (movie is null)
                 {
                     continue;
                 }

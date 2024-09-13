@@ -13,11 +13,11 @@ namespace CineMagic.Integration.Tests.DataAccess
     {
         private readonly List<Guid> _movieIdsToDelete = new();
         public CineMagicContext DatabaseContext { get; }
-        
-        private Guid _batmanId = Guid.NewGuid();
-        private Guid _firstBloodId = Guid.NewGuid();
-        private Guid _animatrixId = Guid.NewGuid();
-        private Guid _roomId = Guid.NewGuid();
+
+        public readonly Guid BatmanId = Guid.NewGuid();
+        public readonly Guid FirstBloodId = Guid.NewGuid();
+        public readonly Guid AnimatrixId = Guid.NewGuid();
+        public readonly Guid RoomId = Guid.NewGuid();
 
         public IDataRequestDispatcher DataRequestDispatcher { get; }
 
@@ -53,6 +53,11 @@ namespace CineMagic.Integration.Tests.DataAccess
             await CleanUpDatabaseAsync();
         }
 
+        public void AddMovieIdToCleanup(Guid movieId)
+        {
+            _movieIdsToDelete.Add(movieId); 
+        }
+
         private async Task CleanUpDatabaseAsync()
         {
             foreach (var movieId in _movieIdsToDelete)
@@ -70,10 +75,10 @@ namespace CineMagic.Integration.Tests.DataAccess
 
         private async Task PrepareDatabase()
         {
-            var rambo = CreateDummyMovieEntity(movieId: _firstBloodId, title: "First Blood");
-            var animatrix = CreateDummyMovieEntity(movieId: _animatrixId, title: "Animatrix");
-            var batman = CreateDummyMovieEntity(movieId: _batmanId);
-            var room = CreateDummyMovieEntity(movieId: _roomId, title: "The Room");
+            var rambo = CreateDummyMovieEntity(movieId: FirstBloodId, title: "First Blood");
+            var animatrix = CreateDummyMovieEntity(movieId: AnimatrixId, title: "Animatrix");
+            var batman = CreateDummyMovieEntity(movieId: BatmanId);
+            var room = CreateDummyMovieEntity(movieId: RoomId, title: "The Room");
 
             await DatabaseContext.Movies.AddRangeAsync(rambo, animatrix, batman, room);
             await DatabaseContext.SaveChangesAsync();

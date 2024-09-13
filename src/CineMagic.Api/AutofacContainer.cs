@@ -1,5 +1,6 @@
 ﻿using Autofac;
 using CineMagic.Api.Application.Modules;
+using CineMagic.Common.Logging.Modules;
 using CineMagic.Database.DataAccessLayer.Modules;
 using CineMagic.Database.Modules;
 
@@ -12,6 +13,7 @@ namespace CineMagic.Api
             containerBuilder.RegisterAssemblyModules(typeof(Program).Assembly,
             typeof(DatabaseModule).Assembly,
             typeof(DataAccessLayerModule).Assembly,
+            typeof(LoggingModule).Assembly,
             typeof(ApplicationModule).Assembly);
         }
     }

@@ -120,7 +120,6 @@ namespace CineMagic.Integration.Tests.Database
             return movie;
         }
 
-
         private async Task CleanUpDatabase()
         {
             foreach (var movieId in _movieIdsToDelete)

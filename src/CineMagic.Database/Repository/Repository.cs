@@ -35,7 +35,7 @@ namespace CineMagic.Database.Repository
             await _entities.AddAsync(entity, cancellationToken);
         }
 
-        public void Update(TEntity entity, CancellationToken cancellationToken)
+        public void Update(TEntity entity)
         {
             _entities.Update(entity);
         }

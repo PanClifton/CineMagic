@@ -17,8 +17,7 @@ namespace CineMagic.Integration.Tests.Database
         public async Task InsertAsync_WhenCalled_ShouldInsertAsync()
         {
             // arrange
-            var dummyMovie = DummyMovieEntity;
-            _movieIdsToDelete.Add(dummyMovie.Id);
+            var dummyMovie = CreateDummyMovieEntity(movieId: Guid.NewGuid());
 
             // act
             await _fixture.UnitOfWork.BeginTransactionAsync(CancellationToken.None);
@@ -38,17 +37,25 @@ namespace CineMagic.Integration.Tests.Database
         [Fact]
         public async Task Update_WhenCalled_ShouldUpdate()
         {
-            var movie = await _fixture.MovieRepository.GetByIdAsync(Guid.Parse("71e85393-e087-4b5f-aa25-80b6a8919fd5"), CancellationToken.None);
+            // arrange
+            var titleToUpdate = "Dark Knight"; 
+            var movieToUpdate = await _fixture.DatabaseContext.Movies.FirstAsync(x => x.Id == _batmanId, CancellationToken.None);
 
-            movie.Rating = 2;
+            // act 
+            movieToUpdate.Title = titleToUpdate;
 
-            _fixture.MovieRepository.Update(movie, CancellationToken.None);
+            _fixture.MovieRepository.Update(movieToUpdate);
             await _fixture.UnitOfWork.SaveChangesAsync(CancellationToken.None);
+
+            // assert
+            var updatedMovie = await _fixture.DatabaseContext.Movies.FirstAsync(x => x.Id == _batmanId, CancellationToken.None);
+
+            updatedMovie.Title.Should().Be(titleToUpdate);
         }
 
-        public Task InitializeAsync()
+        public async Task InitializeAsync()
         {
-            return Task.CompletedTask;
+            await PrepareDatabase();
         }
 
         public async Task DisposeAsync()
@@ -56,15 +63,21 @@ namespace CineMagic.Integration.Tests.Database
             await CleanUpDatabase();
         }
 
-        private static MovieEntity DummyMovieEntity => new MovieEntity()
+        private MovieEntity CreateDummyMovieEntity(Guid movieId, string title = "Batman Returns", string genre = "Action")
         {
-            Id = Guid.NewGuid(),
-            Title = "Batman Returns",
-            Genre = "Action",
-            Description = "v",
-            Year = "1992",
-            Rating = 4
-        };
+            var movie = new MovieEntity()
+            {
+                Id = movieId,
+                Title = title,
+                Genre = genre,
+                Description = "some description",
+                Year = "1992",
+                Rating = 4
+            };
+            _movieIdsToDelete.Add(movie.Id);
+            return movie;
+        }
+
 
         private async Task CleanUpDatabase()
         {
@@ -80,5 +93,19 @@ namespace CineMagic.Integration.Tests.Database
                 await _fixture.DatabaseContext.SaveChangesAsync();
             }
         }
+
+        private async Task PrepareDatabase()
+        {
+            var rambo = CreateDummyMovieEntity(movieId: _firstBloodId, title: "First Blood");
+            var animatrix = CreateDummyMovieEntity(movieId: _animatrixId, title: "Animatrix");
+            var batman = CreateDummyMovieEntity(movieId: _batmanId);
+
+            await _fixture.DatabaseContext.Movies.AddRangeAsync(rambo, animatrix, batman);
+            await _fixture.DatabaseContext.SaveChangesAsync();
+        }
+
+        private Guid _batmanId = Guid.NewGuid();
+        private Guid _firstBloodId = Guid.NewGuid();
+        private Guid _animatrixId = Guid.NewGuid();
     }
 }

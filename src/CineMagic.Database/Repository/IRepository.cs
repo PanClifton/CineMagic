@@ -13,6 +13,6 @@ namespace CineMagic.Database.Repository
         
         void Remove(TEntity entity);
         
-        void Update(TEntity entity, CancellationToken cancellationToken);
+        void Update(TEntity entity);
     }
 }

@@ -7,7 +7,7 @@ using MediatR;
 
 namespace CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie
 {
-    public class CreateMovieCommandHandler : IRequestHandler<CreateMovieCommand, Result<Unit>>
+    public sealed class CreateMovieCommandHandler : IRequestHandler<CreateMovieCommand, Result<Unit>>
     {
         private readonly IMapper _mapper;
         private readonly IRepository<MovieEntity> _repository;

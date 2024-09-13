@@ -1,6 +1,6 @@
 ﻿namespace CineMagic.Models.DataTransferObjects;
 
-public record MovieDto : DataTransferObject
+public sealed record MovieDto : DataTransferObject
 {
     public string Title { get; }
 

@@ -5,7 +5,7 @@ using MediatR;
 
 namespace CineMagic.Database.DataAccessLayer.Queries.Movie
 {
-    public class GetAllMoviesQueryHandler : IRequestHandler<GetAllMoviesQuery, Result<IEnumerable<MovieEntity>>>
+    public sealed class GetAllMoviesQueryHandler : IRequestHandler<GetAllMoviesQuery, Result<IEnumerable<MovieEntity>>>
     {
         private readonly IRepository<MovieEntity> _movieRepository;
 

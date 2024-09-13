@@ -18,7 +18,7 @@ namespace CineMagic.Integration.Tests.DataAccess
         }
 
         [Fact]
-        public async Task GetAlMoviesCommad()
+        public async Task GetAlMoviesCommad_ShouldReturn_Expected()
         {
             // act
             var result = await _fixture.DataRequestDispatcher.ProcessAsync<MovieEntity, MovieDto>(new GetAllMoviesQuery(), CancellationToken.None);
@@ -42,7 +42,7 @@ namespace CineMagic.Integration.Tests.DataAccess
         }
 
         [Fact]
-        public async Task CreateMovieCommand()
+        public async Task CreateMovieCommand_And_GetMovieByIdQuery_ShouldActAsExpected()
         {
             // arrange
             var movie = _fixture.CreateMovie();            

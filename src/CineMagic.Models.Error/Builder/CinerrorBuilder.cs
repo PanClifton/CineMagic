@@ -1,6 +1,6 @@
 ﻿namespace CineMagic.Models.Error.Builder
 {
-    public class CinerrorBuilder : ICinerrorBuilder, IWithCinerrorCodeBuilder, ICompleteBuild
+    public sealed class CinerrorBuilder : ICinerrorBuilder, IWithCinerrorCodeBuilder, ICompleteBuild
     {
         private string _message = string.Empty;
 

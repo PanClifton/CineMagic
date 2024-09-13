@@ -7,7 +7,7 @@ using AutoMapper;
 
 namespace CineMagic.Database.DataAccessLayer
 {
-    public class DataRequestDispatcher : IDataRequestDispatcher
+    public sealed class DataRequestDispatcher : IDataRequestDispatcher
     {
         private readonly IMediator _mediator;
         private readonly IMapper _mapper;

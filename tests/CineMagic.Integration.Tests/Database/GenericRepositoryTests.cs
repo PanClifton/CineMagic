@@ -97,12 +97,12 @@ namespace CineMagic.Integration.Tests.Database
 
         public async Task InitializeAsync()
         {
-            await PrepareDatabase();
+            await PrepareDatabaseAsync();
         }
 
         public async Task DisposeAsync()
         {
-            await CleanUpDatabase();
+            await CleanUpDatabaseAsync();
         }
 
         private MovieEntity CreateDummyMovieEntity(Guid movieId, string title = "Batman Returns", string genre = "Action")
@@ -120,7 +120,7 @@ namespace CineMagic.Integration.Tests.Database
             return movie;
         }
 
-        private async Task CleanUpDatabase()
+        private async Task CleanUpDatabaseAsync()
         {
             foreach (var movieId in _movieIdsToDelete)
             {
@@ -135,7 +135,7 @@ namespace CineMagic.Integration.Tests.Database
             }
         }
 
-        private async Task PrepareDatabase()
+        private async Task PrepareDatabaseAsync()
         {
             var rambo = CreateDummyMovieEntity(movieId: _firstBloodId, title: "First Blood");
             var animatrix = CreateDummyMovieEntity(movieId: _animatrixId, title: "Animatrix");

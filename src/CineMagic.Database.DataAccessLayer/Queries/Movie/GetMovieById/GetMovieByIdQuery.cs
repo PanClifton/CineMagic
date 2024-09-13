@@ -4,4 +4,4 @@ using FluentResults;
 
 namespace CineMagic.Database.DataAccessLayer.Queries.Movie.GetMovieById;
 
-public sealed record GetMovieByIdQuery(Guid MovieId) : QueryRequest<Result<MovieEntity>>;
+public sealed record GetMovieByIdQuery(Guid MovieId) : IQueryRequest<Result<MovieEntity>>;

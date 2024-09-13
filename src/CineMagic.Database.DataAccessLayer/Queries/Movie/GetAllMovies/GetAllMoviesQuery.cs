@@ -5,4 +5,4 @@ using MediatR;
 
 namespace CineMagic.Database.DataAccessLayer.Queries.Movie;
 
-public sealed record GetAllMoviesQuery() : QueryRequest<Result<IEnumerable<MovieEntity>>>;
+public sealed record GetAllMoviesQuery() : IQueryRequest<Result<IEnumerable<MovieEntity>>>;

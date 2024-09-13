@@ -8,11 +8,11 @@ namespace CineMagic.Database.DataAccessLayer
 {
     public interface IDataRequestDispatcher
     {       
-        Task<Result<IEnumerable<DTO>>> ProcessAsync<TEntity, DTO>(QueryRequest<Result<IEnumerable<TEntity>>> request, CancellationToken cancellationToken) 
+        Task<Result<IEnumerable<DTO>>> ProcessAsync<TEntity, DTO>(IQueryRequest<Result<IEnumerable<TEntity>>> request, CancellationToken cancellationToken) 
                     where TEntity : Entity
                     where DTO : DataTransferObject;
 
-        Task<Result<DTO>> ProcessAsync<TEntity, DTO>(QueryRequest<Result<TEntity>> request, CancellationToken cancellationToken)
+        Task<Result<DTO>> ProcessAsync<TEntity, DTO>(IQueryRequest<Result<TEntity>> request, CancellationToken cancellationToken)
                     where TEntity : Entity
                     where DTO : DataTransferObject;
 

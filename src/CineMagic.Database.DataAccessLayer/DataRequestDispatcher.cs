@@ -20,7 +20,7 @@ namespace CineMagic.Database.DataAccessLayer
             _mapper = mapper;
         }
 
-        public async Task<Result<IEnumerable<DTO>>> ProcessAsync<TEntity, DTO>(QueryRequest<Result<IEnumerable<TEntity>>> request, CancellationToken cancellationToken)
+        public async Task<Result<IEnumerable<DTO>>> ProcessAsync<TEntity, DTO>(IQueryRequest<Result<IEnumerable<TEntity>>> request, CancellationToken cancellationToken)
                     where TEntity : Entity
                     where DTO : DataTransferObject
         {
@@ -29,7 +29,7 @@ namespace CineMagic.Database.DataAccessLayer
             return Result.Ok(mappedResult);
         }
 
-        public async Task<Result<DTO>> ProcessAsync<TEntity, DTO>(QueryRequest<Result<TEntity>> request, CancellationToken cancellationToken) 
+        public async Task<Result<DTO>> ProcessAsync<TEntity, DTO>(IQueryRequest<Result<TEntity>> request, CancellationToken cancellationToken) 
             where TEntity : Entity
             where DTO : DataTransferObject
         {

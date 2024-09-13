@@ -6,7 +6,7 @@ using System.Linq.Expressions;
 
 namespace CineMagic.Database.Repository
 {
-    public sealed class Repository<TEntity> : IRepository<TEntity> where TEntity : Entity
+    internal sealed class Repository<TEntity> : IRepository<TEntity> where TEntity : Entity
     {
         private DbSet<TEntity> _entities { get; }
 

@@ -27,9 +27,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "03 - Application", "03 - Ap
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CineMagic.Api.Application", "src\CineMagic.Api.Application\CineMagic.Api.Application.csproj", "{F47440F2-C8F7-42B1-8BC8-D04D41CEAA3D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMagic.Models.Error", "src\CineMagic.Models.Error\CineMagic.Models.Error.csproj", "{CB32E855-8946-4A0B-B602-20EF1E95D7E9}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CineMagic.Models.Error", "src\CineMagic.Models.Error\CineMagic.Models.Error.csproj", "{CB32E855-8946-4A0B-B602-20EF1E95D7E9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMagic.Models.Error.Tests", "tests\CineMagic.Models.Error.Tests\CineMagic.Models.Error.Tests.csproj", "{20F28E62-02D6-47A6-94E6-3E24BF17682E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CineMagic.Models.Error.Tests", "tests\CineMagic.Models.Error.Tests\CineMagic.Models.Error.Tests.csproj", "{20F28E62-02D6-47A6-94E6-3E24BF17682E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

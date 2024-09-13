@@ -5,7 +5,7 @@ using CineMagic.Api.Application.Dispatcher;
 
 namespace CineMagic.Api.Application.Modules
 {
-    internal class ApplicationModule : Module
+    public class ApplicationModule : Module
     {
         protected override void Load(ContainerBuilder builder)
         {

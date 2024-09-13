@@ -3,7 +3,7 @@ using MediatR;
 
 namespace CineMagic.Api.Application.Handlers.Movies.CreateMovie;
 
-internal class CreateMovieApiRequest : IApiRequest<Unit>
+public class CreateMovieApiRequest : IApiRequest<Unit>
 {
     public MovieDto MovieToCreate { get; }
 

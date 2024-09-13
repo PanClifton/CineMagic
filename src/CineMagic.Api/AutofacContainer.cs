@@ -1,6 +1,7 @@
 ﻿using Autofac;
+using CineMagic.Api.Application.Modules;
+using CineMagic.Database.DataAccessLayer.Modules;
 using CineMagic.Database.Modules;
-using Microsoft.EntityFrameworkCore.Scaffolding.Metadata;
 
 namespace CineMagic.Api
 {
@@ -9,7 +10,9 @@ namespace CineMagic.Api
         public static void RegisterServices(HostBuilderContext context, ContainerBuilder containerBuilder)
         {
             containerBuilder.RegisterAssemblyModules(typeof(Program).Assembly,
-                typeof(DatabaseModule).Assembly);
+            typeof(DatabaseModule).Assembly,
+            typeof(DataAccessLayerModule).Assembly,
+            typeof(ApplicationModule).Assembly);
         }
     }
 }

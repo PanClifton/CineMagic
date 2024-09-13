@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace CineMagic.Database.Context
 {
-    public class CineMagicContext : CineMagicScaffoldContext
+    public sealed class CineMagicContext : CineMagicScaffoldContext
     {
         private readonly ContextConfiguration _contextConfiguration;
         private readonly IInterceptor[] _interceptors;

@@ -1,6 +1,6 @@
 ﻿namespace CineMagic.Database.Configurations
 {
-    public class ContextConfiguration
+    public sealed class ContextConfiguration
     {
         public string RootUserConnectionString { get; }
         public string ReadWriteUserConnectionString { get; }

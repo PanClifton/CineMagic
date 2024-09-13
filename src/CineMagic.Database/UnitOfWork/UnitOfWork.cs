@@ -2,7 +2,7 @@
 
 namespace CineMagic.Database.UnitOfWork
 {
-    public sealed class UnitOfWork : IUnitOfWork
+    internal sealed class UnitOfWork : IUnitOfWork
     {
         private readonly CineMagicContext _context;
 

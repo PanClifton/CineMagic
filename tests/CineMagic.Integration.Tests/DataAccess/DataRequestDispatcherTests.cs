@@ -3,6 +3,8 @@ using CineMagic.Database.DataAccessLayer.Queries.Movie;
 using CineMagic.Database.DataAccessLayer.Queries.Movie.GetMovieById;
 using CineMagic.Database.Entities;
 using CineMagic.Models.DataTransferObjects;
+using CineMagic.Models.Error.Extensions;
+using FluentResults;
 
 namespace CineMagic.Integration.Tests.DataAccess
 {
@@ -23,9 +25,16 @@ namespace CineMagic.Integration.Tests.DataAccess
 
 
         [Fact]
-        public async Task GetMovieByIdQuery()
+        public async Task GetMovieByIdQuery_ShouldReturn_NotFound()
         {
-            var result = await _fixture.DataRequestDispatcher.ProcessAsync<MovieEntity, MovieDto>(new GetMovieByIdQuery(Guid.Parse("c0006131-df7c-4b3f-ab0f-234df8c0390e")), CancellationToken.None);
+            // arrange
+            var expectedResult = Result.Fail("Movie not found.").WithErrorCode(Models.Error.CinerrorCode.NotFound);
+
+            // act
+            var result = await _fixture.DataRequestDispatcher.ProcessAsync<MovieEntity, MovieDto>(new GetMovieByIdQuery(Guid.NewGuid()), CancellationToken.None);
+
+            // assert
+            result.Should().BeEquivalentTo(expectedResult);
         }
 
         [Fact]

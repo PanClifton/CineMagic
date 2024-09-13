@@ -1,6 +1,4 @@
 ﻿using CineMagic.Database.DataAccessLayer.Requests;
-using CineMagic.Models.Error.Extensions;
-using CineMagic.Models.Error;
 using FluentResults;
 using MediatR;
 using CineMagic.Database.Entities;
@@ -33,13 +31,13 @@ namespace CineMagic.Database.DataAccessLayer
                     where TEntity : Entity
                     where DTO : DataTransferObject
         {
-            var response = await _mediator.Send(request, cancellationToken);
-            if (response.ValueOrDefault is null)
+            var responseResult = await _mediator.Send(request, cancellationToken);            
+            if (responseResult.IsFailed)
             {
-                return Result.Fail("Entity not found").WithErrorCode(CinerrorCode.NotFound);
+                return Result.Fail(responseResult.Errors);
             }
 
-            var mappedResult = _mapper.Map<DTO>(response.ValueOrDefault);
+            var mappedResult = _mapper.Map<DTO>(responseResult.ValueOrDefault);
             return Result.Ok(mappedResult);
         }
 

@@ -20,7 +20,11 @@ namespace CineMagic.Integration.Tests.DataAccess
         [Fact]
         public async Task GetAlMoviesCommad()
         {
+            // act
             var result = await _fixture.DataRequestDispatcher.ProcessAsync<MovieEntity, MovieDto>(new GetAllMoviesQuery(), CancellationToken.None);
+
+            // assert
+            result.Value.Should().BeEquivalentTo(_fixture.ExpectedMovies());
         }
 
 
@@ -41,8 +45,7 @@ namespace CineMagic.Integration.Tests.DataAccess
         public async Task CreateMovieCommand()
         {
             // arrange
-            var movie = new MovieDto(Guid.NewGuid(), "Terminator", "description", "1980", "scfi", 5);
-            _fixture.AddMovieIdToCleanup(movie.Id);
+            var movie = _fixture.CreateMovie();            
 
             var command = new CreateMovieCommand(movie);
 
@@ -52,7 +55,9 @@ namespace CineMagic.Integration.Tests.DataAccess
 
             // assert
             result.Value.Should().BeEquivalentTo(movie);
-        }
 
+            // cleanup
+            await _fixture.RemoveMovie(movie.Id);
+        }
     }
 }

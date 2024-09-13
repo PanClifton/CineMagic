@@ -5,6 +5,7 @@ using CineMagic.Database.DataAccessLayer.Modules;
 using CineMagic.Database.Entities;
 using CineMagic.Database.Modules;
 using CineMagic.Integration.Tests.Database;
+using CineMagic.Models.DataTransferObjects;
 using Microsoft.Extensions.Configuration;
 
 namespace CineMagic.Integration.Tests.DataAccess
@@ -55,7 +56,39 @@ namespace CineMagic.Integration.Tests.DataAccess
 
         public void AddMovieIdToCleanup(Guid movieId)
         {
-            _movieIdsToDelete.Add(movieId); 
+            _movieIdsToDelete.Add(movieId);
+        }
+
+        public MovieDto CreateMovie()
+        {
+            var movie = new MovieDto(Guid.NewGuid(), "Terminator", "description", "1980", "scfi", 5);
+            _movieIdsToDelete.Add(movie.Id);
+
+            return movie;
+        }
+
+        public IEnumerable<MovieDto> ExpectedMovies()
+        {
+            return new List<MovieDto>
+            {
+                new MovieDto(FirstBloodId, title: "First Blood",description: "some description", year: "1992", genre: "Action", rating: 4),
+                new MovieDto(AnimatrixId, title: "Animatrix",description: "some description", year: "1992", genre: "Action", rating: 4),
+                new MovieDto(BatmanId, title: "Batman Returns",description: "some description", year: "1992", genre: "Action", rating: 4),
+                new MovieDto(RoomId, title: "The Room",description: "some description", year: "1992", genre: "Action", rating: 4),
+            };
+        }
+
+
+        public async Task RemoveMovie(Guid movieId)
+        {
+            var movie = await DatabaseContext.Movies.FindAsync(movieId);
+            if (movie is null)
+            {
+                return;
+            }
+
+            DatabaseContext.Movies.Remove(movie);
+            await DatabaseContext.SaveChangesAsync();
         }
 
         private async Task CleanUpDatabaseAsync()

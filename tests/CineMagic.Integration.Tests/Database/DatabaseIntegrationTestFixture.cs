@@ -8,8 +8,10 @@ using CineMagic.Database.UnitOfWork;
 
 namespace CineMagic.Integration.Tests.Database
 {
-    public class DatabaseIntegrationTestFixture
+    public class DatabaseIntegrationTestFixture : IAsyncLifetime
     {
+        private readonly List<Guid> _movieIdsToDelete = new();
+
         public IRepository<MovieEntity> MovieRepository { get; }
         public CineMagicContext DatabaseContext { get; }
 
@@ -35,5 +37,61 @@ namespace CineMagic.Integration.Tests.Database
             builder.RegisterModule(new DatabaseModule());
             return builder.Build();
         }
+
+        public async Task InitializeAsync()
+        {
+            await PrepareDatabaseAsync();
+        }
+
+        public async Task DisposeAsync()
+        {
+            await CleanUpDatabaseAsync();
+        }
+
+        public MovieEntity CreateDummyMovieEntity(Guid movieId, string title = "Batman Returns", string genre = "Action")
+        {
+            var movie = new MovieEntity()
+            {
+                Id = movieId,
+                Title = title,
+                Genre = genre,
+                Description = "some description",
+                Year = "1992",
+                Rating = 4
+            };
+            _movieIdsToDelete.Add(movie.Id);
+            return movie;
+        }
+
+        private async Task CleanUpDatabaseAsync()
+        {
+            foreach (var movieId in _movieIdsToDelete)
+            {
+                var movie = await DatabaseContext.Movies.FindAsync(movieId);
+                if (movie is null)
+                {
+                    continue;
+                }
+
+                DatabaseContext.Movies.Remove(movie);
+                await DatabaseContext.SaveChangesAsync();
+            }
+        }
+
+        private async Task PrepareDatabaseAsync()
+        {
+            var rambo = CreateDummyMovieEntity(movieId: FirstBloodId, title: "First Blood");
+            var animatrix = CreateDummyMovieEntity(movieId: AnimatrixId, title: "Animatrix");
+            var batman = CreateDummyMovieEntity(movieId: BatmanId);
+            var room = CreateDummyMovieEntity(movieId: RoomId, title: "The Room");
+
+            await DatabaseContext.Movies.AddRangeAsync(rambo, animatrix, batman, room);
+            await DatabaseContext.SaveChangesAsync();
+        }
+
+        public Guid BatmanId = Guid.NewGuid();
+        public Guid FirstBloodId = Guid.NewGuid();
+        public Guid AnimatrixId = Guid.NewGuid();
+        public Guid RoomId = Guid.NewGuid();
     }
 }

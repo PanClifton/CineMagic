@@ -53,6 +53,21 @@ namespace CineMagic.Integration.Tests.Database
             updatedMovie.Title.Should().Be(titleToUpdate);
         }
 
+        [Fact]
+        public async Task Remove_WhenCalled_ShouldRemove()
+        {
+            // arrange
+            var movieToDelete = await _fixture.DatabaseContext.Movies.FirstAsync(x => x.Id == _roomId);
+
+            // act
+            _fixture.MovieRepository.Remove(movieToDelete);
+            await _fixture.UnitOfWork.SaveChangesAsync(CancellationToken.None);
+
+            // assert 
+            var deletedMovie = await _fixture.DatabaseContext.Movies.FirstOrDefaultAsync(x => x.Id == _roomId);
+            deletedMovie.Should().BeNull();  
+        }
+
         public async Task InitializeAsync()
         {
             await PrepareDatabase();
@@ -99,13 +114,15 @@ namespace CineMagic.Integration.Tests.Database
             var rambo = CreateDummyMovieEntity(movieId: _firstBloodId, title: "First Blood");
             var animatrix = CreateDummyMovieEntity(movieId: _animatrixId, title: "Animatrix");
             var batman = CreateDummyMovieEntity(movieId: _batmanId);
+            var room = CreateDummyMovieEntity(movieId: _roomId, title: "The Room");
 
-            await _fixture.DatabaseContext.Movies.AddRangeAsync(rambo, animatrix, batman);
+            await _fixture.DatabaseContext.Movies.AddRangeAsync(rambo, animatrix, batman, room);
             await _fixture.DatabaseContext.SaveChangesAsync();
         }
 
         private Guid _batmanId = Guid.NewGuid();
         private Guid _firstBloodId = Guid.NewGuid();
         private Guid _animatrixId = Guid.NewGuid();
+        private Guid _roomId = Guid.NewGuid();
     }
 }

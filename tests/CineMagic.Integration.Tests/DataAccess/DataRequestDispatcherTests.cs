@@ -8,7 +8,7 @@ using FluentResults;
 
 namespace CineMagic.Integration.Tests.DataAccess
 {
-    [Collection("Database collection")]
+    [Collection(nameof(DatabaseCollection))]
     public class DataRequestDispatcherTests
     {
         private readonly DatabaseIntegrationTestFixture _fixture;

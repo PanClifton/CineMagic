@@ -126,7 +126,7 @@ namespace CineMagic.Integration.Tests
         public Guid RoomId = Guid.NewGuid();
     }
 
-    [CollectionDefinition("Database collection")]
+    [CollectionDefinition(nameof(DatabaseCollection))]
     public class DatabaseCollection : ICollectionFixture<DatabaseIntegrationTestFixture>
     {
         // This class has no code, and is never created. Its purpose is simply

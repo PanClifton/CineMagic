@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CineMagic.Integration.Tests.Database
 {
-    [Collection("Database collection")]
+    [Collection(nameof(DatabaseCollection))]
     public class GenericRepositoryTests
     {    
         private readonly DatabaseIntegrationTestFixture _fixture;

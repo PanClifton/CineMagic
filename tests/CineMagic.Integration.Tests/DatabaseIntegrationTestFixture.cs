@@ -1,33 +1,33 @@
-﻿using Autofac;
-using CineMagic.Database.Context;
-using CineMagic.Database.DataAccessLayer;
-using CineMagic.Database.DataAccessLayer.Modules;
-using CineMagic.Database.Entities;
+﻿using Microsoft.Extensions.Configuration;
+using Autofac;
 using CineMagic.Database.Modules;
-using CineMagic.Integration.Tests.Database;
+using CineMagic.Database.Repository;
+using CineMagic.Database.Entities;
+using CineMagic.Database.Context;
+using CineMagic.Database.UnitOfWork;
+using CineMagic.Database.DataAccessLayer;
 using CineMagic.Models.DataTransferObjects;
-using Microsoft.Extensions.Configuration;
+using CineMagic.Database.DataAccessLayer.Modules;
 
-namespace CineMagic.Integration.Tests.DataAccess
+namespace CineMagic.Integration.Tests
 {
-    public class DataAccessIntegrationTestFixture : IAsyncLifetime
+    public class DatabaseIntegrationTestFixture : IAsyncLifetime
     {
         private readonly List<Guid> _movieIdsToDelete = new();
+
+        public IRepository<MovieEntity> MovieRepository { get; }
         public CineMagicContext DatabaseContext { get; }
 
-        public readonly Guid BatmanId = Guid.NewGuid();
-        public readonly Guid FirstBloodId = Guid.NewGuid();
-        public readonly Guid AnimatrixId = Guid.NewGuid();
-        public readonly Guid RoomId = Guid.NewGuid();
-
+        public IUnitOfWork UnitOfWork { get; }
         public IDataRequestDispatcher DataRequestDispatcher { get; }
 
-        public DataAccessIntegrationTestFixture()
+        public DatabaseIntegrationTestFixture()
         {
             var _container = CreateAutofacContainerBuilder();
-
-            DataRequestDispatcher = _container.Resolve<IDataRequestDispatcher>();
+            MovieRepository = _container.Resolve<IRepository<MovieEntity>>();
             DatabaseContext = _container.Resolve<CineMagicContext>();
+            UnitOfWork = _container.Resolve<IUnitOfWork>();
+            DataRequestDispatcher = _container.Resolve<IDataRequestDispatcher>();
         }
 
         private static IContainer CreateAutofacContainerBuilder()
@@ -40,7 +40,7 @@ namespace CineMagic.Integration.Tests.DataAccess
             builder.RegisterInstance<IConfiguration>(configuration);
 
             builder.RegisterModule(new DatabaseModule());
-            builder.RegisterModule(new DataAccessLayerModule());
+            builder.RegisterModule(new DataAccessLayerModule());        
             return builder.Build();
         }
 
@@ -54,9 +54,19 @@ namespace CineMagic.Integration.Tests.DataAccess
             await CleanUpDatabaseAsync();
         }
 
-        public void AddMovieIdToCleanup(Guid movieId)
+        public MovieEntity CreateDummyMovieEntity(Guid movieId, string title = "Batman Returns", string genre = "Action")
         {
-            _movieIdsToDelete.Add(movieId);
+            var movie = new MovieEntity()
+            {
+                Id = movieId,
+                Title = title,
+                Genre = genre,
+                Description = "some description",
+                Year = "1992",
+                Rating = 4
+            };
+            _movieIdsToDelete.Add(movie.Id);
+            return movie;
         }
 
         public MovieDto CreateMovie()
@@ -109,19 +119,18 @@ namespace CineMagic.Integration.Tests.DataAccess
             await DatabaseContext.SaveChangesAsync();
         }
 
-        private MovieEntity CreateDummyMovieEntity(Guid movieId, string title = "Batman Returns", string genre = "Action")
-        {
-            var movie = new MovieEntity()
-            {
-                Id = movieId,
-                Title = title,
-                Genre = genre,
-                Description = "some description",
-                Year = "1992",
-                Rating = 4
-            };
-            _movieIdsToDelete.Add(movie.Id);
-            return movie;
-        }
+
+        public Guid BatmanId = Guid.NewGuid();
+        public Guid FirstBloodId = Guid.NewGuid();
+        public Guid AnimatrixId = Guid.NewGuid();
+        public Guid RoomId = Guid.NewGuid();
+    }
+
+    [CollectionDefinition("Database collection")]
+    public class DatabaseCollection : ICollectionFixture<DatabaseIntegrationTestFixture>
+    {
+        // This class has no code, and is never created. Its purpose is simply
+        // to be the place to apply [CollectionDefinition] and all the
+        // ICollectionFixture<> interfaces.
     }
 }

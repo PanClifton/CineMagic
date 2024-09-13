@@ -3,9 +3,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CineMagic.Integration.Tests.Database
 {
-    public class GenericRepositoryTests : IClassFixture<DatabaseIntegrationTestFixture>
-    {
-    
+    [Collection("Database collection")]
+    public class GenericRepositoryTests
+    {    
         private readonly DatabaseIntegrationTestFixture _fixture;
 
         public GenericRepositoryTests(DatabaseIntegrationTestFixture fixture)

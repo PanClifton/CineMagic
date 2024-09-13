@@ -2,7 +2,6 @@
 using CineMagic.Database.Repository;
 using FluentResults;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
 
 namespace CineMagic.Database.DataAccessLayer.Queries.Movie
 {

@@ -1,12 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using CineMagic.Models.DataTransferObjects;
+using MediatR;
 
-namespace CineMagic.Api.Application.Handlers.Movies.CreateMovie
+namespace CineMagic.Api.Application.Handlers.Movies.CreateMovie;
+
+internal class CreateMovieApiRequest : IApiRequest<Unit>
 {
-    internal class CreateMovieApiRequest
+    public MovieDto MovieToCreate { get; }
+
+    public CreateMovieApiRequest(MovieDto movieToCreate)
     {
+        MovieToCreate = movieToCreate;
     }
 }

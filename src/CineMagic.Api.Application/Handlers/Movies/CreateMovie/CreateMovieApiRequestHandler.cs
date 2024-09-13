@@ -1,12 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using FluentResults;
+using MediatR;
 
 namespace CineMagic.Api.Application.Handlers.Movies.CreateMovie
 {
-    internal class CreateMovieApiRequestHandler
+    internal sealed class CreateMovieApiRequestHandler : IRequestHandler<CreateMovieApiRequest, Result<Unit>>
     {
+        public Task<Result<Unit>> Handle(CreateMovieApiRequest request, CancellationToken cancellationToken)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

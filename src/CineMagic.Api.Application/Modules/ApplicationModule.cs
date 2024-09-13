@@ -1,0 +1,24 @@
+﻿using Autofac;
+using MediatR.Extensions.Autofac.DependencyInjection.Builder;
+using MediatR.Extensions.Autofac.DependencyInjection;
+using CineMagic.Api.Application.Dispatcher;
+
+namespace CineMagic.Api.Application.Modules
+{
+    internal class ApplicationModule : Module
+    {
+        protected override void Load(ContainerBuilder builder)
+        {
+            var configuration = MediatRConfigurationBuilder
+                   .Create(typeof(IApiRequestDispatcher).Assembly)
+                   .WithAllOpenGenericHandlerTypesRegistered()
+                   .WithRegistrationScope(RegistrationScope.Scoped)
+                   .Build();
+
+            builder.RegisterMediatR(configuration);
+
+            builder.RegisterType<ApiRequestDispatcher>()
+             .As<IApiRequestDispatcher>().SingleInstance();         
+        }
+    }
+}

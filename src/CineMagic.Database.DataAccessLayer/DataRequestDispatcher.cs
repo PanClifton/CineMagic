@@ -25,7 +25,7 @@ namespace CineMagic.Database.DataAccessLayer
                     where DTO : DataTransferObject
         {
             var response = await _mediator.Send(request, cancellationToken);
-            var mappedResult = response.Value.Select(entity =>  _mapper.Map<DTO>(entity));
+            var mappedResult = response.Value.Select(_mapper.Map<DTO>);
             return Result.Ok(mappedResult);
         }
 

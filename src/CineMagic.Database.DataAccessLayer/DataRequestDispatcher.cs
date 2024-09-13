@@ -30,8 +30,8 @@ namespace CineMagic.Database.DataAccessLayer
         }
 
         public async Task<Result<DTO>> ProcessAsync<TEntity, DTO>(IQueryRequest<Result<TEntity>> request, CancellationToken cancellationToken) 
-            where TEntity : Entity
-            where DTO : DataTransferObject
+                    where TEntity : Entity
+                    where DTO : DataTransferObject
         {
             var response = await _mediator.Send(request, cancellationToken);
 

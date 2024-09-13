@@ -5,6 +5,7 @@ namespace CineMagic.Integration.Tests.Database
 {
     public class GenericRepositoryTests : IClassFixture<DatabaseIntegrationTestFixture>, IAsyncLifetime
     {
+        private readonly List<Guid> _movieIdsToDelete = new();
         private readonly DatabaseIntegrationTestFixture _fixture;
 
         public GenericRepositoryTests(DatabaseIntegrationTestFixture fixture)
@@ -15,18 +16,22 @@ namespace CineMagic.Integration.Tests.Database
         [Fact]
         public async Task InsertAsync_WhenCalled_ShouldInsertAsync()
         {
+            // arrange
+            var dummyMovie = DummyMovieEntity;
+            _movieIdsToDelete.Add(dummyMovie.Id);
+
             // act
             await _fixture.UnitOfWork.BeginTransactionAsync(CancellationToken.None);
 
-            await _fixture.MovieRepository.InsertAsync(DummyMovieEntity, CancellationToken.None);
+            await _fixture.MovieRepository.InsertAsync(dummyMovie, CancellationToken.None);
             await _fixture.UnitOfWork.SaveChangesAsync(CancellationToken.None);
 
             await _fixture.UnitOfWork.CommitTransactionAsync(CancellationToken.None);
 
             // assert
-            var movieFromDatabase = await _fixture.DatabaseContext.Movies.FirstOrDefaultAsync(x => x.Id == DummyMovieEntity.Id, CancellationToken.None);
+            var movieFromDatabase = await _fixture.DatabaseContext.Movies.FirstOrDefaultAsync(x => x.Id == dummyMovie.Id, CancellationToken.None);
 
-            movieFromDatabase.Should().BeEquivalentTo(DummyMovieEntity, options => options.Excluding(p => p.CreatedAt));
+            movieFromDatabase.Should().BeEquivalentTo(dummyMovie, options => options.Excluding(p => p.CreatedAt));
             movieFromDatabase?.CreatedAt.Should().NotBe(default);
         }
 
@@ -48,19 +53,32 @@ namespace CineMagic.Integration.Tests.Database
 
         public async Task DisposeAsync()
         {
-            var movie = _fixture.DatabaseContext.Movies.Find(DummyMovieEntity.Id);
-            _fixture.DatabaseContext.Movies.Remove(movie);
-            await _fixture.DatabaseContext.SaveChangesAsync();
+            CleanUpDatabase();
         }
 
-        private static MovieEntity DummyMovieEntity = new MovieEntity()
+        private static MovieEntity DummyMovieEntity => new MovieEntity()
         {
-            Id = Guid.Parse("80644d47-f435-4d3a-8220-8ab9d0ba51df"),
+            Id = Guid.NewGuid(),
             Title = "Batman Returns",
             Genre = "Action",
             Description = "v",
             Year = "1992",
             Rating = 4
         };
+
+        private async Task CleanUpDatabase()
+        {
+            foreach(var movieId in _movieIdsToDelete)
+            {
+                var movie = await _fixture.DatabaseContext.Movies.FindAsync(movieId);
+                if(movie is null)
+                {
+                    continue;
+                }
+
+                _fixture.DatabaseContext.Movies.Remove(movie);
+                await _fixture.DatabaseContext.SaveChangesAsync();
+            }
+        }
     }
 }

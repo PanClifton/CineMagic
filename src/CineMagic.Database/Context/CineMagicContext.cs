@@ -20,7 +20,7 @@ namespace CineMagic.Database.Context
             if (!optionsBuilder.IsConfigured)
             {
                 optionsBuilder
-                    .UseMySQL(_contextConfiguration.RootUserConnectionString)
+                    .UseMySQL(_contextConfiguration.ReadWriteUserConnectionString)
                     .AddInterceptors(_interceptors);
             }
         }

@@ -29,7 +29,6 @@ namespace CineMagic.Integration.Tests.Database
             await _fixture.UnitOfWork.CommitTransactionAsync(CancellationToken.None);
         }
 
-
         [Fact]
         public async Task TestUpf()
         {
@@ -40,7 +39,5 @@ namespace CineMagic.Integration.Tests.Database
             _fixture.MovieRepository.Update(movie, CancellationToken.None);
             await _fixture.UnitOfWork.SaveChangesAsync(CancellationToken.None);
         }
-
-
     }
 }

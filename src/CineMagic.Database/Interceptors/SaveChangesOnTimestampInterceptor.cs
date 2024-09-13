@@ -1,5 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore.ChangeTracking;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using CineMagic.Database.Entities;
 using CineMagic.Database.Extensions;
@@ -15,8 +14,7 @@ namespace CineMagic.Database.Interceptors
         {
             if (eventData.Context is null)
             {
-                return base.SavingChangesAsync(
-                    eventData, result, cancellationToken);
+                return base.SavingChangesAsync(eventData, result, cancellationToken);
             }
 
             var timestampEntities = eventData

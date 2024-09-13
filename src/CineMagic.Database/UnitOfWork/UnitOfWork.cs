@@ -1,6 +1,4 @@
 ﻿using CineMagic.Database.Context;
-using CineMagic.Database.Entities;
-using Microsoft.EntityFrameworkCore;
 
 namespace CineMagic.Database.UnitOfWork
 {

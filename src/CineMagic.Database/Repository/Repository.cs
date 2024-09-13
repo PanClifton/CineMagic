@@ -17,7 +17,7 @@ namespace CineMagic.Database.Repository
 
         public async Task DeletetAsync(TEntity entity, CancellationToken cancellationToken)
         {
-            throw new NotImplementedException();
+            _entities.Remove(entity);
         }
 
         public IQueryable<TEntity> GetByAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken cancellationToken)
@@ -32,7 +32,7 @@ namespace CineMagic.Database.Repository
 
         public async Task InsertAsync(TEntity entity, CancellationToken cancellationToken)
         {
-            var test = await _entities.AddAsync(entity);
+            await _entities.AddAsync(entity, cancellationToken);
         }
 
         public void Update(TEntity entity, CancellationToken cancellationToken)

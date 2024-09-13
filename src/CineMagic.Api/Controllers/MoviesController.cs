@@ -18,19 +18,7 @@ namespace CineMagic.Api.Controllers
             _apiRequestDispatcher = apiRequestDispatcher;
         }
 
-        // GET: api/<MoviesController>
-        [HttpGet]
-        public IEnumerable<string> Get()
-        {
-            return new string[] { "value1", "value2" };
-        }
-
-        // GET api/<MoviesController>/5
-        [HttpGet("{id}")]
-        public string Get(int id)
-        {
-            return "value";
-        }
+     
 
         [HttpPost]
         [ProducesResponseType(typeof(void), 200)]
@@ -38,19 +26,6 @@ namespace CineMagic.Api.Controllers
         {
             var result = await _apiRequestDispatcher.ProcessAsync(new CreateMovieApiRequest(movieToCreate), cancellationToken);
             return new NoContentResult();
-        }
-      
-
-        // PUT api/<MoviesController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
-        {
-        }
-
-        // DELETE api/<MoviesController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
         }
     }
 }

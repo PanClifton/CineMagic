@@ -1,5 +1,6 @@
 ﻿using CineMagic.Database.Entities;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
 
 namespace CineMagic.Integration.Tests.Database
 {
@@ -79,6 +80,19 @@ namespace CineMagic.Integration.Tests.Database
 
             // assert 
             movie.Should().BeEquivalentTo(expectedMovie, options => options.Excluding(p => p.CreatedAt).Excluding(p => p.LastUpdatedAt));
+        }
+
+        [Fact]
+        public async Task GetByAsync_WhenCalled_ShouldGetByAsync()
+        {
+            // arrange
+            var expectedMovies = new List<MovieEntity> { CreateDummyMovieEntity(_firstBloodId, "First Blood") };
+
+            // act
+            var movie = await _fixture.MovieRepository.GetByAsync(x => x.Id == _firstBloodId, CancellationToken.None).ToListAsync();
+
+            // assert 
+            movie.Should().BeEquivalentTo(expectedMovies, options => options.Excluding(p => p.CreatedAt).Excluding(p => p.LastUpdatedAt));
         }
 
         public async Task InitializeAsync()

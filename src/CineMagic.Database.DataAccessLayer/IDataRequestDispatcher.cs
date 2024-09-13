@@ -16,7 +16,7 @@ namespace CineMagic.Database.DataAccessLayer
                     where TEntity : Entity
                     where DTO : DataTransferObject;
 
-        Task<Result<Unit>> ProcessAsync(CommandRequest request, CancellationToken cancellationToken);
+        Task<Result<Unit>> ProcessAsync(ICommandRequest request, CancellationToken cancellationToken);
          
     }
 }

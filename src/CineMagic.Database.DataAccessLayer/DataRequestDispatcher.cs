@@ -44,7 +44,7 @@ namespace CineMagic.Database.DataAccessLayer
             return Result.Ok(mappedResult);
         }
 
-        public async Task<Result<Unit>> ProcessAsync(CommandRequest request, CancellationToken cancellationToken) 
+        public async Task<Result<Unit>> ProcessAsync(ICommandRequest request, CancellationToken cancellationToken) 
         {
            return await _mediator.Send(request, cancellationToken); 
         }

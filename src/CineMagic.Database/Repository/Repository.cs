@@ -15,7 +15,7 @@ namespace CineMagic.Database.Repository
             _entities = context.Set<TEntity>();
         }
 
-        public async Task DeletetAsync(TEntity entity, CancellationToken cancellationToken)
+        public void Remove(TEntity entity)
         {
             _entities.Remove(entity);
         }

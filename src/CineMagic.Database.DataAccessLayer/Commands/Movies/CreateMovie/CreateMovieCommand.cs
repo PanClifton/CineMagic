@@ -3,7 +3,7 @@ using CineMagic.Models.DataTransferObjects;
 
 namespace CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie
 {
-    public record CreateMovieCommand : CommandRequest
+    public record CreateMovieCommand : ICommandRequest
     {
         public MovieDto MovieToCreate { get; }
 

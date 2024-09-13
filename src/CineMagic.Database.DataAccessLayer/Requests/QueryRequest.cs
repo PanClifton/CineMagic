@@ -1,4 +1,4 @@
 ﻿namespace CineMagic.Database.DataAccessLayer.Requests;
 
-public record QueryRequest<TResponse> : DataRequest<TResponse>;
+public record QueryRequest<TResponse> : IDataRequest<TResponse>;
 

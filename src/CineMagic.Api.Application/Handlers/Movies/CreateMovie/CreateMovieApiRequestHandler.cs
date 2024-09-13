@@ -2,6 +2,7 @@
 using CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie;
 using FluentResults;
 using MediatR;
+using Microsoft.Extensions.Logging;
 
 namespace CineMagic.Api.Application.Handlers.Movies.CreateMovie
 {
@@ -9,15 +10,18 @@ namespace CineMagic.Api.Application.Handlers.Movies.CreateMovie
     {
         private readonly IDataRequestDispatcher _dataRequestDispatcher;
 
-        public CreateMovieApiRequestHandler(IDataRequestDispatcher dataRequestDispatcher)
+        private readonly ILogger<CreateMovieApiRequestHandler> _logger;
+
+        public CreateMovieApiRequestHandler(ILogger<CreateMovieApiRequestHandler> logger, IDataRequestDispatcher dataRequestDispatcher)
         {
-            _dataRequestDispatcher = dataRequestDispatcher;
+            _logger = logger;
+            _dataRequestDispatcher = dataRequestDispatcher;          
         }
 
         public async Task<Result<Unit>> Handle(CreateMovieApiRequest request, CancellationToken cancellationToken)
         {
             var command = new CreateMovieCommand(request.MovieToCreate);
-
+            _logger.LogDebug("Movie creation started.");
             return await _dataRequestDispatcher.ProcessAsync(command, cancellationToken);
         }
     }

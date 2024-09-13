@@ -38,7 +38,7 @@ namespace CineMagic.Integration.Tests.Database
         public async Task Update_WhenCalled_ShouldUpdate()
         {
             // arrange
-            var titleToUpdate = "Dark Knight"; 
+            var titleToUpdate = "Dark Knight";
             var movieToUpdate = await _fixture.DatabaseContext.Movies.FirstAsync(x => x.Id == _batmanId, CancellationToken.None);
 
             // act 
@@ -65,7 +65,20 @@ namespace CineMagic.Integration.Tests.Database
 
             // assert 
             var deletedMovie = await _fixture.DatabaseContext.Movies.FirstOrDefaultAsync(x => x.Id == _roomId);
-            deletedMovie.Should().BeNull();  
+            deletedMovie.Should().BeNull();
+        }
+
+        [Fact]
+        public async Task GetByIdAsync_WhenCalled_ShouldGetByIdAsync()
+        {
+            // arrange
+            var expectedMovie = CreateDummyMovieEntity(_firstBloodId, "First Blood");
+
+            // act
+            var movie = await _fixture.MovieRepository.GetByIdAsync(_firstBloodId, CancellationToken.None);
+
+            // assert 
+            movie.Should().BeEquivalentTo(expectedMovie, options => options.Excluding(p => p.CreatedAt).Excluding(p => p.LastUpdatedAt));
         }
 
         public async Task InitializeAsync()

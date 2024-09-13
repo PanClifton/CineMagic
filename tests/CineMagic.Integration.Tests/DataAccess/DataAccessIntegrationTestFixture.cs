@@ -78,7 +78,6 @@ namespace CineMagic.Integration.Tests.DataAccess
             };
         }
 
-
         public async Task RemoveMovie(Guid movieId)
         {
             var movie = await DatabaseContext.Movies.FindAsync(movieId);
@@ -95,14 +94,7 @@ namespace CineMagic.Integration.Tests.DataAccess
         {
             foreach (var movieId in _movieIdsToDelete)
             {
-                var movie = await DatabaseContext.Movies.FindAsync(movieId);
-                if (movie is null)
-                {
-                    continue;
-                }
-
-                DatabaseContext.Movies.Remove(movie);
-                await DatabaseContext.SaveChangesAsync();
+                await RemoveMovie(movieId);
             }
         }
 

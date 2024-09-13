@@ -42,17 +42,7 @@ namespace CineMagic.Integration.Tests
             builder.RegisterModule(new DatabaseModule());
             builder.RegisterModule(new DataAccessLayerModule());        
             return builder.Build();
-        }
-
-        public async Task InitializeAsync()
-        {
-            await PrepareDatabase();
-        }
-
-        public async Task DisposeAsync()
-        {
-            await CleanUpDatabaseAsync();
-        }
+        }     
 
         public MovieEntity CreateDummyMovieEntity(Guid movieId, string title = "Batman Returns", string genre = "Action")
         {
@@ -98,6 +88,16 @@ namespace CineMagic.Integration.Tests
 
             DatabaseContext.Movies.Remove(movie);
             await DatabaseContext.SaveChangesAsync();
+        }
+
+        public async Task InitializeAsync()
+        {
+            await PrepareDatabase();
+        }
+
+        public async Task DisposeAsync()
+        {
+            await CleanUpDatabaseAsync();
         }
 
         private async Task CleanUpDatabaseAsync()

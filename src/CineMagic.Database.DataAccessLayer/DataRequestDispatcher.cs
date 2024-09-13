@@ -34,7 +34,6 @@ namespace CineMagic.Database.DataAccessLayer
                     where DTO : DataTransferObject
         {
             var response = await _mediator.Send(request, cancellationToken);
-
             if (response.ValueOrDefault is null)
             {
                 return Result.Fail("Entity not found").WithErrorCode(CinerrorCode.NotFound);

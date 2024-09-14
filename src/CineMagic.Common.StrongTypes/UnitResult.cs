@@ -3,9 +3,9 @@ using MediatR;
 
 namespace CineMagic.Common.StrongTypes
 {
-    public sealed class VoidResult : Result
+    public sealed class UnitResult : Result
     {
-        private VoidResult() { }
+        private UnitResult() { }
 
         public static Result<Unit> Instance => Unit.Value;
     }

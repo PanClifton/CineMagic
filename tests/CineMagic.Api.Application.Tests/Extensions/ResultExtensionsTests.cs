@@ -10,7 +10,7 @@ namespace CineMagic.Api.Application.Tests.Extensions
         [Fact]
         public void Test()
         {
-            VoidResult.Instance.ToActionResult();
+            UnitResult.Instance.ToActionResult();
             Result.Ok("hello").ToActionResult();
             Result.Fail<string>("hello").ToActionResult();
         }

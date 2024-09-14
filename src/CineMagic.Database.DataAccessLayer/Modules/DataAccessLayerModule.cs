@@ -18,8 +18,9 @@ namespace CineMagic.Database.DataAccessLayer.Modules
 
             builder.RegisterMediatR(configuration);
 
-            builder.RegisterType<DataRequestDispatcher>()
-             .As<IDataRequestDispatcher>().SingleInstance();
+            builder
+                .RegisterType<DataRequestDispatcher>()
+                .As<IDataRequestDispatcher>().SingleInstance();
 
             builder.RegisterAutoMapper(typeof(MappingProfile).Assembly);
         }

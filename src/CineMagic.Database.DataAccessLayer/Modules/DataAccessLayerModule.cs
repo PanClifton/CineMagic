@@ -20,7 +20,7 @@ namespace CineMagic.Database.DataAccessLayer.Modules
 
             builder
                 .RegisterType<DataRequestDispatcher>()
-                .As<IDataRequestDispatcher>().SingleInstance();
+                .As<IDataRequestDispatcher>(); 
 
             builder.RegisterAutoMapper(typeof(MappingProfile).Assembly);
         }

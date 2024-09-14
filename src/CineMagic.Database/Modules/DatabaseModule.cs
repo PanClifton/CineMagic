@@ -22,24 +22,29 @@ namespace CineMagic.Database.Modules
 
                 return new ContextConfiguration(rootConnectionString, readWriteConnectionString);
 
-            }).SingleInstance();
+            });
 
             builder
-                .RegisterType<CineMagicContext>()
-                .AsSelf();
+                .RegisterType<CineMagicContext>().InstancePerLifetimeScope();
+
             builder
-                .RegisterType<SaveChangesOnTimestampInterceptor>().As<IInterceptor>().InstancePerLifetimeScope();
+                .RegisterType<SaveChangesOnTimestampInterceptor>()
+                .As<IInterceptor>();
+
             builder
                 .RegisterGeneric(typeof(Repository<>))
                 .As(typeof(IRepository<>));
 
-            builder.RegisterType<DatabaseMigrator>().As<IStartable>();
-            builder.RegisterType<UnitOfWork.UnitOfWork>().As<IUnitOfWork>().SingleInstance();
+            builder
+                .RegisterType<DatabaseMigrator>()
+                .As<IStartable>();
+            builder
+                .RegisterType<UnitOfWork.UnitOfWork>()
+                .As<IUnitOfWork>();
 
             builder
                 .RegisterType<CineMagicScaffoldContext>()
-                .AsSelf()
-                .InstancePerLifetimeScope();
+                .AsSelf();
         }
     }
 }

@@ -19,7 +19,7 @@ namespace CineMagic.Api.Application.Modules
 
             builder
                 .RegisterType<ApiRequestDispatcher>()
-                .As<IApiRequestDispatcher>().SingleInstance();         
+                .As<IApiRequestDispatcher>().InstancePerLifetimeScope();         
         }
     }
 }

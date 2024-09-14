@@ -8,14 +8,14 @@ namespace CineMagic.Models.Error.Extensions
         {
             if (!error.Metadata.TryGetValue(Cinerror.CinerrorCodeKey, out var objectCinerrorCode))
             {
-                throw new InvalidOperationException($"Can not find '{nameof(CinerrorCode)}' in metadata.");
+                return CinerrorCode.None;
             }
 
-            if(objectCinerrorCode is not CinerrorCode cinerrorCode)
+            if (objectCinerrorCode is not CinerrorCode cinerrorCode)
             {
                 throw new InvalidOperationException($"Object stored in error metadata is not '{nameof(CinerrorCode)}'.");
             }
-            
+
             return cinerrorCode;
         }
     }

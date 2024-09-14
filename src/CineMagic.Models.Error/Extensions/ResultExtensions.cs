@@ -18,5 +18,15 @@ namespace CineMagic.Models.Error.Extensions
 
             return result;
         }
+
+        public static CinerrorCode GetErrorCode<TValue>(this Result<TValue> result )
+        {
+            if (!result.IsFailed)
+            {
+                throw new InvalidOperationException($"Can not get '{nameof(CinerrorCode)}' from succesfull result.");
+            }
+
+            return result.Errors[0].GetErrorCode();
+        }
     }
 }

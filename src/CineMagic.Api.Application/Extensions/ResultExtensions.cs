@@ -1,4 +1,5 @@
-﻿using FluentResults;
+﻿using CineMagic.Models.Error.Extensions;
+using FluentResults;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,6 +11,7 @@ namespace CineMagic.Api.Application.Extensions
         {
             if (result.IsFailed)
             {
+                var code = result.GetErrorCode();
                 return new BadRequestResult();
             }
 

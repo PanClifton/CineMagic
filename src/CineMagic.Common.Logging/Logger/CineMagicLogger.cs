@@ -9,7 +9,7 @@ namespace CineMagic.Common.Logging.Logger
 
         public CineMagicLogger()
         {
-            _categoryName = typeof(T).FullName;
+            _categoryName = typeof(T).Name;
         }
 
         public IDisposable BeginScope<TState>(TState state)

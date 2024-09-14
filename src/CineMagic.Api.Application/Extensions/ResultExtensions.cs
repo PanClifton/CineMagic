@@ -1,4 +1,5 @@
 ﻿using FluentResults;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CineMagic.Api.Application.Extensions
@@ -7,12 +8,12 @@ namespace CineMagic.Api.Application.Extensions
     {
         internal static ActionResult ToActionResult<TValue>(this Result<TValue> result)
         {
-            if (result.IsFailed) 
+            if (result.IsFailed)
             {
                 return new BadRequestResult();
             }
 
-            if (result.ValueOrDefault is not null)
+            if (result.ValueOrDefault is not Unit)
             {
                 return new OkObjectResult(result.ValueOrDefault);
             }

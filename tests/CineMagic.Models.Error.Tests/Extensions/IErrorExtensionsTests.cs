@@ -29,18 +29,17 @@ namespace CineMagic.Models.Error.Tests.Extensions
             var error = new CinerrorBuilder().Build();
 
             // act
-            Action act = () => error.GetErrorCode();
+            var errorCode = error.GetErrorCode();
 
             // assert
-            var excpetion = act.Should().Throw<InvalidOperationException>();
-            excpetion.WithMessage("Can not find 'CinerrorCode' in metadata.");
+            errorCode.Should().Be(CinerrorCode.None);
         }
 
         [Fact]
         public void GetErrorCode_WhenCalled_OnUnexpectedObjectType_ShouldThrow()
         {
             // arrange
-            var error = new Cinerror("eror", _metadata);       
+            var error = new Cinerror("eror", _metadata);
 
             // act
             Action act = () => error.GetErrorCode();

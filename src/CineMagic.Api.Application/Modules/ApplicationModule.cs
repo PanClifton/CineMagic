@@ -17,8 +17,9 @@ namespace CineMagic.Api.Application.Modules
 
             builder.RegisterMediatR(configuration);
 
-            builder.RegisterType<ApiRequestDispatcher>()
-             .As<IApiRequestDispatcher>().SingleInstance();         
+            builder
+                .RegisterType<ApiRequestDispatcher>()
+                .As<IApiRequestDispatcher>().SingleInstance();         
         }
     }
 }

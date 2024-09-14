@@ -37,7 +37,7 @@ namespace CineMagic.Common.Logging.Logger
 
             var message = formatter(state, exception);
 
-            if (string.IsNullOrEmpty(message) && exception == null)
+            if (string.IsNullOrEmpty(message) && exception is null)
             {
                 return;
             }

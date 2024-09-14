@@ -1,6 +1,5 @@
 ﻿using CineMagic.Models.Error.Builder;
 using CineMagic.Models.Error.Extensions;
-using Microsoft.VisualStudio.TestPlatform.CommunicationUtilities;
 
 namespace CineMagic.Models.Error.Tests.Extensions
 {
@@ -20,7 +19,6 @@ namespace CineMagic.Models.Error.Tests.Extensions
             // assert
             result.Should().Be(CinerrorCode.None);
         }
-
 
         [Fact]
         public void GetErrorCode_WhenCalled_OnCodeNotFound_ShouldThrow()

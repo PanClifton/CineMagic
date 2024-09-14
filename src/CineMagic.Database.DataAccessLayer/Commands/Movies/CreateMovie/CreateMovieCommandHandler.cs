@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using CineMagic.Common.StrongTypes;
 using CineMagic.Database.Entities;
 using CineMagic.Database.Repository;
 using CineMagic.Database.UnitOfWork;
@@ -25,7 +26,7 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie
             var movieEntity = _mapper.Map<MovieEntity>(request.MovieToCreate);
             await _repository.InsertAsync(movieEntity, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
-            return Result.Ok();
+            return VoidResult.Instance;
         }
     }
 }

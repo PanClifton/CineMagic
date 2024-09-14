@@ -13,12 +13,12 @@ namespace CineMagic.Api.Application.Extensions
                 return new BadRequestResult();
             }
 
-            if (result.ValueOrDefault is not Unit)
+            if (result.ValueOrDefault is Unit)
             {
-                return new OkObjectResult(result.ValueOrDefault);
+                return new NoContentResult();
             }
 
-            return new NoContentResult();
+            return new OkObjectResult(result.ValueOrDefault);        
         }
     }
 }

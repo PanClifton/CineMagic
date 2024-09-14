@@ -18,14 +18,9 @@ namespace CineMagic.Api.Controllers
             _apiRequestDispatcher = apiRequestDispatcher;
         }
 
-     
-
         [HttpPost]
         [ProducesResponseType(typeof(void), 200)]
-        public async Task<ActionResult> CreateAsync([FromBody] MovieDto movieToCreate, CancellationToken cancellationToken)
-        {
-            var result = await _apiRequestDispatcher.ProcessAsync(new CreateMovieApiRequest(movieToCreate), cancellationToken);
-            return new NoContentResult();
-        }
+        public async Task<ActionResult> CreateAsync([FromBody] MovieDto movieToCreate, CancellationToken cancellationToken) 
+            => await _apiRequestDispatcher.ProcessAsync(new CreateMovieApiRequest(movieToCreate), cancellationToken);
     }
 }

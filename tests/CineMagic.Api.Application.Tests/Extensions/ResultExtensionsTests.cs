@@ -1,11 +1,7 @@
-﻿using FluentResults;
-using CineMagic.Api.Application.Extensions;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using MediatR;
+﻿using CineMagic.Api.Application.Extensions;
 using CineMagic.Common.StrongTypes;
+using FluentResults;
+using MediatR;
 
 namespace CineMagic.Api.Application.Tests.Extensions
 {
@@ -15,9 +11,8 @@ namespace CineMagic.Api.Application.Tests.Extensions
         public void Test()
         {
             VoidResult.Instance.ToActionResult();
+            Result.Ok("hello").ToActionResult();
+            Result.Fail<string>("hello").ToActionResult();
         }
-
-    }
-
-   
+    }   
 }

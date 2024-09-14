@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MediatR;
+using CineMagic.Common.StrongTypes;
 
 namespace CineMagic.Api.Application.Tests.Extensions
 {
@@ -18,10 +19,5 @@ namespace CineMagic.Api.Application.Tests.Extensions
 
     }
 
-    public sealed class VoidResult : Result
-    {
-        private VoidResult() { }
-
-        public static Result<Unit> Instance => Unit.Value;
-    }
+   
 }

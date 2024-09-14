@@ -11,6 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\CineMagic.Common.StrongTypes\CineMagic.Common.StrongTypes.csproj" />
     <ProjectReference Include="..\CineMagic.Database.DataAccessLayer\CineMagic.Database.DataAccessLayer.csproj" />
   </ItemGroup>
 

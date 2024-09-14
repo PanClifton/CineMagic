@@ -26,10 +26,9 @@ namespace CineMagic.Database.Modules
 
             builder
                 .RegisterType<CineMagicContext>()
-                .AsSelf()
-                .InstancePerLifetimeScope();
+                .AsSelf();
             builder
-                .RegisterType<SaveChangesOnTimestampInterceptor>().As<IInterceptor>().InstancePerLifetimeScope();            
+                .RegisterType<SaveChangesOnTimestampInterceptor>().As<IInterceptor>().InstancePerLifetimeScope();
             builder
                 .RegisterGeneric(typeof(Repository<>))
                 .As(typeof(IRepository<>));

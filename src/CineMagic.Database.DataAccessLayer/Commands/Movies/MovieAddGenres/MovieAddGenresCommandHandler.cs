@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using CineMagic.Database.Entities;
+﻿using CineMagic.Database.Entities;
 using CineMagic.Database.Repository;
 using CineMagic.Database.UnitOfWork;
 using CineMagic.Models.Error.Extensions;

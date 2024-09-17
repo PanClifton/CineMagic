@@ -1,6 +1,7 @@
 ﻿using CineMagic.Api.Application.Dispatcher;
 using CineMagic.Api.Application.Handlers.Entites.DeleteEntity;
 using CineMagic.Api.Application.Handlers.Movies.CreateMovie;
+using CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie;
 using CineMagic.Database.Entities;
 using Microsoft.AspNetCore.Mvc;
 
@@ -23,6 +24,13 @@ namespace CineMagic.Api.Controllers
         [ProducesResponseType(typeof(void), 200)]
         public async Task<ActionResult> CreateAsync([FromBody] CreateMovieApiRequestBody movieToCreate, CancellationToken cancellationToken) 
             => await _apiRequestDispatcher.ProcessAsync(new CreateMovieApiRequest(movieToCreate), cancellationToken);
+
+     
+        [HttpPost]
+        [Route("{id:guid}/genres")]
+        [ProducesResponseType(typeof(void), 200)]
+        public async Task<ActionResult> AddGenresAsync(Guid id, [FromBody] MovieAddGenresApiRequestBody body, CancellationToken cancellationToken)
+          => await _apiRequestDispatcher.ProcessAsync(new MovieAddGenresApiRequest(id, body), cancellationToken);
 
         [Route("{id:guid}")]
         [HttpDelete]

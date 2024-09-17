@@ -21,5 +21,11 @@ namespace CineMagic.Api.Controllers
         [ProducesResponseType(typeof(void), 200)]
         public async Task<ActionResult> CreateAsync([FromBody] CreateMovieApiRequestBody movieToCreate, CancellationToken cancellationToken) 
             => await _apiRequestDispatcher.ProcessAsync(new CreateMovieApiRequest(movieToCreate), cancellationToken);
+
+        [Route("{id:guid}")]
+        [HttpDelete]
+        [ProducesResponseType(typeof(void), 200)]
+        public async Task<ActionResult> DeleteAsync(Guid id, CancellationToken cancellationToken)
+            => await _apiRequestDispatcher.ProcessAsync(new DeleteMovieApiRequest(id), cancellationToken);
     }
 }

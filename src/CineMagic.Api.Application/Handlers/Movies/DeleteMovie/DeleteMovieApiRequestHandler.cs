@@ -1,6 +1,4 @@
 ﻿using CineMagic.Database.DataAccessLayer;
-using CineMagic.Database.DataAccessLayer.Commands.Entities.DeleteEntity;
-using CineMagic.Database.Entities;
 using FluentResults;
 using MediatR;
 using Microsoft.Extensions.Logging;

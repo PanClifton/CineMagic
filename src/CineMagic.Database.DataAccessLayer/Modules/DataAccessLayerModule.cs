@@ -22,6 +22,7 @@ namespace CineMagic.Database.DataAccessLayer.Modules
             builder
                 .RegisterType<DataRequestDispatcher>()
                 .As<IDataRequestDispatcher>();
+
             builder
                 .RegisterGeneric(typeof(DeleteEntityCommandHandler<>))
                 .AsImplementedInterfaces();

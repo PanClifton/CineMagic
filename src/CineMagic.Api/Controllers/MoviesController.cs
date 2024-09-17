@@ -1,6 +1,7 @@
 ﻿using CineMagic.Api.Application.Dispatcher;
 using CineMagic.Api.Application.Handlers.Entites.DeleteEntity;
 using CineMagic.Api.Application.Handlers.Movies.CreateMovie;
+using CineMagic.Database.Entities;
 using Microsoft.AspNetCore.Mvc;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
@@ -27,6 +28,6 @@ namespace CineMagic.Api.Controllers
         [HttpDelete]
         [ProducesResponseType(typeof(void), 200)]
         public async Task<ActionResult> DeleteAsync(Guid id, CancellationToken cancellationToken)
-            => await _apiRequestDispatcher.ProcessAsync(DeleteEntityApiRequest.CreateDeleteMovie(id), cancellationToken);
+            => await _apiRequestDispatcher.ProcessAsync(new DeleteEntityApiRequest<MovieEntity>(id), cancellationToken);
     }
 }

@@ -1,20 +1,15 @@
 ﻿using CineMagic.Database.DataAccessLayer.Commands.Entities.DeleteEntity;
-using CineMagic.Database.DataAccessLayer.Requests;
 using CineMagic.Database.Entities;
 using MediatR;
 
 namespace CineMagic.Api.Application.Handlers.Entites.DeleteEntity;
 
-public class DeleteEntityApiRequest : IApiRequest<Unit>
+public class DeleteEntityApiRequest<TEntity> : IApiRequest<Unit> where TEntity : Entity
 {
-    public ICommandRequest DeleteCommand { get; }
+    public DeleteEntityCommand<TEntity> DeleteCommand { get; }
 
-    private DeleteEntityApiRequest(ICommandRequest deleteCommand)
+    public DeleteEntityApiRequest(Guid movieId)
     {
-        DeleteCommand = deleteCommand;
+        DeleteCommand = new DeleteEntityCommand<TEntity>(movieId);
     }
-
-    public static DeleteEntityApiRequest CreateDeleteMovie(Guid movieId) => new DeleteEntityApiRequest(new DeleteEntityCommand<MovieEntity>(movieId));
-
-
 }

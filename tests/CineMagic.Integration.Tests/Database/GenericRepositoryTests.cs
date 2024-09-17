@@ -5,7 +5,7 @@ namespace CineMagic.Integration.Tests.Database
 {
     [Collection(nameof(DatabaseCollection))]
     public class GenericRepositoryTests
-    {    
+    {
         private readonly DatabaseIntegrationTestFixture _fixture;
 
         public GenericRepositoryTests(DatabaseIntegrationTestFixture fixture)
@@ -60,7 +60,7 @@ namespace CineMagic.Integration.Tests.Database
             var movieToDelete = await _fixture.DatabaseContext.Movies.FirstAsync(x => x.Id == _fixture.RoomId);
 
             // act
-            _fixture.MovieRepository.Remove(movieToDelete);
+            await _fixture.MovieRepository.RemoveAsync(movieToDelete.Id);
             await _fixture.UnitOfWork.SaveChangesAsync(CancellationToken.None);
 
             // assert 
@@ -94,6 +94,6 @@ namespace CineMagic.Integration.Tests.Database
             movie.Should().BeEquivalentTo(expectedMovies, options => options.Excluding(p => p.CreatedAt).Excluding(p => p.LastUpdatedAt));
         }
 
-      
+
     }
 }

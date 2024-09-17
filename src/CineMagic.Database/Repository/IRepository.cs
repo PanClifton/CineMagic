@@ -11,7 +11,7 @@ namespace CineMagic.Database.Repository
         
         Task InsertAsync(TEntity entity, CancellationToken cancellationToken);
         
-        void Remove(TEntity entity);
+        Task RemoveAsync(Guid id);
         
         void Update(TEntity entity);
     }

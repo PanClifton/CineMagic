@@ -20,7 +20,7 @@ namespace CineMagic.Api.Application.Handlers.Movies.CreateMovie
 
         public async Task<Result<Unit>> Handle(CreateMovieApiRequest request, CancellationToken cancellationToken)
         {
-            var command = new CreateMovieCommand(request.MovieToCreate.ToMovieDto());
+            var command = new CreateMovieCommand(request.MovieToCreate);
             _logger.LogDebug("Movie creation started.");
             return await _dataRequestDispatcher.ProcessAsync(command, cancellationToken);
         }

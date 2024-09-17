@@ -31,11 +31,16 @@ public class CreateMovieApiRequestBody
         Year = year;
         Genre = genre;
         Rating = rating;
-    }
+    }   
 
-    internal MovieDto ToMovieDto()
+    public static implicit operator MovieDto(CreateMovieApiRequestBody createMovieApiRequestBody)
     {
-        return new(Guid.NewGuid(), Title, Description, Year, Genre, Rating);
+        return new(Guid.NewGuid(), 
+            createMovieApiRequestBody.Title, 
+            createMovieApiRequestBody.Description, 
+            createMovieApiRequestBody.Year, 
+            createMovieApiRequestBody.Genre, 
+            createMovieApiRequestBody.Rating);
     }
 }
 

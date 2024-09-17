@@ -7,21 +7,20 @@ using MediatR;
 
 namespace CineMagic.Database.DataAccessLayer.Commands.Entities.DeleteEntity
 {
-    public sealed class DeleteMovieCommandHandler : IRequestHandler<DeleteMovieCommand, Result<Unit>>
+    public sealed class DeleteEntityCommandHandler<TEntity> : IRequestHandler<DeleteEntityCommand<TEntity>, Result<Unit>> where TEntity : Entity
     {   
-        private readonly IRepository<MovieEntity> _repository;
+        private readonly IRepository<TEntity> _repository;
         private readonly IUnitOfWork _unitOfWork;
 
-        public DeleteMovieCommandHandler(IRepository<MovieEntity> repository, IUnitOfWork unitOfWork)
+        public DeleteEntityCommandHandler(IRepository<TEntity> repository, IUnitOfWork unitOfWork)
         {          
             _repository = repository;
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<Result<Unit>> Handle(DeleteMovieCommand request, CancellationToken cancellationToken)
+        public async Task<Result<Unit>> Handle(DeleteEntityCommand<TEntity> request, CancellationToken cancellationToken)
         {
-
-            await _repository.RemoveAsync(request.MovieId);
+            await _repository.RemoveAsync(request.EntityId);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return Result.Ok(Unit.Value);

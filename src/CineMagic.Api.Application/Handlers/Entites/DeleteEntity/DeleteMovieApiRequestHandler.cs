@@ -5,19 +5,19 @@ using Microsoft.Extensions.Logging;
 
 namespace CineMagic.Api.Application.Handlers.Entites.DeleteEntity
 {
-    internal sealed class DeleteMovieApiRequestHandler : IRequestHandler<DeleteMovieApiRequest, Result<Unit>>
+    internal sealed class DeleteEntityApiRequestHandler : IRequestHandler<DeleteEntityApiRequest, Result<Unit>>
     {
         private readonly IDataRequestDispatcher _dataRequestDispatcher;
 
-        private readonly ILogger<DeleteMovieApiRequestHandler> _logger;
+        private readonly ILogger<DeleteEntityApiRequestHandler> _logger;
 
-        public DeleteMovieApiRequestHandler(ILogger<DeleteMovieApiRequestHandler> logger, IDataRequestDispatcher dataRequestDispatcher)
+        public DeleteEntityApiRequestHandler(ILogger<DeleteEntityApiRequestHandler> logger, IDataRequestDispatcher dataRequestDispatcher)
         {
             _logger = logger;
             _dataRequestDispatcher = dataRequestDispatcher;
         }
 
-        public async Task<Result<Unit>> Handle(DeleteMovieApiRequest request, CancellationToken cancellationToken)
+        public async Task<Result<Unit>> Handle(DeleteEntityApiRequest request, CancellationToken cancellationToken)
         {
             _logger.LogDebug("Movie creation started.");
             return await _dataRequestDispatcher.ProcessAsync(request.DeleteCommand, cancellationToken);

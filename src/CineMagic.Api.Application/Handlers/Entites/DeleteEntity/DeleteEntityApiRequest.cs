@@ -5,16 +5,16 @@ using MediatR;
 
 namespace CineMagic.Api.Application.Handlers.Entites.DeleteEntity;
 
-public class DeleteMovieApiRequest : IApiRequest<Unit>
+public class DeleteEntityApiRequest : IApiRequest<Unit>
 {
     public ICommandRequest DeleteCommand { get; }
 
-    private DeleteMovieApiRequest(ICommandRequest deleteCommand)
+    private DeleteEntityApiRequest(ICommandRequest deleteCommand)
     {
         DeleteCommand = deleteCommand;
     }
 
-    public static DeleteMovieApiRequest CreateDeleteMovie(Guid movieId) => new DeleteMovieApiRequest(new DeleteEntityCommand<MovieEntity>(movieId));
+    public static DeleteEntityApiRequest CreateDeleteMovie(Guid movieId) => new DeleteEntityApiRequest(new DeleteEntityCommand<MovieEntity>(movieId));
 
 
 }

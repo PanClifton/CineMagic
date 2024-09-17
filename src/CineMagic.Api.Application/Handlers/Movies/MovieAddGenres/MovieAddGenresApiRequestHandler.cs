@@ -1,5 +1,4 @@
 ﻿using CineMagic.Database.DataAccessLayer;
-using CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie;
 using FluentResults;
 using MediatR;
 using Microsoft.Extensions.Logging;

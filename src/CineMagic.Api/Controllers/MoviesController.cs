@@ -1,6 +1,5 @@
 ﻿using CineMagic.Api.Application.Dispatcher;
 using CineMagic.Api.Application.Handlers.Movies.CreateMovie;
-using CineMagic.Models.DataTransferObjects;
 using Microsoft.AspNetCore.Mvc;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
@@ -20,7 +19,7 @@ namespace CineMagic.Api.Controllers
 
         [HttpPost]
         [ProducesResponseType(typeof(void), 200)]
-        public async Task<ActionResult> CreateAsync([FromBody] MovieDto movieToCreate, CancellationToken cancellationToken) 
+        public async Task<ActionResult> CreateAsync([FromBody] CreateMovieApiRequestBody movieToCreate, CancellationToken cancellationToken) 
             => await _apiRequestDispatcher.ProcessAsync(new CreateMovieApiRequest(movieToCreate), cancellationToken);
     }
 }

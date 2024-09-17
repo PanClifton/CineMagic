@@ -3,7 +3,7 @@ using FluentResults;
 using MediatR;
 using Microsoft.Extensions.Logging;
 
-namespace CineMagic.Api.Application.Handlers.Movies.CreateMovie
+namespace CineMagic.Api.Application.Handlers.Entites.DeleteEntity
 {
     internal sealed class DeleteMovieApiRequestHandler : IRequestHandler<DeleteMovieApiRequest, Result<Unit>>
     {
@@ -14,11 +14,11 @@ namespace CineMagic.Api.Application.Handlers.Movies.CreateMovie
         public DeleteMovieApiRequestHandler(ILogger<DeleteMovieApiRequestHandler> logger, IDataRequestDispatcher dataRequestDispatcher)
         {
             _logger = logger;
-            _dataRequestDispatcher = dataRequestDispatcher;          
+            _dataRequestDispatcher = dataRequestDispatcher;
         }
 
         public async Task<Result<Unit>> Handle(DeleteMovieApiRequest request, CancellationToken cancellationToken)
-        {            
+        {
             _logger.LogDebug("Movie creation started.");
             return await _dataRequestDispatcher.ProcessAsync(request.DeleteCommand, cancellationToken);
         }

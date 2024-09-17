@@ -1,4 +1,5 @@
 ﻿using CineMagic.Api.Application.Dispatcher;
+using CineMagic.Api.Application.Handlers.Entites.DeleteEntity;
 using CineMagic.Api.Application.Handlers.Movies.CreateMovie;
 using Microsoft.AspNetCore.Mvc;
 

@@ -8,14 +8,12 @@ using MediatR;
 namespace CineMagic.Database.DataAccessLayer.Commands.Entities.DeleteEntity
 {
     public sealed class DeleteMovieCommandHandler : IRequestHandler<DeleteMovieCommand, Result<Unit>>
-    {
-        private readonly IMapper _mapper;
+    {   
         private readonly IRepository<MovieEntity> _repository;
         private readonly IUnitOfWork _unitOfWork;
 
-        public DeleteMovieCommandHandler(IMapper mapper, IRepository<MovieEntity> repository, IUnitOfWork unitOfWork)
-        {
-            _mapper = mapper;
+        public DeleteMovieCommandHandler(IRepository<MovieEntity> repository, IUnitOfWork unitOfWork)
+        {          
             _repository = repository;
             _unitOfWork = unitOfWork;
         }

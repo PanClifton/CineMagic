@@ -9,13 +9,16 @@ public class DeleteEntityApiRequest : IApiRequest<Unit>
 {
     public ICommandRequest DeleteCommand { get; }
 
-    private DeleteEntityApiRequest(ICommandRequest deleteCommand)
+    public string EntityToBeDeleted { get; }
+
+    private DeleteEntityApiRequest(ICommandRequest deleteCommand, string entityToBeDeleted)
     {
         DeleteCommand = deleteCommand;
+        EntityToBeDeleted = entityToBeDeleted;
     }
 
-    public static DeleteEntityApiRequest CreateDelete<TEntity>(Guid movieId) where TEntity : Entity 
-        => new DeleteEntityApiRequest(new DeleteEntityCommand<TEntity>(movieId));
+    public static DeleteEntityApiRequest CreateDelete<TEntity>(Guid movieId) where TEntity : Entity
+        => new DeleteEntityApiRequest(new DeleteEntityCommand<TEntity>(movieId), typeof(TEntity).Name);
 
 
 }

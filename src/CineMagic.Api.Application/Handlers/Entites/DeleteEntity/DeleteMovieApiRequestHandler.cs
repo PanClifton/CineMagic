@@ -19,7 +19,7 @@ namespace CineMagic.Api.Application.Handlers.Entites.DeleteEntity
 
         public async Task<Result<Unit>> Handle(DeleteEntityApiRequest request, CancellationToken cancellationToken)
         {
-            _logger.LogDebug("Movie creation started.");
+            _logger.LogDebug($"Deleting '{request.EntityToBeDeleted}'.");
             return await _dataRequestDispatcher.ProcessAsync(request.DeleteCommand, cancellationToken);
         }
     }

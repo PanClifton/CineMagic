@@ -1,6 +1,6 @@
 ﻿using CineMagic.Database.DataAccessLayer.Requests;
 
-namespace CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie;
+namespace CineMagic.Database.DataAccessLayer.Commands.Entities.DeleteEntity;
 
 public sealed record DeleteMovieCommand : ICommandRequest
 {

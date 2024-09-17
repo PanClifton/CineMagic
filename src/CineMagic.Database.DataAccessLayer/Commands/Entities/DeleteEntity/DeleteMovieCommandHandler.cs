@@ -5,7 +5,7 @@ using CineMagic.Database.UnitOfWork;
 using FluentResults;
 using MediatR;
 
-namespace CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie
+namespace CineMagic.Database.DataAccessLayer.Commands.Entities.DeleteEntity
 {
     public sealed class DeleteMovieCommandHandler : IRequestHandler<DeleteMovieCommand, Result<Unit>>
     {
@@ -22,10 +22,10 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie
 
         public async Task<Result<Unit>> Handle(DeleteMovieCommand request, CancellationToken cancellationToken)
         {
-     
+
             await _repository.RemoveAsync(request.MovieId);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
-      
+
             return Result.Ok(Unit.Value);
         }
     }

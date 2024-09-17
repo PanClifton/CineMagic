@@ -1,4 +1,5 @@
-﻿using CineMagic.Models.Error.Extensions;
+﻿using CineMagic.Common.StrongTypes;
+using CineMagic.Models.Error.Extensions;
 using FluentResults;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -12,10 +13,10 @@ namespace CineMagic.Api.Application.Extensions
             if (result.IsFailed)
             {
                 var code = result.GetErrorCode();
-                return new BadRequestResult();
+                return new BadRequestObjectResult("");
             }
 
-            if (result.ValueOrDefault is Unit)
+            if (result is Result<Unit>)
             {
                 return new NoContentResult();
             }

@@ -2,6 +2,7 @@
 using CineMagic.Api.Application.Handlers.Movies.CreateMovie;
 using CineMagic.Models.DataTransferObjects;
 using Microsoft.AspNetCore.Mvc;
+using Swashbuckle.AspNetCore.Annotations;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 

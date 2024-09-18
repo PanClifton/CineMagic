@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 
 namespace CineMagic.Database.UnitOfWork
 {
-    public sealed class UnitOfWork : IUnitOfWork
+    internal sealed class UnitOfWork : IUnitOfWork
     {
         private readonly CineMagicContext _context;
         private readonly ILogger<UnitOfWork> _logger;

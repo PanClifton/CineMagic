@@ -8,7 +8,6 @@ using CineMagic.Database.UnitOfWork;
 using CineMagic.Database.DataAccessLayer;
 using CineMagic.Models.DataTransferObjects;
 using CineMagic.Database.DataAccessLayer.Modules;
-using Moq;
 using Microsoft.Extensions.Logging;
 
 namespace CineMagic.Integration.Tests

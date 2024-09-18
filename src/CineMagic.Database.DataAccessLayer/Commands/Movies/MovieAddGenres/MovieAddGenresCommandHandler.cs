@@ -11,9 +11,9 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie
 {
     public sealed class MovieAddGenresCommandHandler : IRequestHandler<MovieAddGenresCommand, Result<Unit>>
     {
-        private readonly IRepository<MovieEntity> _movieRepository;
-        private readonly IRepository<GenreEntity> _genreRepository;
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IRepository<MovieEntity> _movieRepository;
+        private readonly IRepository<GenreEntity> _genreRepository;     
 
         public MovieAddGenresCommandHandler(IUnitOfWork unitOfWork, IRepository<MovieEntity> movieRepository, IRepository<GenreEntity> genreRepository)
         {

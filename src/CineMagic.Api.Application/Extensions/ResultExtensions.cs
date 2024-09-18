@@ -10,8 +10,7 @@ namespace CineMagic.Api.Application.Extensions
         internal static ActionResult ToActionResult<TValue>(this Result<TValue> result)
         {
             if (result.IsFailed)
-            {
-                var code = result.GetErrorCode();
+            {             
                 return new BadRequestObjectResult(result.ToApiErrorResponse());
             }
 

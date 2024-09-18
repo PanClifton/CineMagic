@@ -30,14 +30,14 @@ namespace CineMagic.Models.Error.Extensions
             return result.Errors[0].GetErrorCode();
         }
 
-        public static ApiErrorResponse ToApiErrorResponse<TValue>(this Result<TValue> result)
+        public static ApiErrorResponseBody ToApiErrorResponseBody<TValue>(this Result<TValue> result)
         {
             if (!result.IsFailed)
             {
-                throw new InvalidOperationException($"Succesfull result can not be parsed to '{nameof(ApiErrorResponse)}'.");
+                throw new InvalidOperationException($"Succesfull result can not be parsed to '{nameof(ApiErrorResponseBody)}'.");
             }
             
-            return new ApiErrorResponse(result.Errors.Select(e => e.Message));
+            return new ApiErrorResponseBody(result.Errors.Select(e => e.Message));
         }
     }
 }

@@ -45,7 +45,7 @@ namespace CineMagic.Models.Error.Tests.Extensions
         public void ToApiErrorResponse_WhenCalled_OnSucces_ShouldThrow()
         {
             // act
-            Action act = () => Result.Ok().ToApiErrorResponse();
+            Action act = () => Result.Ok("some value").ToApiErrorResponseBody();
 
             // assert
             var exception = act.Should().Throw<InvalidOperationException>();
@@ -56,10 +56,10 @@ namespace CineMagic.Models.Error.Tests.Extensions
         public void ToApiErrorResponse_WhenCalled_ShouldRetiurnExpected()
         {
             // arrange
-            var expectedErrorResponse = new ApiErrorResponse(new[] { "Error from inner space" });
+            var expectedErrorResponse = new ApiErrorResponseBody(new[] { "Error from inner space" });
 
             // act
-            var result = Result.Fail("Error from inner space").ToApiErrorResponse();
+            var result = Result.Fail<int>("Error from inner space").ToApiErrorResponseBody();
 
             // assert
             result.Should().BeEquivalentTo(expectedErrorResponse);

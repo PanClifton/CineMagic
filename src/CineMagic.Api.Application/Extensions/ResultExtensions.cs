@@ -11,7 +11,7 @@ namespace CineMagic.Api.Application.Extensions
         {
             if (result.IsFailed)
             {             
-                return new BadRequestObjectResult(result.ToApiErrorResponse());
+                return new BadRequestObjectResult(result.ToApiErrorResponseBody());
             }
 
             if (result is Result<Unit>)

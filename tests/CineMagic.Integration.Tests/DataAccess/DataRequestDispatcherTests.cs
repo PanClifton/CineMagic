@@ -46,7 +46,7 @@ namespace CineMagic.Integration.Tests.DataAccess
         public async Task CreateMovieCommand_And_GetMovieByIdQuery_ShouldActAsExpected()
         {
             // arrange
-            var movie = _fixture.CreateMovie();            
+            var movie = _fixture.CreateMovie();
 
             var command = new CreateMovieCommand(movie);
 
@@ -59,6 +59,14 @@ namespace CineMagic.Integration.Tests.DataAccess
 
             // cleanup
             await _fixture.RemoveMovie(movie.Id);
+        }
+
+        [Fact]
+        public async Task MovieAddGenresCommand_Test()
+        {
+            var command = new MovieAddGenresCommand(Guid.Parse("f2e67f44-bf01-4ed8-b24d-dde4e4575ca3"), [Guid.Parse("bf616d8f-7598-11ef-9a0f-0242ac120002"), Guid.Parse("bf6363b3-7598-11ef-9a0f-0242ac120002")]);
+
+            var result = await _fixture.DataRequestDispatcher.ProcessAsync(command, CancellationToken.None);
         }
     }
 }

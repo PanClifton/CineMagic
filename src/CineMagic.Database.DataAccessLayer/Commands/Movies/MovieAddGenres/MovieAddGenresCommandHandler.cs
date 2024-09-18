@@ -1,6 +1,7 @@
 ﻿using CineMagic.Database.Entities;
 using CineMagic.Database.Repository;
 using CineMagic.Database.UnitOfWork;
+using CineMagic.Models.Error;
 using CineMagic.Models.Error.Extensions;
 using FluentResults;
 using MediatR;
@@ -14,7 +15,7 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie
         private readonly IRepository<GenreEntity> _genreRepository;
         private readonly IUnitOfWork _unitOfWork;
 
-        public MovieAddGenresCommandHandler(IRepository<MovieEntity> movieRepository, IUnitOfWork unitOfWork, IRepository<GenreEntity> genreRepository)
+        public MovieAddGenresCommandHandler(IUnitOfWork unitOfWork, IRepository<MovieEntity> movieRepository, IRepository<GenreEntity> genreRepository)
         {
             _movieRepository = movieRepository;
             _unitOfWork = unitOfWork;
@@ -23,10 +24,15 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie
 
         public async Task<Result<Unit>> Handle(MovieAddGenresCommand request, CancellationToken cancellationToken)
         {
-            var movie = await _movieRepository.GetByIdAsync(request.MovieId, cancellationToken);
+            var movie = await _movieRepository
+                                .GetByAsync(x => x.Id == request.MovieId, cancellationToken)
+                                .Include(x => x.Genres)
+                                .FirstOrDefaultAsync();
+
             if (movie is null)
             {
-                return Result.Fail("Movie entiy not found.").WithErrorCode(Models.Error.CinerrorCode.NotFound);
+                return Result.Fail("Movie entiy not found.")
+                        .WithErrorCode(CinerrorCode.NotFound);
             }
 
             var genres = await _genreRepository.GetByAsync(g => request.GenreIds.Contains(g.Id), cancellationToken).ToListAsync();

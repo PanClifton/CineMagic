@@ -1,4 +1,5 @@
-﻿using FluentResults;
+﻿using CineMagic.Models.Error.Models;
+using FluentResults;
 
 namespace CineMagic.Models.Error.Extensions
 {
@@ -19,7 +20,7 @@ namespace CineMagic.Models.Error.Extensions
             return result;
         }
 
-        public static CinerrorCode GetErrorCode<TValue>(this Result<TValue> result )
+        public static CinerrorCode GetErrorCode<TValue>(this Result<TValue> result)
         {
             if (!result.IsFailed)
             {
@@ -27,6 +28,16 @@ namespace CineMagic.Models.Error.Extensions
             }
 
             return result.Errors[0].GetErrorCode();
+        }
+
+        public static ApiErrorResponse ToApiErrorResponse(this Result result)
+        {
+            if (!result.IsFailed)
+            {
+                throw new InvalidOperationException($"Succesfull result can not be parsed to '{nameof(ApiErrorResponse)}'.");
+            }
+            
+            return new ApiErrorResponse(result.Errors.Select(e => e.Message));
         }
     }
 }

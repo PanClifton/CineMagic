@@ -1,5 +1,6 @@
 ﻿using FluentResults;
 using CineMagic.Models.Error.Extensions;
+using CineMagic.Models.Error.Models;
 
 namespace CineMagic.Models.Error.Tests.Extensions
 {
@@ -31,13 +32,38 @@ namespace CineMagic.Models.Error.Tests.Extensions
         {
             // arrange
             var result = Result.Fail("error").WithErrorCode(CinerrorCode.NotFound);
-         
+
             // act
             Action act = () => result.WithErrorCode(CinerrorCode.NotFound);
 
             // assert
             var exception = act.Should().Throw<InvalidOperationException>();
             exception.WithMessage("Error code already added to 'Metadata'.");
+        }
+
+        [Fact]
+        public void ToApiErrorResponse_WhenCalled_OnSucces_ShouldThrow()
+        {
+            // act
+            Action act = () => Result.Ok().ToApiErrorResponse();
+
+            // assert
+            var exception = act.Should().Throw<InvalidOperationException>();
+            exception.WithMessage("Succesfull result can not be parsed to 'ApiErrorResponse'.");
+        }
+
+        [Fact]
+        public void ToApiErrorResponse_WhenCalled_ShouldRetiurnExpected()
+        {
+            // arrange
+            var expectedErrorResponse = new ApiErrorResponse(new[] { "Error from inner space" });
+
+            // act
+            var result = Result.Fail("Error from inner space").ToApiErrorResponse();
+
+            // assert
+            result.Should().BeEquivalentTo(expectedErrorResponse);
+
         }
 
         private readonly Dictionary<string, object> _metadata = new Dictionary<string, object>()

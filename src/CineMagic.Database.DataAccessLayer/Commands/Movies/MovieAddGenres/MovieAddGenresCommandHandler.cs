@@ -35,8 +35,7 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie
                 movie.Genres.AddRange(genres);
             }
 
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
-            return Result.Ok(Unit.Value);
+            return await _unitOfWork.SaveChangesAsync(cancellationToken);
         }
     }
 }

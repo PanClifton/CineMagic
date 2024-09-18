@@ -30,5 +30,3 @@ public class MovieAddGenresApiRequestBody
         GenreIds = genreIds;
     }
 }
-
-

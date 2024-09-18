@@ -16,11 +16,8 @@ public class CreateMovieApiRequest : IApiRequest<Unit>
 public class CreateMovieApiRequestBody
 {
     public string Title { get; }
-
     public string Description { get; }
-
     public string Year { get; }
-
     public string Genre { get; }
     public int Rating { get; }
 

@@ -7,11 +7,10 @@ namespace CineMagic.Api.Application.Handlers.Movies.CreateMovie
 {
     internal sealed class MovieAddGenresApiRequestHandler : IRequestHandler<MovieAddGenresApiRequest, Result<Unit>>
     {
-        private readonly IDataRequestDispatcher _dataRequestDispatcher;
+        private readonly ILogger<MovieAddGenresApiRequestHandler> _logger;
+        private readonly IDataRequestDispatcher _dataRequestDispatcher;        
 
-        private readonly ILogger<CreateMovieApiRequestHandler> _logger;
-
-        public MovieAddGenresApiRequestHandler(ILogger<CreateMovieApiRequestHandler> logger, IDataRequestDispatcher dataRequestDispatcher)
+        public MovieAddGenresApiRequestHandler(ILogger<MovieAddGenresApiRequestHandler> logger, IDataRequestDispatcher dataRequestDispatcher)
         {
             _logger = logger;
             _dataRequestDispatcher = dataRequestDispatcher;          

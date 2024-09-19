@@ -49,7 +49,7 @@ namespace CineMagic.Models.Error.Tests.Extensions
 
             // assert
             var exception = act.Should().Throw<InvalidOperationException>();
-            exception.WithMessage("Succesfull result can not be parsed to 'ApiErrorResponse'.");
+            exception.WithMessage("Succesfull result can not be parsed to 'ApiErrorResponseBody'.");
         }
 
         [Fact]

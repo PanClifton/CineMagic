@@ -3,6 +3,7 @@ using CineMagic.Database.Repository;
 using CineMagic.Models.Error.Extensions;
 using FluentResults;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace CineMagic.Database.DataAccessLayer.Queries.Movie.GetMovieById
 {
@@ -17,7 +18,10 @@ namespace CineMagic.Database.DataAccessLayer.Queries.Movie.GetMovieById
 
         public async Task<Result<MovieEntity>> Handle(GetMovieByIdQuery request, CancellationToken cancellationToken)
         {
-            var movie = await _movieRepository.GetByIdAsync(request.MovieId, cancellationToken);
+            var movie = await _movieRepository
+                                .GetByAsync(m => m.Id == request.MovieId, cancellationToken)
+                                .Include(x => x.Genres).FirstOrDefaultAsync();
+
             if (movie is null)
             {
                 return Result.Fail("Movie not found.").WithErrorCode(Models.Error.CinerrorCode.NotFound);

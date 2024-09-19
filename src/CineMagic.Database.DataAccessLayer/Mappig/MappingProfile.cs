@@ -8,7 +8,9 @@ public class MappingProfile : Profile
 {
     public MappingProfile() 
     {
-        CreateMap<MovieEntity, MovieDto>().ReverseMap();
+        CreateMap<MovieEntity, MovieDto>()
+            .ForMember(d => d.Id, o => o.MapFrom(source => source.Id))
+            .ReverseMap();
         CreateMap<GenreEntity, GenreDto>().ReverseMap();
     } 
 }

@@ -13,6 +13,11 @@ public sealed record MovieDto : DataTransferObject
         Title = title;
         Description = description;
         Year = year;
-        Rating = rating;        
+        Rating = rating;
+    }
+
+    public MovieDto(Guid id, string title, string description, string year, int rating, IEnumerable<GenreDto> genres) : this(id, title, description, year, rating)
+    { 
+        Genres = genres;
     }
 }

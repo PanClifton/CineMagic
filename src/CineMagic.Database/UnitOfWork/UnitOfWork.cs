@@ -45,7 +45,7 @@ namespace CineMagic.Database.UnitOfWork
                 _logger.LogError(ex, "Exception thrown on save changes.");
                 return Result
                         .Fail("Exception thrown on save changes.")
-                        .WithErrorCode(CinerrorCode.InternalError);
+                        .WithErrorCode(CinerrorCode.InternalServerError);
             }
 
             return Result.Ok(Unit.Value);

@@ -47,13 +47,12 @@ namespace CineMagic.Integration.Tests
             return builder.Build();
         }     
 
-        public MovieEntity CreateDummyMovieEntity(Guid movieId, string title = "Batman Returns", string genre = "Action")
+        public MovieEntity CreateDummyMovieEntity(Guid movieId, string title = "Batman Returns")
         {
             var movie = new MovieEntity()
             {
                 Id = movieId,
-                Title = title,
-                Genre = genre,
+                Title = title,   
                 Description = "some description",
                 Year = "1992",
                 Rating = 4
@@ -64,7 +63,7 @@ namespace CineMagic.Integration.Tests
 
         public MovieDto CreateMovie()
         {
-            var movie = new MovieDto(Guid.NewGuid(), "Terminator", "description", "1980", "scfi", 5);
+            var movie = new MovieDto(Guid.NewGuid(), "Terminator", "description", "1980", 5);
             _movieIdsToDelete.Add(movie.Id);
 
             return movie;
@@ -74,10 +73,10 @@ namespace CineMagic.Integration.Tests
         {
             return new List<MovieDto>
             {
-                new MovieDto(FirstBloodId, title: "First Blood",description: "some description", year: "1992", genre: "Action", rating: 4),
-                new MovieDto(AnimatrixId, title: "Animatrix",description: "some description", year: "1992", genre: "Action", rating: 4),
-                new MovieDto(BatmanId, title: "Batman Returns",description: "some description", year: "1992", genre: "Action", rating: 4),
-                new MovieDto(RoomId, title: "The Room",description: "some description", year: "1992", genre: "Action", rating: 4),
+                new MovieDto(FirstBloodId, title: "First Blood",description: "some description", year: "1992",  rating: 4),
+                new MovieDto(AnimatrixId, title: "Animatrix",description: "some description", year: "1992", rating: 4),
+                new MovieDto(BatmanId, title: "Batman Returns",description: "some description", year: "1992", rating: 4),
+                new MovieDto(RoomId, title: "The Room",description: "some description", year: "1992", rating: 4),
             };
         }
 

@@ -7,7 +7,7 @@
 
     public interface IWithCinerrorCodeBuilder
     {
-        ICompleteBuild WithCinerrorCode(CinerrorCode metadata);       
+        ICompleteBuild WithCinerrorCode(CinerrorCode code);       
     }
 
     public interface ICompleteBuild

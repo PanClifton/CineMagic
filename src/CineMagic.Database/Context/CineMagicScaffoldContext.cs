@@ -9,6 +9,7 @@ namespace CineMagic.Database.Context
         private readonly ContextConfiguration _contextConfiguration;
 
         public DbSet<MovieEntity> Movies { get; set; }
+        public DbSet<GenreEntity> Genres { get; set; }
 
         public CineMagicScaffoldContext(ContextConfiguration configuration)
         {

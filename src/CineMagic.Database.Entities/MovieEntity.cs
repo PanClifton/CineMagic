@@ -13,6 +13,9 @@ namespace CineMagic.Database.Entities
         public string Year { get; set; }
 
         public string Genre { get; set; }
+
+        public virtual List<GenreEntity> Genres { get; } = [];
+
         public int Rating { get; set; }
     }
 }

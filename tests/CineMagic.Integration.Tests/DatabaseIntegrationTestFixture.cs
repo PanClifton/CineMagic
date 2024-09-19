@@ -8,6 +8,7 @@ using CineMagic.Database.UnitOfWork;
 using CineMagic.Database.DataAccessLayer;
 using CineMagic.Models.DataTransferObjects;
 using CineMagic.Database.DataAccessLayer.Modules;
+using Microsoft.Extensions.Logging;
 
 namespace CineMagic.Integration.Tests
 {
@@ -37,8 +38,10 @@ namespace CineMagic.Integration.Tests
                           .Build();
 
             var builder = new ContainerBuilder();
+            
             builder.RegisterInstance<IConfiguration>(configuration);
-
+            var loggerMock = new Mock<ILogger<UnitOfWork>>();
+            builder.RegisterInstance(loggerMock.Object);
             builder.RegisterModule(new DatabaseModule());
             builder.RegisterModule(new DataAccessLayerModule());        
             return builder.Build();

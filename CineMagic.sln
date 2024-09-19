@@ -31,6 +31,14 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CineMagic.Models.Error", "s
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CineMagic.Models.Error.Tests", "tests\CineMagic.Models.Error.Tests\CineMagic.Models.Error.Tests.csproj", "{20F28E62-02D6-47A6-94E6-3E24BF17682E}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "04 - Common", "04 - Common", "{1A36D182-F474-48D4-A070-0FFFC012DDEF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMagic.Common.Logging", "src\CineMagic.Common.Logging\CineMagic.Common.Logging.csproj", "{8162B08E-6482-48A7-923B-034D938A7ECA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMagic.Api.Application.Tests", "tests\CineMagic.Api.Application.Tests\CineMagic.Api.Application.Tests.csproj", "{C1F835F7-7893-4F05-B464-A914589EE6D3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMagic.Common.StrongTypes", "src\CineMagic.Common.StrongTypes\CineMagic.Common.StrongTypes.csproj", "{AF5407C5-470C-44A1-8AB8-DBA92EE8EAB8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -73,6 +81,18 @@ Global
 		{20F28E62-02D6-47A6-94E6-3E24BF17682E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{20F28E62-02D6-47A6-94E6-3E24BF17682E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{20F28E62-02D6-47A6-94E6-3E24BF17682E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8162B08E-6482-48A7-923B-034D938A7ECA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8162B08E-6482-48A7-923B-034D938A7ECA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8162B08E-6482-48A7-923B-034D938A7ECA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8162B08E-6482-48A7-923B-034D938A7ECA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C1F835F7-7893-4F05-B464-A914589EE6D3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C1F835F7-7893-4F05-B464-A914589EE6D3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C1F835F7-7893-4F05-B464-A914589EE6D3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C1F835F7-7893-4F05-B464-A914589EE6D3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF5407C5-470C-44A1-8AB8-DBA92EE8EAB8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF5407C5-470C-44A1-8AB8-DBA92EE8EAB8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF5407C5-470C-44A1-8AB8-DBA92EE8EAB8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF5407C5-470C-44A1-8AB8-DBA92EE8EAB8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -90,6 +110,10 @@ Global
 		{F47440F2-C8F7-42B1-8BC8-D04D41CEAA3D} = {DCF0F889-F173-4E12-9CFC-DA1BA1D58C19}
 		{CB32E855-8946-4A0B-B602-20EF1E95D7E9} = {25F36FCE-F633-4F05-8CCE-3439A182208A}
 		{20F28E62-02D6-47A6-94E6-3E24BF17682E} = {67DA7938-6B0A-48C5-8B40-474DBDF29B1B}
+		{1A36D182-F474-48D4-A070-0FFFC012DDEF} = {D084FBBD-E0FA-46C9-B3E3-F496D99E7FCE}
+		{8162B08E-6482-48A7-923B-034D938A7ECA} = {1A36D182-F474-48D4-A070-0FFFC012DDEF}
+		{C1F835F7-7893-4F05-B464-A914589EE6D3} = {67DA7938-6B0A-48C5-8B40-474DBDF29B1B}
+		{AF5407C5-470C-44A1-8AB8-DBA92EE8EAB8} = {1A36D182-F474-48D4-A070-0FFFC012DDEF}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {6F5EF5D4-C821-4EEE-82B4-46F94C246379}

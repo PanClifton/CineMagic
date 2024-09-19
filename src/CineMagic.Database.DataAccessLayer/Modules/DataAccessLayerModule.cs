@@ -3,6 +3,7 @@ using MediatR.Extensions.Autofac.DependencyInjection.Builder;
 using MediatR.Extensions.Autofac.DependencyInjection;
 using AutoMapper.Contrib.Autofac.DependencyInjection;
 using CineMagic.Database.DataAccessLayer.Mappig;
+using CineMagic.Database.DataAccessLayer.Commands.Entities.DeleteEntity;
 
 namespace CineMagic.Database.DataAccessLayer.Modules
 {
@@ -18,8 +19,13 @@ namespace CineMagic.Database.DataAccessLayer.Modules
 
             builder.RegisterMediatR(configuration);
 
-            builder.RegisterType<DataRequestDispatcher>()
-             .As<IDataRequestDispatcher>().SingleInstance();
+            builder
+                .RegisterType<DataRequestDispatcher>()
+                .As<IDataRequestDispatcher>();
+
+            builder
+                .RegisterGeneric(typeof(DeleteEntityCommandHandler<>))
+                .AsImplementedInterfaces();
 
             builder.RegisterAutoMapper(typeof(MappingProfile).Assembly);
         }

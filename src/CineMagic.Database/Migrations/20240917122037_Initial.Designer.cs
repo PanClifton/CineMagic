@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CineMagic.Database.Migrations
 {
     [DbContext(typeof(CineMagicScaffoldContext))]
-    [Migration("20240912140328_initial")]
-    partial class initial
+    [Migration("20240917122037_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -21,6 +21,21 @@ namespace CineMagic.Database.Migrations
             modelBuilder
                 .HasAnnotation("ProductVersion", "8.0.8")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
+
+            modelBuilder.Entity("CineMagic.Database.Entities.GenreEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Genre")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Genres");
+                });
 
             modelBuilder.Entity("CineMagic.Database.Entities.MovieEntity", b =>
                 {
@@ -56,6 +71,36 @@ namespace CineMagic.Database.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Movie");
+                });
+
+            modelBuilder.Entity("GenreEntityMovieEntity", b =>
+                {
+                    b.Property<Guid>("GenresId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("MoviesId")
+                        .HasColumnType("char(36)");
+
+                    b.HasKey("GenresId", "MoviesId");
+
+                    b.HasIndex("MoviesId");
+
+                    b.ToTable("GenreEntityMovieEntity");
+                });
+
+            modelBuilder.Entity("GenreEntityMovieEntity", b =>
+                {
+                    b.HasOne("CineMagic.Database.Entities.GenreEntity", null)
+                        .WithMany()
+                        .HasForeignKey("GenresId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CineMagic.Database.Entities.MovieEntity", null)
+                        .WithMany()
+                        .HasForeignKey("MoviesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

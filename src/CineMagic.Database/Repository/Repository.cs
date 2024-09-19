@@ -15,9 +15,9 @@ namespace CineMagic.Database.Repository
             _entities = context.Set<TEntity>();
         }
 
-        public void Remove(TEntity entity)
+        public async Task RemoveAsync(Guid id)
         {
-            _entities.Remove(entity);
+            await _entities.Where(x => x.Id == id).ExecuteDeleteAsync();
         }
 
         public IQueryable<TEntity> GetByAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken cancellationToken)

@@ -30,11 +30,12 @@ public class CreateMovieApiRequestBody
 
     public static implicit operator MovieDto(CreateMovieApiRequestBody createMovieApiRequestBody)
     {
-        return new(Guid.NewGuid(),
-            createMovieApiRequestBody.Title,
+        return new(createMovieApiRequestBody.Title,
             createMovieApiRequestBody.Description,
             createMovieApiRequestBody.Year,
-            createMovieApiRequestBody.Rating);
+            createMovieApiRequestBody.Rating,
+            new List<GenreDto>(), 
+            Guid.NewGuid());
     }
 }
 

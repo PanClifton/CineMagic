@@ -20,7 +20,8 @@ namespace CineMagic.Database.DataAccessLayer.Queries.Movie.GetMovieById
         {
             var movie = await _movieRepository
                                 .GetByAsync(m => m.Id == request.MovieId, cancellationToken)
-                                .Include(x => x.Genres).FirstOrDefaultAsync();
+                                .Include(x => x.Genres)
+                                .FirstOrDefaultAsync();
 
             if (movie is null)
             {

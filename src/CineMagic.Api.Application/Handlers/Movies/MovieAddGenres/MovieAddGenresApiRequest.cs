@@ -1,5 +1,4 @@
 ﻿using CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie;
-using CineMagic.Models.DataTransferObjects;
 using MediatR;
 
 namespace CineMagic.Api.Application.Handlers.Movies.CreateMovie;
@@ -9,9 +8,9 @@ public class MovieAddGenresApiRequest : IApiRequest<Unit>
     public Guid MovieId { get; }
     public MovieAddGenresApiRequestBody Body { get; }
 
-    public MovieAddGenresApiRequest(Guid movieId, MovieAddGenresApiRequestBody Body)
+    public MovieAddGenresApiRequest(Guid movieId, MovieAddGenresApiRequestBody body)
     {
-        this.Body = Body;
+        Body = body;
         MovieId = movieId;
     }
 

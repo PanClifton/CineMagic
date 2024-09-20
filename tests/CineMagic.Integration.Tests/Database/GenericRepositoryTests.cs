@@ -88,7 +88,7 @@ namespace CineMagic.Integration.Tests.Database
             var expectedMovies = new List<MovieEntity> { _fixture.CreateDummyMovieEntity(_fixture.FirstBloodId, "First Blood") };
 
             // act
-            var movie = await _fixture.MovieRepository.GetByAsync(x => x.Id == _fixture.FirstBloodId, CancellationToken.None).ToListAsync();
+            var movie = await _fixture.MovieRepository.Where(x => x.Id == _fixture.FirstBloodId, CancellationToken.None).ToListAsync();
 
             // assert 
             movie.Should().BeEquivalentTo(expectedMovies, options => options.Excluding(p => p.CreatedAt).Excluding(p => p.LastUpdatedAt));

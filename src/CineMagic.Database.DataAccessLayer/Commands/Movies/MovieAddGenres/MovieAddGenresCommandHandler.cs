@@ -25,7 +25,7 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie
         public async Task<Result<Unit>> Handle(MovieAddGenresCommand request, CancellationToken cancellationToken)
         {
             var movie = await _movieRepository
-                                .GetByAsync(x => x.Id == request.MovieId, cancellationToken)
+                                .Where(x => x.Id == request.MovieId, cancellationToken)
                                 .Include(x => x.Genres)
                                 .FirstOrDefaultAsync();
 
@@ -35,7 +35,7 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie
                         .WithErrorCode(CinerrorCode.NotFound);
             }
 
-            var genres = await _genreRepository.GetByAsync(g => request.GenreIds.Contains(g.Id), cancellationToken).ToListAsync();
+            var genres = await _genreRepository.Where(g => request.GenreIds.Contains(g.Id), cancellationToken).ToListAsync();
             if (genres.Count > 0)
             {
                 movie.Genres.AddRange(genres);

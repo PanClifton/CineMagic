@@ -1,4 +1,6 @@
-﻿namespace CineMagic.Api;
+﻿using CineMagic.Api.Extensions;
+
+namespace CineMagic.Api;
 
 public class Startup
 {
@@ -14,6 +16,7 @@ public class Startup
         app.UseRouting();
         app.UseAuthentication();
         app.UseAuthorization();
+        app.UseExceptionsHandler();
         app.UseEndpoints(endpoints => { endpoints.MapControllers(); });
         app.UseSwagger();
         app.UseSwaggerUI();

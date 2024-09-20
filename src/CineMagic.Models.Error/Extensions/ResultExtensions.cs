@@ -37,7 +37,7 @@ namespace CineMagic.Models.Error.Extensions
                 throw new InvalidOperationException($"Succesfull result can not be parsed to '{nameof(ApiErrorResponseBody)}'.");
             }
             
-            return new ApiErrorResponseBody(result.Errors.Select(e => e.Message));
+            return ApiErrorResponseBody.Create(result.Errors.Select(e => e.Message).ToArray());
         }
     }
 }

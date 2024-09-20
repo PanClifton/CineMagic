@@ -45,7 +45,7 @@ namespace CineMagic.Api.Application.Tests.Extensions
             {
                 { 
                     Result.Fail("fail"),
-                    new BadRequestObjectResult(new ApiErrorResponseBody(["fail"]))
+                    new BadRequestObjectResult(ApiErrorResponseBody.Create("fail"))
                 },
             };
         }

@@ -56,7 +56,7 @@ namespace CineMagic.Models.Error.Tests.Extensions
         public void ToApiErrorResponse_WhenCalled_ShouldRetiurnExpected()
         {
             // arrange
-            var expectedErrorResponse = new ApiErrorResponseBody(["Error from inner space"]);
+            var expectedErrorResponse = ApiErrorResponseBody.Create("Error from inner space");
 
             // act
             var result = Result.Fail<int>("Error from inner space").ToApiErrorResponseBody();

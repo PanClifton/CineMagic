@@ -4,9 +4,14 @@
     {
         public IEnumerable<string> Errors { get; }
 
-        internal ApiErrorResponseBody(IEnumerable<string> errors)
+        private ApiErrorResponseBody(IEnumerable<string> errors)
         {
             Errors = errors;
+        }
+
+        public static ApiErrorResponseBody Create(params string[] errors)
+        {
+            return new ApiErrorResponseBody(errors);
         }
     }
 }

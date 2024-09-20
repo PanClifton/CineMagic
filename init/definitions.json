@@ -25,9 +25,9 @@
         {
             "source": "externally_configured_exchange",
             "vhost": "/",
-            "destination": "externally_configured_queue",
+            "destination": "cine_magic_queue",
             "destination_type": "queue",
-            "routing_key": "externally_configured_queue",
+            "routing_key": "cine_magic_queue",
             "arguments": {}
         }
       ],

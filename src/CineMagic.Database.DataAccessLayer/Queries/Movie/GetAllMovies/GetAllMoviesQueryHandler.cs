@@ -16,7 +16,7 @@ namespace CineMagic.Database.DataAccessLayer.Queries.Movie
 
         public async Task<Result<IEnumerable<MovieEntity>>> Handle(GetAllMoviesQuery request, CancellationToken cancellationToken)
         {
-            var movies = _movieRepository.Where(x => 1 == 1, cancellationToken).AsEnumerable();
+            var movies = _movieRepository.Where(x => true, cancellationToken).AsEnumerable();
             return Result.Ok(movies);
         }
     }

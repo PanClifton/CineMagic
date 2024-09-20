@@ -22,7 +22,7 @@ namespace CineMagic.Database.Modules
 
                 return new ContextConfiguration(rootConnectionString, readWriteConnectionString);
 
-            });
+            }).SingleInstance();
 
             builder
                 .RegisterType<CineMagicContext>().InstancePerLifetimeScope();
@@ -38,13 +38,14 @@ namespace CineMagic.Database.Modules
             builder
                 .RegisterType<DatabaseMigrator>()
                 .As<IStartable>();
+
             builder
                 .RegisterType<UnitOfWork.UnitOfWork>()
                 .As<IUnitOfWork>();
 
             builder
                 .RegisterType<CineMagicScaffoldContext>()
-                .AsSelf();
+                .AsSelf().InstancePerLifetimeScope();
         }
     }
 }

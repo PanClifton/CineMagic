@@ -2,6 +2,7 @@
 using CineMagic.Api.Application.Handlers.Entites.DeleteEntity;
 using CineMagic.Api.Application.Handlers.Movies.CreateMovie;
 using CineMagic.Database.Entities;
+using CineMagic.Models.DataTransferObjects;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CineMagic.Api.Controllers
@@ -28,11 +29,17 @@ namespace CineMagic.Api.Controllers
         [ProducesResponseType(typeof(void), 200)]
         public async Task<ActionResult> AddGenresAsync(Guid id, [FromBody] MovieAddGenresApiRequestBody body, CancellationToken cancellationToken)
           => await _apiRequestDispatcher.ProcessAsync(new MovieAddGenresApiRequest(id, body), cancellationToken);
-
-        [Route("{id:guid}")]
+                
         [HttpDelete]
+        [Route("{id:guid}")]
         [ProducesResponseType(typeof(void), 200)]
         public async Task<ActionResult> DeleteAsync(Guid id, CancellationToken cancellationToken)
             => await _apiRequestDispatcher.ProcessAsync(DeleteEntityApiRequest.CreateDelete<MovieEntity>(id), cancellationToken);
+                
+        [HttpGet]
+        [Route("{id:guid}")]
+        [ProducesResponseType(typeof(MovieDto), 200)]
+        public async Task<ActionResult> GetAsync(Guid id, CancellationToken cancellationToken)
+           => await _apiRequestDispatcher.ProcessAsync(new GetMovieByIdApiRequest(id), cancellationToken);
     }
 }

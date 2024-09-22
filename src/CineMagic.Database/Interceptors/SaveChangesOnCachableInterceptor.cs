@@ -36,8 +36,8 @@ namespace CineMagic.Database.Interceptors
             var saveChangesResult =  await base.SavingChangesAsync(eventData, result, cancellationToken);
 
             foreach (var entry in cachableEntries)
-            {                
-                await _endpoint.Publish((GenresEntityUpdatedMessage)entry.ToCachableEntityUpdatedMessage());
+            { 
+                await _endpoint.PublishCachableEntityUpdateMessage(entry);
             }
 
             return saveChangesResult;

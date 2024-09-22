@@ -9,5 +9,10 @@ namespace CineMagic.Models.DataTransferObjects
         {
             Genre = genre;
         }
+
+        public GenreDto(string genre) : this(genre, Guid.NewGuid())
+        {
+          
+        }
     }
 }

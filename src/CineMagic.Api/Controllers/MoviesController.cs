@@ -34,7 +34,7 @@ namespace CineMagic.Api.Controllers
         [Route("{id:guid}")]
         [ProducesResponseType(typeof(void), 200)]
         public async Task<ActionResult> DeleteAsync(Guid id, CancellationToken cancellationToken)
-            => await _apiRequestDispatcher.ProcessAsync(DeleteEntityApiRequest.CreateDelete<MovieEntity>(id), cancellationToken);
+            => await _apiRequestDispatcher.ProcessAsync(DeleteEntityApiRequest.CreateDeleteFor<MovieEntity>(id), cancellationToken);
                 
         [HttpGet]
         [Route("{id:guid}")]

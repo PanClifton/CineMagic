@@ -17,6 +17,6 @@ public class DeleteEntityApiRequest : IApiRequest<Unit>
         EntityToBeDeleted = entityToBeDeleted;
     }
 
-    public static DeleteEntityApiRequest CreateDelete<TEntity>(Guid movieId) where TEntity : Entity
+    public static DeleteEntityApiRequest CreateDeleteFor<TEntity>(Guid movieId) where TEntity : Entity
         => new DeleteEntityApiRequest(new DeleteEntityCommand<TEntity>(movieId), typeof(TEntity).Name);
 }

@@ -28,7 +28,7 @@ namespace CineMagic.Api.Application.Consumers
         {
             var json = JsonConvert.SerializeObject(context.Message, Formatting.Indented);
             _logger.LogInformation($"[{DateTime.Now}] : Message received: {Environment.NewLine}{json}");
-
+            await Task.Delay(500);
             _logger.LogInformation("Qerying data");
             var result = await _dataRequestDispatcher.ProcessAsync<GenreEntity, GenreDto>(new GetAllEntitiesQuery<GenreEntity>(), CancellationToken.None);
             if (result.IsFailed)
@@ -37,13 +37,14 @@ namespace CineMagic.Api.Application.Consumers
             }
             if (result.ValueOrDefault.Any())
             {
-                _logger.LogInformation("Caching data");
+                var body = JsonConvert.SerializeObject(result.ValueOrDefault,  Formatting.Indented);
+                _logger.LogInformation($"Caching data:{Environment.NewLine}{body}");
                 await _distributedCache.RemoveAsync(GetAllGenresRequestHandler.GET_ALL_GENRES_CACHE_KEY);
                 await _distributedCache.SetStringAsync(GetAllGenresRequestHandler.GET_ALL_GENRES_CACHE_KEY, JsonConvert.SerializeObject(result.ValueOrDefault));
             }
             else
             {
-                _logger.LogInformation("Empty genres collection received removing cache.");
+                _logger.LogInformation("Empty genres collection received... Clearing cache.");
                 await _distributedCache.RemoveAsync(GetAllGenresRequestHandler.GET_ALL_GENRES_CACHE_KEY);
             }
         }

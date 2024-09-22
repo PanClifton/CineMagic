@@ -36,7 +36,7 @@ namespace CineMagic.Database.Interceptors
                                       e.State == EntityState.Deleted);          
 
             var saveChangesResult =  await base.SavingChangesAsync(eventData, result, cancellationToken);
-            await Task.Delay(2000);
+     
             foreach (var entry in cachableEntries)
             { 
                 await _endpoint.PublishCachableEntityUpdateMessage(entry);

@@ -4,7 +4,7 @@ using CineMagic.Models.DataTransferObjects;
 
 namespace CineMagic.Api.Application.Handlers.Genres.GetAllGenres;
 
-public class GetAllGenresRequest : IApiRequest<IEnumerable<GenreDto>>
+public sealed class GetAllGenresRequest : IApiRequest<IEnumerable<GenreDto>>
 {
     public GetAllGenresRequest()
     {

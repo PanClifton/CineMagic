@@ -4,7 +4,7 @@ using MediatR;
 
 namespace CineMagic.Api.Application.Handlers.Genres.CreateGenre
 {
-    public record CreateGenreApiRequest : IApiRequest<Unit>
+    public sealed record CreateGenreApiRequest : IApiRequest<Unit>
     {
         public string Genre { get; }
 

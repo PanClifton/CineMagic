@@ -38,7 +38,8 @@ namespace CineMagic.Database.Interceptors
 
             foreach (var entry in cachableEntries)
             {
-                await _endpoint.Publish(new GenresEntityUpdatedMessage("Entiy"));
+                var entityTypeName = entry.Metadata.ClrType.Name;
+                await _endpoint.Publish(new GenresEntityUpdatedMessage(entityTypeName));
             }
 
             return saveChangesResult;

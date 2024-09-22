@@ -1,17 +1,33 @@
 version: '3'
 services:
- db:
-   image: mysql:latest
-   container_name: cine_magic_database
-   ports:
-     - "3306:3306"
-   restart: on-failure
-   environment:
-     - MYSQL_ROOT_PASSWORD=password 
-     - MYSQL_DATABASE=cine_magic_database
-   volumes:
+  db:
+    image: mysql:latest
+    container_name: cine_magic_database
+    ports:
+      - "3306:3306"
+    restart: on-failure
+    environment:
+      - MYSQL_ROOT_PASSWORD=password 
+      - MYSQL_DATABASE=cine_magic_database
+    volumes:
       - ./mysql-init:/docker-entrypoint-initdb.d     
-   healthcheck:
+    healthcheck:
       test: [CMD, mysqladmin, ping]
       interval: 1s
       retries: 60
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: Queue
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - rabbitmq_go_net
+
+networks:
+  rabbitmq_go_net:
+    driver: bridge

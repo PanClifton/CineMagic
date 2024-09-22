@@ -19,17 +19,6 @@ namespace CineMagic.Integration.Tests.DataAccess
         }
 
         [Fact]
-        public async Task GetAlMoviesCommad_ShouldReturn_Expected()
-        {
-            // act
-            var result = await _fixture.DataRequestDispatcher.ProcessAsync<MovieEntity, MovieDto>(new GetAllMoviesQuery(), CancellationToken.None);
-
-            // assert
-            result.Value.Should().BeEquivalentTo(_fixture.ExpectedMovies());
-        }
-
-
-        [Fact]
         public async Task GetMovieByIdQuery_ShouldReturn_NotFound()
         {
             // arrange

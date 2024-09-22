@@ -7,7 +7,7 @@ namespace CineMagic.Database.Repository
     {
         Task<TEntity?> GetByIdAsync(Guid Id, CancellationToken cancellationToken);
 
-        IQueryable<TEntity> Where(Expression<Func<TEntity, bool>> predicate, CancellationToken cancellationToken);
+        IQueryable<TEntity> Where(Expression<Func<TEntity, bool>> predicate);
         
         Task InsertAsync(TEntity entity, CancellationToken cancellationToken);
         

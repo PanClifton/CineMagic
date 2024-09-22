@@ -30,7 +30,10 @@ namespace CineMagic.Database.Modules
             builder
                 .RegisterType<SaveChangesOnTimestampInterceptor>()
                 .As<IInterceptor>();
-
+            builder
+              .RegisterType<SaveChangesOnCachableInterceptor>()
+              .As<IInterceptor>();
+     
             builder
                 .RegisterGeneric(typeof(Repository<>))
                 .As(typeof(IRepository<>));

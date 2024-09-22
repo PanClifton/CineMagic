@@ -11,7 +11,7 @@ namespace CineMagic.Database.Extensions
         internal static Task PublishCachableEntityUpdateMessage(this IPublishEndpoint endpoint, EntityEntry<ICachableEntity> entityEntryCachableEntity) =>
              entityEntryCachableEntity.Metadata.ClrType.Name switch
              {
-                 nameof(GenreEntity) => endpoint.Publish(new GenresEntityUpdatedMessage(nameof(GenreEntity))),
+                 nameof(GenreEntity) => endpoint.Publish(new GenresEntityUpdatedMessage(nameof(GenreEntity), entityEntryCachableEntity.State.ToString())),
                  _ => throw new InvalidOperationException("Unsupported Entity.")
              };
     }

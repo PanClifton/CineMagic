@@ -31,10 +31,20 @@ namespace CineMagic.Api.Application.Consumers
 
             _logger.LogInformation("Qerying data");
             var result = await _dataRequestDispatcher.ProcessAsync<GenreEntity, GenreDto>(new GetAllEntitiesQuery<GenreEntity>(), CancellationToken.None);
-            if (result.IsSuccess)
+            if (result.IsFailed)
+            {
+                return;
+            }
+            if (result.ValueOrDefault.Any())
             {
                 _logger.LogInformation("Caching data");
-                _distributedCache.SetString(GetAllGenresRequestHandler.GET_ALL_GENRES_CACHE_KEY, JsonConvert.SerializeObject(result.ValueOrDefault));
+                await _distributedCache.RemoveAsync(GetAllGenresRequestHandler.GET_ALL_GENRES_CACHE_KEY);
+                await _distributedCache.SetStringAsync(GetAllGenresRequestHandler.GET_ALL_GENRES_CACHE_KEY, JsonConvert.SerializeObject(result.ValueOrDefault));
+            }
+            else
+            {
+                _logger.LogInformation("Empty genres collection received removing cache.");
+                await _distributedCache.RemoveAsync(GetAllGenresRequestHandler.GET_ALL_GENRES_CACHE_KEY);
             }
         }
     }

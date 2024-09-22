@@ -2,7 +2,7 @@
 {
     public class GenresEntityUpdatedMessage : CachableEntityUpdatedMessage
     {
-        public GenresEntityUpdatedMessage(string entityName) : base(entityName)
+        public GenresEntityUpdatedMessage(string entityName, string entityState) : base(entityName, entityState)
         {
         }
     }

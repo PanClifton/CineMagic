@@ -8,9 +8,9 @@ namespace CineMagic.Common.Logging.Modules
     {
         protected override void Load(ContainerBuilder builder)
         {
-            builder
-                .RegisterGeneric(typeof(CineMagicLogger<>)).As(typeof(ILogger<>))
-                .SingleInstance();         
+            //builder
+            //    .RegisterGeneric(typeof(CineMagicLogger<>)).As(typeof(ILogger<>))
+            //    .SingleInstance();         
         }
     }
 }

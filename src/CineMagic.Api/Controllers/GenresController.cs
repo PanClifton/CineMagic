@@ -19,7 +19,6 @@ namespace CineMagic.Api.Controllers
             _apiRequestDispatcher = apiRequestDispatcher;
         }
 
-
         [HttpPost]
         [ProducesResponseType(typeof(void), 200)]
         public async Task<ActionResult> CreateAsync([FromQuery] string genre, CancellationToken cancellationToken)

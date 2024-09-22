@@ -1,5 +1,11 @@
-﻿using CineMagic.Models.Messaging;
+﻿using CineMagic.Api.Application.Handlers.Genres.GetAllGenres;
+using CineMagic.Database.DataAccessLayer;
+using CineMagic.Database.DataAccessLayer.Commands.Entities.GetAllEntities;
+using CineMagic.Database.Entities;
+using CineMagic.Models.DataTransferObjects;
+using CineMagic.Models.Messaging;
 using MassTransit;
+using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 
@@ -8,17 +14,28 @@ namespace CineMagic.Api.Application.Consumers
     public class GenresEntityUpdatedMessageConsumer : IConsumer<GenresEntityUpdatedMessage>
     {
         private readonly ILogger<GenresEntityUpdatedMessageConsumer> _logger;
+        private readonly IDistributedCache _distributedCache;
+        private readonly IDataRequestDispatcher _dataRequestDispatcher;
 
-        public GenresEntityUpdatedMessageConsumer(ILogger<GenresEntityUpdatedMessageConsumer> logger)
+        public GenresEntityUpdatedMessageConsumer(ILogger<GenresEntityUpdatedMessageConsumer> logger, IDistributedCache distributedCache, IDataRequestDispatcher dataRequestDispatcher)
         {
             _logger = logger;
+            _distributedCache = distributedCache;
+            _dataRequestDispatcher = dataRequestDispatcher;
         }
 
-        public Task Consume(ConsumeContext<GenresEntityUpdatedMessage> context)
+        public async Task Consume(ConsumeContext<GenresEntityUpdatedMessage> context)
         {
             var json = JsonConvert.SerializeObject(context.Message, Formatting.Indented);
             _logger.LogInformation($"[{DateTime.Now}] : Message received: {Environment.NewLine}{json}");
-            return Task.CompletedTask;
+
+            _logger.LogInformation("Qerying data");
+            var result = await _dataRequestDispatcher.ProcessAsync<GenreEntity, GenreDto>(new GetAllEntitiesQuery<GenreEntity>(), CancellationToken.None);
+            if (result.IsSuccess)
+            {
+                _logger.LogInformation("Caching data");
+                _distributedCache.SetString(GetAllGenresRequestHandler.GET_ALL_GENRES_CACHE_KEY, JsonConvert.SerializeObject(result.ValueOrDefault));
+            }
         }
     }
 }

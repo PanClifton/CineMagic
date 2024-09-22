@@ -31,7 +31,9 @@ namespace CineMagic.Database.Interceptors
                           .Context
                           .ChangeTracker
                           .Entries<ICachableEntity>()
-                          .Where(e => e.State == EntityState.Added || e.State == EntityState.Modified);          
+                          .Where(e => e.State == EntityState.Added || 
+                                      e.State == EntityState.Modified ||
+                                      e.State == EntityState.Deleted);          
 
             var saveChangesResult =  await base.SavingChangesAsync(eventData, result, cancellationToken);
 

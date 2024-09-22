@@ -4,6 +4,7 @@ using CineMagic.Database.Entities;
 using MassTransit;
 using Google.Protobuf.WellKnownTypes;
 using CineMagic.Models.Messaging;
+using CineMagic.Database.Extensions;
 
 namespace CineMagic.Database.Interceptors
 {
@@ -35,9 +36,8 @@ namespace CineMagic.Database.Interceptors
             var saveChangesResult =  await base.SavingChangesAsync(eventData, result, cancellationToken);
 
             foreach (var entry in cachableEntries)
-            {
-                var entityTypeName = entry.Metadata.ClrType.Name;
-                await _endpoint.Publish(new GenresEntityUpdatedMessage(entityTypeName));
+            {                
+                await _endpoint.Publish((GenresEntityUpdatedMessage)entry.ToCachableEntityUpdatedMessage());
             }
 
             return saveChangesResult;

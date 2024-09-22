@@ -1,4 +1,6 @@
 ﻿using CineMagic.Database.Entities;
+using CineMagic.Models.Messaging;
+using MassTransit;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 
@@ -17,5 +19,13 @@ namespace CineMagic.Database.Extensions
                 entityEntryTimestampEntity.Entity.LastUpdatedAt = DateTime.UtcNow;
             }
         }
+
+        internal static CachableEntityUpdatedMessage ToCachableEntityUpdatedMessage(this EntityEntry<ICachableEntity> entityEntryCachableEntity) =>
+            entityEntryCachableEntity.Metadata.ClrType.Name switch
+            {
+                nameof(GenreEntity) => new GenresEntityUpdatedMessage(nameof(GenreEntity)),
+                _ => throw new InvalidOperationException("Unsupported Entity.")
+            };
+       
     }
 }

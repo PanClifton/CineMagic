@@ -17,7 +17,7 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Entities.GetAllEntities
 
         public async Task<Result<IEnumerable<TEntity>>> Handle(GetAllEntitiesQuery<TEntity> request, CancellationToken cancellationToken)
         {
-            var entities = await _repository.Where(x => true, cancellationToken).ToListAsync(cancellationToken);
+            var entities = await _repository.Where(x => true).ToListAsync(cancellationToken);
             return Result.Ok(entities.AsEnumerable());
         }
     }

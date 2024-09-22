@@ -20,7 +20,7 @@ namespace CineMagic.Database.Repository
             await _entities.Where(x => x.Id == id).ExecuteDeleteAsync();
         }
 
-        public IQueryable<TEntity> Where(Expression<Func<TEntity, bool>> predicate, CancellationToken cancellationToken)
+        public IQueryable<TEntity> Where(Expression<Func<TEntity, bool>> predicate)
         {
             return _entities.Where(predicate);
         }

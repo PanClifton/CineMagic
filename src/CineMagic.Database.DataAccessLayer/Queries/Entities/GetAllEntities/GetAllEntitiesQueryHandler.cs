@@ -4,7 +4,7 @@ using FluentResults;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace CineMagic.Database.DataAccessLayer.Commands.Entities.DeleteEntity
+namespace CineMagic.Database.DataAccessLayer.Commands.Entities.GetAllEntities
 {
     public sealed class GetAllEntitiesQueryHandler<TEntity> : IRequestHandler<GetAllEntitiesQuery<TEntity>, Result<IEnumerable<TEntity>>> where TEntity : Entity
     {

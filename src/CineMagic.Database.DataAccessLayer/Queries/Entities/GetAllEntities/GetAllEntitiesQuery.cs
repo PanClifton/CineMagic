@@ -2,7 +2,7 @@
 using CineMagic.Database.Entities;
 using FluentResults;
 
-namespace CineMagic.Database.DataAccessLayer.Commands.Entities.DeleteEntity;
+namespace CineMagic.Database.DataAccessLayer.Commands.Entities.GetAllEntities;
 
 public sealed record GetAllEntitiesQuery<TEntity> : IQueryRequest<Result<IEnumerable<TEntity>>> where TEntity : Entity
 {

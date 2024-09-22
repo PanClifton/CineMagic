@@ -1,33 +1,47 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using CineMagic.Database.Entities;
+using MassTransit;
+using Google.Protobuf.WellKnownTypes;
+using CineMagic.Models.Messaging;
 
 namespace CineMagic.Database.Interceptors
 {
     internal sealed class SaveChangesOnCachableInterceptor : SaveChangesInterceptor
     {
-        public override ValueTask<InterceptionResult<int>> SavingChangesAsync(
+        private readonly IPublishEndpoint _endpoint;
+
+        public SaveChangesOnCachableInterceptor(IPublishEndpoint endpoint)
+        {
+            _endpoint = endpoint;
+        }
+
+        public override async ValueTask<InterceptionResult<int>> SavingChangesAsync(
                                 DbContextEventData eventData,
                                 InterceptionResult<int> result,
                                 CancellationToken cancellationToken = default)
         {
             if (eventData.Context is null)
             {
-                return base.SavingChangesAsync(eventData, result, cancellationToken);
+                return await base.SavingChangesAsync(eventData, result, cancellationToken);
             }
 
-            var timestampEntities = eventData
+            var cachableEntries = eventData
                           .Context
                           .ChangeTracker
                           .Entries<ICachableEntity>()
                           .Where(e => e.State == EntityState.Added || e.State == EntityState.Modified);
 
-            foreach (var entry in timestampEntities)
+          
+
+            var saveChangesResult =  await base.SavingChangesAsync(eventData, result, cancellationToken);
+
+            foreach (var entry in cachableEntries)
             {
-              
+                await _endpoint.Publish(new GenresEntityUpdatedMessage("Entiy"));
             }
 
-            return base.SavingChangesAsync(eventData, result, cancellationToken);
+            return saveChangesResult;
         }
     }
 }

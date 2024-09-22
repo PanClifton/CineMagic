@@ -1,4 +1,6 @@
-﻿using CineMagic.Api.Extensions;
+﻿using CineMagic.Api.Application.Consumers;
+using CineMagic.Api.Extensions;
+using MassTransit;
 
 namespace CineMagic.Api;
 
@@ -9,6 +11,23 @@ public class Startup
         services.AddControllers();
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen();
+
+        services.AddMassTransit(busConfigurator =>
+        {
+            busConfigurator.SetKebabCaseEndpointNameFormatter();
+            busConfigurator
+               .AddConsumer<GenresEntityUpdatedMessageConsumer>();
+
+            busConfigurator.UsingRabbitMq((ctx, cfg) =>
+            {
+                cfg.Host("localhost", "/", c =>
+                {
+                    c.Username("guest");
+                    c.Password("guest");
+                });
+                cfg.ConfigureEndpoints(ctx);
+            });
+        });
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILogger<Startup> logger)

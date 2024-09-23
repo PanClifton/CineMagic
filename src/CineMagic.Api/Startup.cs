@@ -35,7 +35,7 @@ public class Startup
             {
                 cfg.Host(massTransitOptions.Host, "/", c =>
                 {
-                    c.Username(massTransitOptions.Host);
+                    c.Username(massTransitOptions.User);
                     c.Password(massTransitOptions.Password);
                 });
                 cfg.ConfigureEndpoints(ctx);

@@ -2,11 +2,9 @@
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using CineMagic.Database.Entities;
 using MassTransit;
-using Google.Protobuf.WellKnownTypes;
-using CineMagic.Models.Messaging;
 using CineMagic.Database.Extensions;
 using Microsoft.Extensions.Logging;
-using Org.BouncyCastle.Asn1.Cms;
+
 
 namespace CineMagic.Database.Interceptors
 {
@@ -35,18 +33,18 @@ namespace CineMagic.Database.Interceptors
                           .Context
                           .ChangeTracker
                           .Entries<ICachableEntity>()
-                          .Where(e => e.State == EntityState.Added || 
+                          .Where(e => e.State == EntityState.Added ||
                                       e.State == EntityState.Modified ||
-                                      e.State == EntityState.Deleted);          
+                                      e.State == EntityState.Deleted);
 
-            var saveChangesResult =  await base.SavingChangesAsync(eventData, result, cancellationToken);
+            var saveChangesResult = await base.SavingChangesAsync(eventData, result, cancellationToken);
             _logger.LogInformation("Saved Changes.");
             foreach (var entry in cachableEntries)
-            { 
+            {
                 _logger.LogInformation($"[{DateTime.UtcNow.ToString("MM/dd/yyyy hh:mm:ss.fff tt")}] : Publising event {entry.Metadata.ClrType.Name}");
                 await _endpoint.PublishCachableEntityUpdateMessage(entry);
             }
-          
+
             return saveChangesResult;
         }
     }

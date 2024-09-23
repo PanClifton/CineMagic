@@ -33,19 +33,22 @@ namespace CineMagic.Api.Application.Consumers
             // Saving changes to database in SaveChangesOnCachableInterceptor taking longer than publishing GenresEntityUpdatedMessage
             // Wait a litle bit.
             // To do: Investigate is there another way to do it
-            await Task.Delay(300);
+            //await Task.Delay(300);
 
             _logger.LogInformation("Qerying data");
 
             var result = await _dataRequestDispatcher.ProcessAsync<GenreEntity, GenreDto>(new GetAllEntitiesQuery<GenreEntity>(), CancellationToken.None);
+
+            var jsonDatabase = JsonConvert.SerializeObject(result.ValueOrDefault, Formatting.Indented);
+            _logger.LogInformation($"[{DateTime.UtcNow.ToString("MM/dd/yyyy hh:mm:ss.fff tt")}] : Database: {Environment.NewLine}{jsonDatabase}");
+
             if (result.IsFailed)
             {
                 return;
             }
 
             if (result.ValueOrDefault.Any())
-            {
-                await _distributedCache.RemoveAsync(GetAllGenresRequestHandler.GET_ALL_GENRES_CACHE_KEY);
+            {              
                 await _distributedCache.SetStringAsync(GetAllGenresRequestHandler.GET_ALL_GENRES_CACHE_KEY, JsonConvert.SerializeObject(result.ValueOrDefault));
             }
             else

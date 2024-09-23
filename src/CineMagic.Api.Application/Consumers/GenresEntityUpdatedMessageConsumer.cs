@@ -31,6 +31,7 @@ namespace CineMagic.Api.Application.Consumers
             var json = JsonConvert.SerializeObject(context.Message, Formatting.Indented);
             _logger.LogInformation($"[{DateTime.UtcNow.ToString("MM/dd/yyyy hh:mm:ss.fff tt")}] : Message received: {Environment.NewLine}{json}");
 
+            int recursiveLoopCounter = 0;
             IEnumerable<GenreDto>? cachedGenres = await GetCachedGenres();
 
             _logger.LogInformation("Qerying data");
@@ -39,7 +40,7 @@ namespace CineMagic.Api.Application.Consumers
             //    await _dataRequestDispatcher.ProcessAsync<GenreEntity, GenreDto>(new GetAllEntitiesQuery<GenreEntity>(), CancellationToken.None);
             //}
 
-            var result = await GetAllGenresAsync(cachedGenres);
+            var result = await GetAllGenresAsync(cachedGenres, recursiveLoopCounter);
             if (result.IsFailed)
             {
                 return;
@@ -68,9 +69,12 @@ namespace CineMagic.Api.Application.Consumers
 
             return JsonConvert.DeserializeObject<IEnumerable<GenreDto>>(cachedData);
         }
-
-        private async Task<Result<IEnumerable<GenreDto>>> GetAllGenresAsync(IEnumerable<GenreDto> cachedData)
+        // to test
+        // start up app with one gnere
+        // delete genre outcome infite loop
+        private async Task<Result<IEnumerable<GenreDto>>> GetAllGenresAsync(IEnumerable<GenreDto> cachedData, int recursiveLoopCounter)
         {
+            recursiveLoopCounter++;
             var result = await _dataRequestDispatcher.ProcessAsync<GenreEntity, GenreDto>(new GetAllEntitiesQuery<GenreEntity>(), CancellationToken.None);
             if (result.IsFailed)
             {
@@ -83,11 +87,14 @@ namespace CineMagic.Api.Application.Consumers
 
             _logger.LogInformation($"Cached data:{Environment.NewLine}{JsonConvert.SerializeObject(cachedData, Formatting.Indented)}");
             _logger.LogInformation($"database data:{Environment.NewLine}{JsonConvert.SerializeObject(result.ValueOrDefault, Formatting.Indented)}");
-            if (isCountEqual &&
-                isCollectionEqal)
+            if ((isCountEqual &&
+                isCollectionEqal) &&
+                recursiveLoopCounter < 5)
             {
                 _logger.LogInformation($"Same collection detected. isCountEqual:{isCountEqual},isCollectionEqal:{isCollectionEqal} ");
-                return await GetAllGenresAsync(cachedData);
+                await Task.Delay(100);
+                return await GetAllGenresAsync(cachedData, recursiveLoopCounter);
+
             }
             _logger.LogInformation($"isCountEqual:{isCountEqual},isCollectionEqal:{isCollectionEqal} ");
             return result;

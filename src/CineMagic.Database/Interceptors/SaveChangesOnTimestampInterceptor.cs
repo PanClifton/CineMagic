@@ -5,7 +5,7 @@ using CineMagic.Database.Extensions;
 
 namespace CineMagic.Database.Interceptors
 {
-    internal sealed class SaveChangesOnTimestampInterceptor : SaveChangesInterceptor
+    public sealed class SaveChangesOnTimestampInterceptor : SaveChangesInterceptor
     {
         public override ValueTask<InterceptionResult<int>> SavingChangesAsync(
                                 DbContextEventData eventData,

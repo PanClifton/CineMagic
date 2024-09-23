@@ -9,6 +9,9 @@ using CineMagic.Database.DataAccessLayer;
 using CineMagic.Models.DataTransferObjects;
 using CineMagic.Database.DataAccessLayer.Modules;
 using Microsoft.Extensions.Logging;
+using MassTransit.RabbitMqTransport;
+using MassTransit;
+using CineMagic.Database.Interceptors;
 
 namespace CineMagic.Integration.Tests
 {
@@ -38,21 +41,24 @@ namespace CineMagic.Integration.Tests
                           .Build();
 
             var builder = new ContainerBuilder();
-            
+
             builder.RegisterInstance<IConfiguration>(configuration);
-            var loggerMock = new Mock<ILogger<UnitOfWork>>();
-            builder.RegisterInstance(loggerMock.Object);
+
+            builder.RegisterInstance(Mock.Of<ILogger<UnitOfWork>>());
+            builder.RegisterInstance(Mock.Of<ILogger<SaveChangesOnTimestampInterceptor>>());
+            builder.RegisterInstance(Mock.Of<IPublishEndpoint>());
+
             builder.RegisterModule(new DatabaseModule());
-            builder.RegisterModule(new DataAccessLayerModule());        
+            builder.RegisterModule(new DataAccessLayerModule());
             return builder.Build();
-        }     
+        }
 
         public MovieEntity CreateDummyMovieEntity(Guid movieId, string title = "Batman Returns")
         {
             var movie = new MovieEntity()
             {
                 Id = movieId,
-                Title = title,   
+                Title = title,
                 Description = "some description",
                 Year = "1992",
                 Rating = 4

@@ -31,16 +31,15 @@ namespace CineMagic.Api.Application.Consumers
             var json = JsonConvert.SerializeObject(context.Message, Formatting.Indented);
             _logger.LogInformation($"[{DateTime.UtcNow.ToString("MM/dd/yyyy hh:mm:ss.fff tt")}] : Message received: {Environment.NewLine}{json}");
 
-            int recursiveLoopCounter = 0;
-            IEnumerable<GenreDto>? cachedGenres = await GetCachedGenres();
+            // Note:
+            // Saving changes to database in SaveChangesOnCachableInterceptor taking longer that publishing GenresEntityUpdatedMessage
+            // Wait litle bit.
+            // To do: Investigat is ther another way to do it
+            await Task.Delay(300);          
 
             _logger.LogInformation("Qerying data");
-            //if (cachedGenres.Any())
-            //{
-            //    await _dataRequestDispatcher.ProcessAsync<GenreEntity, GenreDto>(new GetAllEntitiesQuery<GenreEntity>(), CancellationToken.None);
-            //}
-
-            var result = await GetAllGenresAsync(cachedGenres, recursiveLoopCounter);
+          
+            var result = await _dataRequestDispatcher.ProcessAsync<GenreEntity, GenreDto>(new GetAllEntitiesQuery<GenreEntity>(), CancellationToken.None);
             if (result.IsFailed)
             {
                 return;
@@ -69,6 +68,7 @@ namespace CineMagic.Api.Application.Consumers
 
             return JsonConvert.DeserializeObject<IEnumerable<GenreDto>>(cachedData);
         }
+
         // to test
         // start up app with one gnere
         // delete genre outcome infite loop

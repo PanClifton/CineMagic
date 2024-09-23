@@ -14,7 +14,6 @@ namespace CineMagic.Api.Application.Consumers
 {
     public class GenresEntityUpdatedMessageConsumer : IConsumer<GenresEntityUpdatedMessage>
     {
-        private readonly SemaphoreSlim _semaphore = new(1);
         private readonly ILogger<GenresEntityUpdatedMessageConsumer> _logger;
         private readonly IDistributedCache _distributedCache;
         private readonly IDataRequestDispatcher _dataRequestDispatcher;
@@ -45,20 +44,7 @@ namespace CineMagic.Api.Application.Consumers
                 return;
             }
 
-            try
-            {
-                await _semaphore.WaitAsync();
-                await UpdateCache(result);
-            }
-            finally
-            {
-                _semaphore.Release();
-            }
 
-        }
-
-        private async Task UpdateCache(Result<IEnumerable<GenreDto>> result)
-        {
             if (result.ValueOrDefault.Any())
             {
                 await _distributedCache.RemoveAsync(GetAllGenresRequestHandler.GET_ALL_GENRES_CACHE_KEY);

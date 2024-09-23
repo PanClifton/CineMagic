@@ -4,7 +4,6 @@ using CineMagic.Database.DataAccessLayer.Commands.Entities.GetAllEntities;
 using CineMagic.Database.Entities;
 using CineMagic.Models.DataTransferObjects;
 using CineMagic.Models.Messaging;
-using FluentResults;
 using MassTransit;
 using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.Logging;
@@ -43,7 +42,6 @@ namespace CineMagic.Api.Application.Consumers
             {
                 return;
             }
-
 
             if (result.ValueOrDefault.Any())
             {

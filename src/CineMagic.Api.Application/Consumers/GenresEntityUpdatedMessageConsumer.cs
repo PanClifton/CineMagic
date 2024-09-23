@@ -34,10 +34,11 @@ namespace CineMagic.Api.Application.Consumers
             IEnumerable<GenreDto>? cachedGenres = await GetCachedGenres();
 
             _logger.LogInformation("Qerying data");
-            if (cachedGenres.Any())
-            {
-                await Task.Delay(1000);
-            }
+            //if (cachedGenres.Any())
+            //{
+            //    await _dataRequestDispatcher.ProcessAsync<GenreEntity, GenreDto>(new GetAllEntitiesQuery<GenreEntity>(), CancellationToken.None);
+            //}
+
             var result = await GetAllGenresAsync(cachedGenres);
             if (result.IsFailed)
             {
@@ -64,24 +65,31 @@ namespace CineMagic.Api.Application.Consumers
             {
                 return Enumerable.Empty<GenreDto>();
             }
-      
+
             return JsonConvert.DeserializeObject<IEnumerable<GenreDto>>(cachedData);
         }
 
         private async Task<Result<IEnumerable<GenreDto>>> GetAllGenresAsync(IEnumerable<GenreDto> cachedData)
         {
-          
             var result = await _dataRequestDispatcher.ProcessAsync<GenreEntity, GenreDto>(new GetAllEntitiesQuery<GenreEntity>(), CancellationToken.None);
             if (result.IsFailed)
             {
+                var body = JsonConvert.SerializeObject(result.Errors, Formatting.Indented);
+                _logger.LogInformation($"Fail:{body}");
                 return result;
             }
-            if (result.ValueOrDefault.Count() == cachedData.Count() &&
-                result.ValueOrDefault.All(cachedData.Contains))
-            {
-                await GetAllGenresAsync(cachedData);
-            }
+            var isCountEqual = result.ValueOrDefault.Count() == cachedData.Count();
+            var isCollectionEqal = cachedData.All(result.ValueOrDefault.Contains);
 
+            _logger.LogInformation($"Cached data:{Environment.NewLine}{JsonConvert.SerializeObject(cachedData, Formatting.Indented)}");
+            _logger.LogInformation($"database data:{Environment.NewLine}{JsonConvert.SerializeObject(result.ValueOrDefault, Formatting.Indented)}");
+            if (isCountEqual &&
+                isCollectionEqal)
+            {
+                _logger.LogInformation($"Same collection detected. isCountEqual:{isCountEqual},isCollectionEqal:{isCollectionEqal} ");
+                return await GetAllGenresAsync(cachedData);
+            }
+            _logger.LogInformation($"isCountEqual:{isCountEqual},isCollectionEqal:{isCollectionEqal} ");
             return result;
         }
     }

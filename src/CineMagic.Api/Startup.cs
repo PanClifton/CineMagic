@@ -1,11 +1,19 @@
 ﻿using CineMagic.Api.Application.Consumers;
 using CineMagic.Api.Extensions;
+using CineMagic.Models.Configurations;
 using MassTransit;
 
 namespace CineMagic.Api;
 
 public class Startup
 {
+    private readonly IConfiguration _configuration;
+
+    public Startup(IConfiguration configuration)
+    {
+        _configuration = configuration;
+    }
+
     public void ConfigureServices(IServiceCollection services)
     {
         services.AddControllers();
@@ -15,6 +23,8 @@ public class Startup
         services.AddMemoryCache();
         services.AddDistributedMemoryCache();
 
+        var massTransitOptions = _configuration.GetOptions<MassTransitConfiguration>();
+
         services.AddMassTransit(busConfigurator =>
         {
             busConfigurator.SetKebabCaseEndpointNameFormatter();
@@ -23,10 +33,10 @@ public class Startup
 
             busConfigurator.UsingRabbitMq((ctx, cfg) =>
             {
-                cfg.Host("localhost", "/", c =>
+                cfg.Host(massTransitOptions.Host, "/", c =>
                 {
-                    c.Username("guest");
-                    c.Password("guest");
+                    c.Username(massTransitOptions.Host);
+                    c.Password(massTransitOptions.Password);
                 });
                 cfg.ConfigureEndpoints(ctx);
             });

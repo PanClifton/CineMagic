@@ -1,1 +1,44 @@
 cd /mnt/c/repos/CineMagic/CineMagic/src
+
+
+   private async Task<IEnumerable<GenreDto>> GetCachedGenres()
+   {
+       var cachedData = await _distributedCache.GetStringAsync(GetAllGenresRequestHandler.GET_ALL_GENRES_CACHE_KEY);
+       if (cachedData is null)
+       {
+           return Enumerable.Empty<GenreDto>();
+       }
+
+       return JsonConvert.DeserializeObject<IEnumerable<GenreDto>>(cachedData);
+   }
+
+   // to test
+   // start up app with one gnere
+   // delete genre outcome infite loop
+   private async Task<Result<IEnumerable<GenreDto>>> GetAllGenresAsync(IEnumerable<GenreDto> cachedData, int recursiveLoopCounter)
+   {
+       recursiveLoopCounter++;
+       var result = await _dataRequestDispatcher.ProcessAsync<GenreEntity, GenreDto>(new GetAllEntitiesQuery<GenreEntity>(), CancellationToken.None);
+       if (result.IsFailed)
+       {
+           var body = JsonConvert.SerializeObject(result.Errors, Formatting.Indented);
+           _logger.LogInformation($"Fail:{body}");
+           return result;
+       }
+       var isCountEqual = result.ValueOrDefault.Count() == cachedData.Count();
+       var isCollectionEqal = cachedData.All(result.ValueOrDefault.Contains);
+
+       _logger.LogInformation($"Cached data:{Environment.NewLine}{JsonConvert.SerializeObject(cachedData, Formatting.Indented)}");
+       _logger.LogInformation($"database data:{Environment.NewLine}{JsonConvert.SerializeObject(result.ValueOrDefault, Formatting.Indented)}");
+       if ((isCountEqual &&
+           isCollectionEqal) &&
+           recursiveLoopCounter < 5)
+       {
+           _logger.LogInformation($"Same collection detected. isCountEqual:{isCountEqual},isCollectionEqal:{isCollectionEqal} ");
+           await Task.Delay(100);
+           return await GetAllGenresAsync(cachedData, recursiveLoopCounter);
+
+       }
+       _logger.LogInformation($"isCountEqual:{isCountEqual},isCollectionEqal:{isCollectionEqal} ");
+       return result;
+   }

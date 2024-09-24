@@ -11,7 +11,7 @@ namespace CineMagic.Api.Application.Handlers.Genres.GetAllGenres
 {
     internal sealed class GetAllGenresRequestHandler : IRequestHandler<GetAllGenresRequest, Result<IEnumerable<GenreDto>>>
     {
-        public static readonly string GET_ALL_GENRES_CACHE_KEY = nameof(GET_ALL_GENRES_CACHE_KEY);
+        public static readonly string ALL_GENRES_CACHE_KEY = nameof(ALL_GENRES_CACHE_KEY);
         private readonly ILogger<GetAllGenresRequestHandler> _logger;
         private readonly IDataRequestDispatcher _dataRequestDispatcher;
         private readonly IDistributedCache _distributedCache;
@@ -27,7 +27,7 @@ namespace CineMagic.Api.Application.Handlers.Genres.GetAllGenres
         public async Task<Result<IEnumerable<GenreDto>>> Handle(GetAllGenresRequest request, CancellationToken cancellationToken)
         {
             _logger.LogInformation("Getting data from cache.");
-            var cachedData = await _distributedCache.GetStringAsync(GET_ALL_GENRES_CACHE_KEY, cancellationToken);
+            var cachedData = await _distributedCache.GetStringAsync(ALL_GENRES_CACHE_KEY, cancellationToken);
             if (cachedData is not null) 
             {
                 _logger.LogInformation("Data in cache.");

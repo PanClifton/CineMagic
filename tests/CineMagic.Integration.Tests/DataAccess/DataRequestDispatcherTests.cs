@@ -1,4 +1,6 @@
-﻿using CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie;
+﻿using CineMagic.Common.StrongTypes;
+using CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie;
+using CineMagic.Database.DataAccessLayer.Commands.Rents.CreateRent;
 using CineMagic.Database.DataAccessLayer.Queries.Movie.GetMovieById;
 using CineMagic.Database.Entities;
 using CineMagic.Models.DataTransferObjects;
@@ -47,6 +49,37 @@ namespace CineMagic.Integration.Tests.DataAccess
 
             // cleanup
             await _fixture.RemoveMovie(movie.Id);
+        }
+
+        [Fact]
+        public async Task AddUserAndMovie()
+        {
+            var user = new UserEntity()
+            {
+                FirstName = "Bartek",
+                LastName = "Cybula",
+                Email = Email.Create("b_c@wp.pl")
+            };
+
+            var movie = new MovieEntity()
+            {
+                Title = "Rambo",
+                Description = "Some",
+                Rating = 5,
+                Year = "198"
+            };
+            await _fixture.DatabaseContext.Movies.AddAsync(movie);
+            await _fixture.DatabaseContext.Users.AddAsync(user);
+            await _fixture.DatabaseContext.SaveChangesAsync();
+        }
+
+        [Fact]
+        public async Task CreateRentCommand()
+        {
+            var resquest = new CreateRentCommand(Guid.Parse("582d0431-73ae-4ea2-ab01-82ca05960377"), Guid.Parse("193ae3bd-4003-4b8e-b99f-93d68a78aa95"), _fixture.AnimatrixId);
+
+            var result = await _fixture.DataRequestDispatcher.ProcessAsync(resquest, CancellationToken.None);
+
         }
     }
 }

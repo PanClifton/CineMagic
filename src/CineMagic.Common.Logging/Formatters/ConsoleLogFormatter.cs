@@ -11,7 +11,7 @@ namespace CineMagic.Common.Logging.Formatters
         public override void Write<TState>(in LogEntry<TState> logEntry, IExternalScopeProvider? scopeProvider, TextWriter textWriter)
         {
             var logLevel = logEntry.LogLevel;
-            var category = logEntry.Category;
+            var category = GetShortCategory(logEntry.Category);
             var message = logEntry.Formatter(logEntry.State, logEntry.Exception);
 
             var timestamp = DateTime.Now.ToString("dd/MM/yy HH:mm:ss:fff");
@@ -22,6 +22,11 @@ namespace CineMagic.Common.Logging.Formatters
             {
                 textWriter.Write(logEntry.Exception.ToString());
             }
+        }
+
+        private string GetShortCategory(string category)
+        {            
+            return category.Split('.').Last();
         }
     }
 }

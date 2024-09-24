@@ -50,7 +50,7 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Rents.CreateRent
                 RentedItems = rentedItems
             };
 
-            await _rentRepository.InsertAsync(rent, cancellationToken);
+            await _rentRepository.AddAsync(rent, cancellationToken);
             return await _unitOfWork.SaveChangesAsync(cancellationToken);
         }
     }

@@ -35,7 +35,7 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Genres.CreateGenre
             }
 
             var movieEntity = _mapper.Map<GenreEntity>(request.GenreToCreate);
-            await _repository.InsertAsync(movieEntity, cancellationToken);
+            await _repository.AddAsync(movieEntity, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return Result.Ok(Unit.Value);

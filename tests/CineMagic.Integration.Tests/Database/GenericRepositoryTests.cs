@@ -23,7 +23,7 @@ namespace CineMagic.Integration.Tests.Database
             // act
             await _fixture.UnitOfWork.BeginTransactionAsync(CancellationToken.None);
 
-            await _fixture.MovieRepository.InsertAsync(dummyMovie, CancellationToken.None);
+            await _fixture.MovieRepository.AddAsync(dummyMovie, CancellationToken.None);
             await _fixture.UnitOfWork.SaveChangesAsync(CancellationToken.None);
 
             await _fixture.UnitOfWork.CommitTransactionAsync(CancellationToken.None);

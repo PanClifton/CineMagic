@@ -9,7 +9,7 @@ namespace CineMagic.Database.Repository
 
         IQueryable<TEntity> Where(Expression<Func<TEntity, bool>> predicate);
         
-        Task InsertAsync(TEntity entity, CancellationToken cancellationToken);
+        Task AddAsync(TEntity entity, CancellationToken cancellationToken);
         
         Task RemoveAsync(Guid id);
         

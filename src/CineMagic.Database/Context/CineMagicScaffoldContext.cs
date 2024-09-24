@@ -10,10 +10,11 @@ namespace CineMagic.Database.Context
 
         public DbSet<MovieEntity> Movies { get; set; }
         public DbSet<GenreEntity> Genres { get; set; }
+        public DbSet<UserEntity> Users { get; set; }
 
         public CineMagicScaffoldContext(ContextConfiguration configuration)
         {
-            _contextConfiguration = configuration;          
+            _contextConfiguration = configuration;
         }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -24,6 +25,15 @@ namespace CineMagic.Database.Context
                     _contextConfiguration.RootUserConnectionString
                 );
             }
-        }     
+        }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<UserEntity>()
+                .OwnsOne(u => u.Email, email =>
+                {
+                    email.Property(e => e.Value).HasColumnName("Email");
+                });
+        }
     }
 }

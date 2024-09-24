@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\CineMagic.Common.StrongTypes\CineMagic.Common.StrongTypes.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -27,28 +27,24 @@ namespace CineMagic.Api.Application.Consumers
         public async Task Consume(ConsumeContext<GenresEntityUpdatedMessage> context)
         {
             var json = JsonConvert.SerializeObject(context.Message, Formatting.Indented);
-            _logger.LogInformation($"[{DateTime.UtcNow.ToString("MM/dd/yyyy hh:mm:ss.fff tt")}] : Message received: {Environment.NewLine}{json}");
-
-            // Note:
-            // Saving changes to database in SaveChangesOnCachableInterceptor taking longer than publishing GenresEntityUpdatedMessage
-            // Wait a litle bit.
-            // To do: Investigate is there another way to do it
-            //await Task.Delay(300);
-
+            _logger.LogDebug($"[{DateTime.UtcNow.ToString("MM/dd/yyyy hh:mm:ss.fff tt")}] : Message received: {Environment.NewLine}{json}");
             _logger.LogInformation("Qerying data");
 
             var result = await _dataRequestDispatcher.ProcessAsync<GenreEntity, GenreDto>(new GetAllEntitiesQuery<GenreEntity>(), CancellationToken.None);
 
-            var jsonDatabase = JsonConvert.SerializeObject(result.ValueOrDefault, Formatting.Indented);
-            _logger.LogInformation($"[{DateTime.UtcNow.ToString("MM/dd/yyyy hh:mm:ss.fff tt")}] : Database: {Environment.NewLine}{jsonDatabase}");
-
+            
             if (result.IsFailed)
             {
                 return;
             }
 
             if (result.ValueOrDefault.Any())
-            {              
+            {
+                _logger.LogInformation("Updating cache.");
+
+                var jsonDatabase = JsonConvert.SerializeObject(result.ValueOrDefault, Formatting.Indented);
+                _logger.LogDebug($"[{DateTime.UtcNow.ToString("MM/dd/yyyy hh:mm:ss.fff tt")}] : Database: {Environment.NewLine}{jsonDatabase}");
+
                 await _distributedCache.SetStringAsync(GetAllGenresRequestHandler.GET_ALL_GENRES_CACHE_KEY, JsonConvert.SerializeObject(result.ValueOrDefault));
             }
             else

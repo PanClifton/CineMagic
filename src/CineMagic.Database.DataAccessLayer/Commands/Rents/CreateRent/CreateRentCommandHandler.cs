@@ -1,5 +1,7 @@
 ﻿using CineMagic.Database.Context;
 using CineMagic.Database.Entities;
+using CineMagic.Database.Repository;
+using CineMagic.Database.UnitOfWork;
 using CineMagic.Models.Error;
 using CineMagic.Models.Error.Extensions;
 using FluentResults;
@@ -10,16 +12,23 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Rents.CreateRent
 {
     public class CreateRentCommandHandler : IRequestHandler<CreateRentCommand, Result<Unit>>
     {
-        private readonly CineMagicContext _context;
+        private readonly IRepository<UserEntity> _userRepository;
+        private readonly IRepository<MovieEntity> _movieRepository;
+        private readonly IRepository<RentEntity> _rentRepository;
 
-        public CreateRentCommandHandler(CineMagicContext context)
+        private readonly IUnitOfWork _unitOfWork;
+
+        public CreateRentCommandHandler(IRepository<UserEntity> userRepository, IRepository<MovieEntity> movieRepository, IRepository<RentEntity> rentRepository, IUnitOfWork unitOfWork)
         {
-            _context = context;
+            _userRepository = userRepository;
+            _movieRepository = movieRepository;
+            _rentRepository = rentRepository;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task<Result<Unit>> Handle(CreateRentCommand request, CancellationToken cancellationToken)
         {
-            var user = await _context.Users.FirstOrDefaultAsync(x => x.Id == request.UserId);
+            var user = await _userRepository.Where(x => x.Id == request.UserId).FirstOrDefaultAsync();
             if (user is null)
             {
                 return Result
@@ -27,7 +36,7 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Rents.CreateRent
                         .WithErrorCode(CinerrorCode.NotFound);
             }
 
-            var moviesToRent = await _context.Movies.Where(m => request.RentedMovieIds.Contains(m.Id)).ToListAsync();
+            var moviesToRent = await _movieRepository.Where(m => request.RentedMovieIds.Contains(m.Id)).ToListAsync();
 
             var rentedItems = moviesToRent.Select(m => new RentItemEntity()
             {
@@ -41,10 +50,9 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Rents.CreateRent
                 RentedItems = rentedItems
             };
 
-            await _context.Rents.AddAsync(rent);
-            await _context.SaveChangesAsync();
+            await _rentRepository.InsertAsync(rent, cancellationToken);
+            return await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            return Result.Ok(Unit.Value);
         }
     }
 }

@@ -27,33 +27,18 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Rents.CreateRent
                         .WithErrorCode(CinerrorCode.NotFound);
             }
 
+            var moviesToRent = await _context.Movies.Where(m => request.RentedMovieIds.Contains(m.Id)).ToListAsync();
 
-            var rentedItem = new List<RentItemEntity>();
-
-            foreach (var movieId in request.RentedMovieIds)
+            var rentedItems = moviesToRent.Select(m => new RentItemEntity()
             {
-                var movie = await _context.Movies
-                            .FirstOrDefaultAsync(m => m.Id == movieId, cancellationToken);
-
-                if (movie is null)
-                {
-                    return Result
-                            .Fail("Movie not found")
-                            .WithErrorCode(CinerrorCode.NotFound);
-                }
-
-                var rentItem = new RentItemEntity()
-                {
-                    Movie = movie,
-                };
-                rentedItem.Add(rentItem);
-            }
+                Movie = m,
+            }).ToList();
 
             var rent = new RentEntity()
             {
                 RentedBy = user,
                 RentedOn = DateTime.UtcNow,
-                RentedItems = rentedItem
+                RentedItems = rentedItems
             };
 
             await _context.Rents.AddAsync(rent);

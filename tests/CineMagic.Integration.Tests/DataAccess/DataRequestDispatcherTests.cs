@@ -63,20 +63,20 @@ namespace CineMagic.Integration.Tests.DataAccess
 
             var movie = new MovieEntity()
             {
-                Title = "Rambo",
+                Title = "Rambo 23",
                 Description = "Some",
                 Rating = 5,
                 Year = "198"
             };
             await _fixture.DatabaseContext.Movies.AddAsync(movie);
-            await _fixture.DatabaseContext.Users.AddAsync(user);
+            //  await _fixture.DatabaseContext.Users.AddAsync(user);
             await _fixture.DatabaseContext.SaveChangesAsync();
         }
 
         [Fact]
         public async Task CreateRentCommand()
         {
-            var resquest = new CreateRentCommand(Guid.Parse("582d0431-73ae-4ea2-ab01-82ca05960377"), Guid.Parse("193ae3bd-4003-4b8e-b99f-93d68a78aa95"), _fixture.AnimatrixId);
+            var resquest = new CreateRentCommand(Guid.Parse("582d0431-73ae-4ea2-ab01-82ca05960377"), Guid.Parse("193ae3bd-4003-4b8e-b99f-93d68a78aa95"), Guid.Parse("826ecdb3-01a5-474a-aad9-76c25192c879"));
 
             var result = await _fixture.DataRequestDispatcher.ProcessAsync(resquest, CancellationToken.None);
 

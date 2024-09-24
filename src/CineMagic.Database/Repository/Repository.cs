@@ -29,7 +29,7 @@ namespace CineMagic.Database.Repository
             return _entities.Where(predicate);
         }
 
-        public Task<TEntity?> GetByIdAsync(Guid Id, CancellationToken cancellationToken)
+        public Task<TEntity?> FirstOrDefaultAsync(Guid Id, CancellationToken cancellationToken)
         {
             return _entities.FirstOrDefaultAsync(x => x.Id == Id);
         }

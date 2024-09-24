@@ -28,7 +28,7 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Rents.CreateRent
 
         public async Task<Result<Unit>> Handle(CreateRentCommand request, CancellationToken cancellationToken)
         {
-            var user = await _userRepository.Where(x => x.Id == request.UserId).FirstOrDefaultAsync();
+            var user = await _userRepository.FirstOrDefaultAsync(request.UserId, cancellationToken);
             if (user is null)
             {
                 return Result
@@ -38,9 +38,9 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Rents.CreateRent
 
             var moviesToRent = await _movieRepository.Where(m => request.RentedMovieIds.Contains(m.Id)).ToListAsync();
 
-            var rentedItems = moviesToRent.Select(m => new RentItemEntity()
+            var rentedItems = moviesToRent.Select(movie => new RentItemEntity()
             {
-                Movie = m,
+                Movie = movie,
             }).ToList();
 
             var rent = new RentEntity()
@@ -52,7 +52,6 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Rents.CreateRent
 
             await _rentRepository.InsertAsync(rent, cancellationToken);
             return await _unitOfWork.SaveChangesAsync(cancellationToken);
-
         }
     }
 }

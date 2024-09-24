@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CineMagic.Database.Migrations
 {
     [DbContext(typeof(CineMagicScaffoldContext))]
-    [Migration("20240924090553_user-added")]
-    partial class useradded
+    [Migration("20240924092809_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -30,9 +30,12 @@ namespace CineMagic.Database.Migrations
 
                     b.Property<string>("Genre")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasColumnType("varchar(255)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Genre")
+                        .IsUnique();
 
                     b.ToTable("Genres");
                 });
@@ -118,10 +121,13 @@ namespace CineMagic.Database.Migrations
 
                             b1.Property<string>("Value")
                                 .IsRequired()
-                                .HasColumnType("longtext")
+                                .HasColumnType("varchar(255)")
                                 .HasColumnName("Email");
 
                             b1.HasKey("UserEntityId");
+
+                            b1.HasIndex("Value")
+                                .IsUnique();
 
                             b1.ToTable("Users");
 

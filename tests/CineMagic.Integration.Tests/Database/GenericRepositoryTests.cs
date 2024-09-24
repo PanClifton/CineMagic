@@ -1,4 +1,5 @@
-﻿using CineMagic.Database.Entities;
+﻿using CineMagic.Common.StrongTypes;
+using CineMagic.Database.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace CineMagic.Integration.Tests.Database
@@ -94,6 +95,18 @@ namespace CineMagic.Integration.Tests.Database
             movie.Should().BeEquivalentTo(expectedMovies, options => options.Excluding(p => p.CreatedAt).Excluding(p => p.LastUpdatedAt));
         }
 
+        [Fact]
+        public async Task User_ShouldBe_Added()
+        {
+            var user = new UserEntity()
+            {
+                Email = Email.Create("email@wp.com"),
+                FirstName = "Test",
+                LastName = "Test",
+            };
 
+            await _fixture.DatabaseContext.Users.AddAsync(user);
+            await _fixture.DatabaseContext.SaveChangesAsync(); ;
+        }
     }
 }

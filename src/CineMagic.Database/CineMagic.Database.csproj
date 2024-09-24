@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\CineMagic.Database.Entities\CineMagic.Database.Entities.csproj" />
     <ProjectReference Include="..\CineMagic.Models.Error\CineMagic.Models.Error.csproj" />
+    <ProjectReference Include="..\CineMagic.Models.Messaging\CineMagic.Models.Messaging.csproj" />
   </ItemGroup>
 
 </Project>

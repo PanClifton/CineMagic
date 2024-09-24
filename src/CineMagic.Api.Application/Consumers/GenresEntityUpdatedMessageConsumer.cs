@@ -1,0 +1,54 @@
+﻿using CineMagic.Api.Application.Handlers.Genres.GetAllGenres;
+using CineMagic.Database.DataAccessLayer;
+using CineMagic.Database.DataAccessLayer.Commands.Entities.GetAllEntities;
+using CineMagic.Database.Entities;
+using CineMagic.Models.DataTransferObjects;
+using CineMagic.Models.Messaging;
+using MassTransit;
+using Microsoft.Extensions.Caching.Distributed;
+using Microsoft.Extensions.Logging;
+using Newtonsoft.Json;
+
+namespace CineMagic.Api.Application.Consumers
+{
+    public class GenresEntityUpdatedMessageConsumer : IConsumer<GenresEntityUpdatedMessage>
+    {
+        private readonly ILogger<GenresEntityUpdatedMessageConsumer> _logger;
+        private readonly IDistributedCache _distributedCache;
+        private readonly IDataRequestDispatcher _dataRequestDispatcher;
+
+        public GenresEntityUpdatedMessageConsumer(ILogger<GenresEntityUpdatedMessageConsumer> logger, IDistributedCache distributedCache, IDataRequestDispatcher dataRequestDispatcher)
+        {
+            _logger = logger;
+            _distributedCache = distributedCache;
+            _dataRequestDispatcher = dataRequestDispatcher;
+        }
+
+        public async Task Consume(ConsumeContext<GenresEntityUpdatedMessage> context)
+        {            
+            _logger.LogDebug($"Message received: {Environment.NewLine}{JsonConvert.SerializeObject(context.Message, Formatting.Indented)}");
+            _logger.LogInformation("Qerrying data");
+
+            var result = await _dataRequestDispatcher.ProcessAsync<GenreEntity, GenreDto>(new GetAllEntitiesQuery<GenreEntity>(), CancellationToken.None);                        
+            if (result.IsFailed)
+            {
+                return;
+            }
+
+            if (result.ValueOrDefault.Any())
+            {
+                _logger.LogInformation("Updating cache.");
+
+                var jsonDatabase = JsonConvert.SerializeObject(result.ValueOrDefault, Formatting.Indented);
+                _logger.LogDebug($"Data in database: {Environment.NewLine}{jsonDatabase}");
+
+                await _distributedCache.SetStringAsync(GetAllGenresRequestHandler.ALL_GENRES_CACHE_KEY, JsonConvert.SerializeObject(result.ValueOrDefault));
+            }
+            else
+            {
+                _logger.LogInformation("Empty genres collection received... Clearing cache.");
+                await _distributedCache.RemoveAsync(GetAllGenresRequestHandler.ALL_GENRES_CACHE_KEY);
+            }
+        }
+    }
+}

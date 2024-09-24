@@ -1,7 +1,6 @@
 using Autofac;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Hosting;
 using CineMagic.Api;
 using Autofac.Extensions.DependencyInjection;
 
@@ -17,18 +16,18 @@ public class Program
         Host.CreateDefaultBuilder(args)
         .UseServiceProviderFactory(new AutofacServiceProviderFactory())
         .ConfigureAppConfiguration((ctx, configBuilder) =>
-            {
-                configBuilder.SetBasePath(Directory.GetCurrentDirectory())
-                .AddJsonFile("appsettings.json", false)
-                .AddJsonFile($"appsettings.{ctx.HostingEnvironment.EnvironmentName}.json", optional: false);
+        {
+            configBuilder.SetBasePath(Directory.GetCurrentDirectory())
+            .AddJsonFile("appsettings.json", false)
+            .AddJsonFile($"appsettings.{ctx.HostingEnvironment.EnvironmentName}.json", optional: false);
 
-                if (ctx.HostingEnvironment.IsDevelopment())
-                {
-                    configBuilder.AddUserSecrets<Program>();
-                }
-            })
-            .ConfigureWebHostDefaults(webBuilder =>
+            if (ctx.HostingEnvironment.IsDevelopment())
             {
-                webBuilder.UseStartup<Startup>();
-            }).ConfigureContainer<ContainerBuilder>(AutofacContainer.RegisterServices);
+                configBuilder.AddUserSecrets<Program>();
+            }
+        })
+        .ConfigureWebHostDefaults(webBuilder =>
+        {
+            webBuilder.UseStartup<Startup>();
+        }).ConfigureContainer<ContainerBuilder>(AutofacContainer.RegisterServices);
 }

@@ -25,17 +25,16 @@ namespace CineMagic.Api.Application.Handlers.Genres.GetAllGenres
         }
 
         public async Task<Result<IEnumerable<GenreDto>>> Handle(GetAllGenresRequest request, CancellationToken cancellationToken)
-        {
-            _logger.LogInformation("Getting data from cache.");
+        {        
             var cachedData = await _distributedCache.GetStringAsync(ALL_GENRES_CACHE_KEY, cancellationToken);
             if (cachedData is not null) 
             {
-                _logger.LogInformation("Data in cache.");
+                _logger.LogDebug("Data in cache.");
                 var cachedGenres = JsonConvert.DeserializeObject<IEnumerable<GenreDto>>(cachedData);
 
                 return Result.Ok(cachedGenres ?? []);
             }
-            _logger.LogInformation("No data in cache... Querying database");
+            _logger.LogDebug("No data in cache... Querrying database");
             return await _dataRequestDispatcher.ProcessAsync<GenreEntity, GenreDto>(request, cancellationToken);
         }
     }

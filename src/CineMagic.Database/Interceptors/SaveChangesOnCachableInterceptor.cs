@@ -12,7 +12,7 @@ namespace CineMagic.Database.Interceptors
     {
         private readonly IPublishEndpoint _endpoint;
         private readonly ILogger<SaveChangesOnTimestampInterceptor> _logger;
-        private readonly List<EntityInfo> _entities = new List<EntityInfo>();
+        private readonly List<EntityInfo> _entityInfos = new List<EntityInfo>();
        
         public SaveChangesOnCachableInterceptor(IPublishEndpoint endpoint, ILogger<SaveChangesOnTimestampInterceptor> logger)
         {
@@ -25,7 +25,7 @@ namespace CineMagic.Database.Interceptors
                       InterceptionResult<int> result,
                       CancellationToken cancellationToken = default)
         {
-            _entities.Clear();
+            _entityInfos.Clear();
             if (eventData.Context is null)
             {
                 return await base.SavingChangesAsync(eventData, result, cancellationToken);
@@ -40,7 +40,7 @@ namespace CineMagic.Database.Interceptors
                                                  e.State == EntityState.Deleted)
                                      .Select(e => new EntityInfo(e.Metadata.ClrType.Name, e.State));
 
-            _entities.AddRange(cachableEntries);
+            _entityInfos.AddRange(cachableEntries);
 
             return await base.SavingChangesAsync(eventData, result, cancellationToken);
         }      
@@ -55,10 +55,10 @@ namespace CineMagic.Database.Interceptors
                 return await base.SavedChangesAsync(eventData, result, cancellationToken);
             }        
                         
-            foreach (var entry in _entities)
+            foreach (var entityInfo in _entityInfos)
             {
-                _logger.LogInformation($"Publising event {entry.EntityName}.{entry.EntityState}");
-                await _endpoint.PublishCachableEntityUpdateMessage(entry);
+                _logger.LogDebug($"Publising event {entityInfo.EntityName}.{entityInfo.EntityState} ...");
+                await _endpoint.PublishCachableEntityUpdateMessage(entityInfo);
             }
 
             return await base.SavedChangesAsync(eventData, result, cancellationToken); ;

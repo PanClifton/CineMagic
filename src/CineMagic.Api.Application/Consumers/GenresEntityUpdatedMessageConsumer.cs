@@ -25,14 +25,11 @@ namespace CineMagic.Api.Application.Consumers
         }
 
         public async Task Consume(ConsumeContext<GenresEntityUpdatedMessage> context)
-        {
-            var json = JsonConvert.SerializeObject(context.Message, Formatting.Indented);
-            _logger.LogDebug($"Message received: {Environment.NewLine}{json}");
-            _logger.LogInformation("Qerying data");
+        {            
+            _logger.LogDebug($"Message received: {Environment.NewLine}{JsonConvert.SerializeObject(context.Message, Formatting.Indented)}");
+            _logger.LogInformation("Qerrying data");
 
-            var result = await _dataRequestDispatcher.ProcessAsync<GenreEntity, GenreDto>(new GetAllEntitiesQuery<GenreEntity>(), CancellationToken.None);
-
-            
+            var result = await _dataRequestDispatcher.ProcessAsync<GenreEntity, GenreDto>(new GetAllEntitiesQuery<GenreEntity>(), CancellationToken.None);                        
             if (result.IsFailed)
             {
                 return;

@@ -1,6 +1,4 @@
 ﻿using CineMagic.Database.Entities;
-using CineMagic.Models.Messaging;
-using MassTransit;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 

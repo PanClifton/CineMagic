@@ -4,8 +4,7 @@ using CineMagic.Database.Entities;
 using MassTransit;
 using CineMagic.Database.Extensions;
 using Microsoft.Extensions.Logging;
-using Microsoft.EntityFrameworkCore.ChangeTracking;
-
+using CineMagic.Database.Models;
 
 namespace CineMagic.Database.Interceptors
 {
@@ -13,7 +12,7 @@ namespace CineMagic.Database.Interceptors
     {
         private readonly IPublishEndpoint _endpoint;
         private readonly ILogger<SaveChangesOnTimestampInterceptor> _logger;
-        private readonly List<EntityEntry<ICachableEntity>> _entities = new List<EntityEntry<ICachableEntity>>();
+        private readonly List<EntityInfo> _entities = new List<EntityInfo>();
        
         public SaveChangesOnCachableInterceptor(IPublishEndpoint endpoint, ILogger<SaveChangesOnTimestampInterceptor> logger)
         {
@@ -38,7 +37,8 @@ namespace CineMagic.Database.Interceptors
                                      .Entries<ICachableEntity>()
                                      .Where(e => e.State == EntityState.Added ||
                                                  e.State == EntityState.Modified ||
-                                                 e.State == EntityState.Deleted);
+                                                 e.State == EntityState.Deleted)
+                                     .Select(e => new EntityInfo(e.Metadata.ClrType.Name, e.State));
 
             _entities.AddRange(cachableEntries);
 
@@ -57,7 +57,7 @@ namespace CineMagic.Database.Interceptors
                         
             foreach (var entry in _entities)
             {
-                _logger.LogInformation($"[{DateTime.UtcNow.ToString("MM/dd/yyyy hh:mm:ss.fff tt")}] : Publising event {entry.Metadata.ClrType.Name}");
+                _logger.LogInformation($"Publising event {entry.EntityName}.{entry.EntityState}");
                 await _endpoint.PublishCachableEntityUpdateMessage(entry);
             }
 

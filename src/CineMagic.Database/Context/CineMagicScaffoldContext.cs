@@ -11,6 +11,8 @@ namespace CineMagic.Database.Context
         public DbSet<MovieEntity> Movies { get; set; }
         public DbSet<GenreEntity> Genres { get; set; }
         public DbSet<UserEntity> Users { get; set; }
+        public DbSet<RentItemEntity> RentItems { get; set; }
+        public DbSet<RentEntity> Rents { get; set; }
 
         public CineMagicScaffoldContext(ContextConfiguration configuration)
         {

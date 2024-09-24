@@ -69,6 +69,58 @@ namespace CineMagic.Database.Migrations
                     b.ToTable("Movie");
                 });
 
+            modelBuilder.Entity("CineMagic.Database.Entities.RentEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("LastUpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("RentedById")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("RentedOn")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RentedById");
+
+                    b.ToTable("Rents");
+                });
+
+            modelBuilder.Entity("CineMagic.Database.Entities.RentItemEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("LastUpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("MovieId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid?>("RentEntityId")
+                        .HasColumnType("char(36)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MovieId");
+
+                    b.HasIndex("RentEntityId");
+
+                    b.ToTable("RentItems");
+                });
+
             modelBuilder.Entity("CineMagic.Database.Entities.UserEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -107,6 +159,32 @@ namespace CineMagic.Database.Migrations
                     b.HasIndex("MoviesId");
 
                     b.ToTable("GenreEntityMovieEntity");
+                });
+
+            modelBuilder.Entity("CineMagic.Database.Entities.RentEntity", b =>
+                {
+                    b.HasOne("CineMagic.Database.Entities.UserEntity", "RentedBy")
+                        .WithMany()
+                        .HasForeignKey("RentedById")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("RentedBy");
+                });
+
+            modelBuilder.Entity("CineMagic.Database.Entities.RentItemEntity", b =>
+                {
+                    b.HasOne("CineMagic.Database.Entities.MovieEntity", "Movie")
+                        .WithMany()
+                        .HasForeignKey("MovieId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CineMagic.Database.Entities.RentEntity", null)
+                        .WithMany("RentedItems")
+                        .HasForeignKey("RentEntityId");
+
+                    b.Navigation("Movie");
                 });
 
             modelBuilder.Entity("CineMagic.Database.Entities.UserEntity", b =>
@@ -149,6 +227,11 @@ namespace CineMagic.Database.Migrations
                         .HasForeignKey("MoviesId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("CineMagic.Database.Entities.RentEntity", b =>
+                {
+                    b.Navigation("RentedItems");
                 });
 #pragma warning restore 612, 618
         }

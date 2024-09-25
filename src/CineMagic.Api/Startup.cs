@@ -70,15 +70,8 @@ public class Startup
         app.UseExceptionsHandler();
         app.UseSwagger();
         app.UseSwaggerUI();
-        app.ApplyIdentityMigrations();
-        app.UseCookiePolicy();
+        app.ApplyIdentityMigrations();     
         app.UseHttpsRedirection();
-        app.MapGroup("identity").MapIdentityApi<User>();
-
-        app.MapPost("identity/logout", async (SignInManager<User> signInManager) =>
-        {
-            await signInManager.SignOutAsync();
-            return Results.Ok(new { message = "Logged out successfully" });
-        });
+        app.AddIdentityEndpoints();
     }
 }

@@ -23,7 +23,7 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie
         public async Task<Result<Unit>> Handle(CreateMovieCommand request, CancellationToken cancellationToken)
         {
             var movieEntity = _mapper.Map<MovieEntity>(request.MovieToCreate);
-            await _repository.InsertAsync(movieEntity, cancellationToken);
+            await _repository.AddAsync(movieEntity, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
       
             return Result.Ok(Unit.Value);

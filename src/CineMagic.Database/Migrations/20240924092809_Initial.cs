@@ -19,7 +19,7 @@ namespace CineMagic.Database.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "char(36)", nullable: false),
-                    Genre = table.Column<string>(type: "longtext", nullable: false)
+                    Genre = table.Column<string>(type: "varchar(255)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -35,7 +35,6 @@ namespace CineMagic.Database.Migrations
                     Title = table.Column<string>(type: "longtext", nullable: false),
                     Description = table.Column<string>(type: "longtext", nullable: false),
                     Year = table.Column<string>(type: "longtext", nullable: false),
-                    Genre = table.Column<string>(type: "longtext", nullable: false),
                     Rating = table.Column<int>(type: "int", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     LastUpdatedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false)
@@ -43,6 +42,23 @@ namespace CineMagic.Database.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Movie", x => x.Id);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "Users",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "char(36)", nullable: false),
+                    FirstName = table.Column<string>(type: "longtext", nullable: false),
+                    LastName = table.Column<string>(type: "longtext", nullable: false),
+                    Email = table.Column<string>(type: "varchar(255)", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    LastUpdatedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Users", x => x.Id);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -75,6 +91,18 @@ namespace CineMagic.Database.Migrations
                 name: "IX_GenreEntityMovieEntity_MoviesId",
                 table: "GenreEntityMovieEntity",
                 column: "MoviesId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Genres_Genre",
+                table: "Genres",
+                column: "Genre",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Users_Email",
+                table: "Users",
+                column: "Email",
+                unique: true);
         }
 
         /// <inheritdoc />
@@ -82,6 +110,9 @@ namespace CineMagic.Database.Migrations
         {
             migrationBuilder.DropTable(
                 name: "GenreEntityMovieEntity");
+
+            migrationBuilder.DropTable(
+                name: "Users");
 
             migrationBuilder.DropTable(
                 name: "Genres");

@@ -1,4 +1,5 @@
-﻿using CineMagic.Database.Entities;
+﻿using CineMagic.Common.StrongTypes;
+using CineMagic.Database.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace CineMagic.Integration.Tests.Database
@@ -22,7 +23,7 @@ namespace CineMagic.Integration.Tests.Database
             // act
             await _fixture.UnitOfWork.BeginTransactionAsync(CancellationToken.None);
 
-            await _fixture.MovieRepository.InsertAsync(dummyMovie, CancellationToken.None);
+            await _fixture.MovieRepository.AddAsync(dummyMovie, CancellationToken.None);
             await _fixture.UnitOfWork.SaveChangesAsync(CancellationToken.None);
 
             await _fixture.UnitOfWork.CommitTransactionAsync(CancellationToken.None);
@@ -75,7 +76,7 @@ namespace CineMagic.Integration.Tests.Database
             var expectedMovie = _fixture.CreateDummyMovieEntity(_fixture.FirstBloodId, "First Blood");
 
             // act
-            var movie = await _fixture.MovieRepository.GetByIdAsync(_fixture.FirstBloodId, CancellationToken.None);
+            var movie = await _fixture.MovieRepository.FirstOrDefaultAsync(_fixture.FirstBloodId, CancellationToken.None);
 
             // assert 
             movie.Should().BeEquivalentTo(expectedMovie, options => options.Excluding(p => p.CreatedAt).Excluding(p => p.LastUpdatedAt));
@@ -94,6 +95,18 @@ namespace CineMagic.Integration.Tests.Database
             movie.Should().BeEquivalentTo(expectedMovies, options => options.Excluding(p => p.CreatedAt).Excluding(p => p.LastUpdatedAt));
         }
 
+        [Fact]
+        public async Task User_ShouldBe_Added()
+        {
+            var user = new UserEntity()
+            {
+                Email = Email.Create("email@wp.com"),
+                FirstName = "Test",
+                LastName = "Test",
+            };
 
+            await _fixture.DatabaseContext.Users.AddAsync(user);
+            await _fixture.DatabaseContext.SaveChangesAsync(); ;
+        }
     }
 }

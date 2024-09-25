@@ -1,4 +1,6 @@
-﻿using CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie;
+﻿using CineMagic.Common.StrongTypes;
+using CineMagic.Database.DataAccessLayer.Commands.Movies.CreateMovie;
+using CineMagic.Database.DataAccessLayer.Commands.Rents.CreateRent;
 using CineMagic.Database.DataAccessLayer.Queries.Movie.GetMovieById;
 using CineMagic.Database.Entities;
 using CineMagic.Models.DataTransferObjects;
@@ -47,6 +49,6 @@ namespace CineMagic.Integration.Tests.DataAccess
 
             // cleanup
             await _fixture.RemoveMovie(movie.Id);
-        }
+        }       
     }
 }

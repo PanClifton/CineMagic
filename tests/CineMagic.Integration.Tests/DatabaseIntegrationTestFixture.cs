@@ -132,6 +132,7 @@ namespace CineMagic.Integration.Tests
         public Guid FirstBloodId = Guid.NewGuid();
         public Guid AnimatrixId = Guid.NewGuid();
         public Guid RoomId = Guid.NewGuid();
+
     }
 
     [CollectionDefinition(nameof(DatabaseCollection))]

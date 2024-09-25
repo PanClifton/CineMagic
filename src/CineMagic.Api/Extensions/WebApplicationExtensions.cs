@@ -5,15 +5,18 @@ namespace CineMagic.Api.Extensions
 {
     internal static class WebApplicationExtensions
     {
+        const string IDENTITY_TAG = "Auth";
+
         internal static void AddIdentityEndpoints(this WebApplication appBuilder)
         {
-            appBuilder.MapGroup("identity").MapIdentityApi<User>().WithTags("Identity");
+            appBuilder.MapGroup(IDENTITY_TAG.ToLower()).MapIdentityApi<User>().WithTags(IDENTITY_TAG);
 
-            appBuilder.MapPost("identity/logout", async (SignInManager<User> signInManager) =>
+            appBuilder.MapPost($"{IDENTITY_TAG.ToLower()}/logout", async (SignInManager<User> signInManager) =>
             {
                 await signInManager.SignOutAsync();
                 return Results.Ok(new { message = "Logged out successfully" });
-            }).WithTags("Identity");
+            }).RequireAuthorization()
+            .WithTags(IDENTITY_TAG);
         }
     }
 }

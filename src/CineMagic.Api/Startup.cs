@@ -74,19 +74,7 @@ public class Startup
         app.UseCookiePolicy();
         app.UseHttpsRedirection();
 
-        app.MapGroup("identity").MapIdentityApi<User>();
-
-        app.MapGet("users/me", async (ClaimsPrincipal claims, IdentityContext context) =>
-        {
-            string userId = claims.Claims.First(c => c.Type == ClaimTypes.NameIdentifier).Value;
-
-            return await context.Users.FindAsync(userId);
-        }).RequireAuthorization();
-
-        app.MapPost("/api/logout", async (SignInManager<User> signInManager) =>
-        {
-            await signInManager.SignOutAsync(); // Sign out the user
-            return Results.Ok(new { message = "Logged out successfully" });
-        });
+        app.MapGroup("identity").MapIdentityApi<User>();      
+     
     }
 }

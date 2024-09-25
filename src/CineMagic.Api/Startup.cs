@@ -41,7 +41,7 @@ public class Startup
             options.UseMySQL("server=localhost;port=3307;user=root;password=password;database=identity_database");
         });
 
-        var massTransitOptions = _configuration.GetOptions<MassTransitConfiguration>();
+        var massTransitOptions = _configuration.GetConfiguration<MassTransitConfiguration>();
 
         services.AddMassTransit(busConfigurator =>
         {

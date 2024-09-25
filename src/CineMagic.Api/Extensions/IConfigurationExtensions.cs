@@ -2,10 +2,10 @@
 {
     internal static class IConfigurationExtensions
     {
-        internal static TOptions GetOptions<TOptions>(this IConfiguration configuration) where TOptions : new()
+        internal static TConfiguration GetConfiguration<TConfiguration>(this IConfiguration configuration) where TConfiguration : new()
         {
-            var options = new TOptions();
-            configuration.GetSection(typeof(TOptions).Name).Bind(options);
+            var options = new TConfiguration();
+            configuration.GetSection(typeof(TConfiguration).Name).Bind(options);
 
             return options;
         }

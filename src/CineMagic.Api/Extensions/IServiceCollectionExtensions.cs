@@ -33,7 +33,7 @@ namespace CineMagic.Api.Extensions
             });
         }
 
-        internal static void AddIdentityAuthorizaitons(this IServiceCollection services, IConfiguration configuration)
+        internal static void AddIdentityAuthorizaiton(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddIdentityCore<User>()
               .AddEntityFrameworkStores<IdentityContext>()

@@ -29,7 +29,7 @@ public class Startup
         services.AddMemoryCache();
         services.AddDistributedMemoryCache();
 
-        services.AddIdentityAuthorizaitons(_configuration);
+        services.AddIdentityAuthorizaiton(_configuration);
         services.AddMassTransit(_configuration);
     }
 

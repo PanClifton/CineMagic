@@ -87,6 +87,9 @@ namespace CineMagic.Database.Migrations
                     b.Property<DateTime>("RentedOn")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<DateTime>("RentedTo")
+                        .HasColumnType("datetime(6)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("RentedById");

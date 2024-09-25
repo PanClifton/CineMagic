@@ -1,5 +1,4 @@
-﻿using CineMagic.Database.Context;
-using CineMagic.Database.Entities;
+﻿using CineMagic.Database.Entities;
 using CineMagic.Database.Repository;
 using CineMagic.Database.UnitOfWork;
 using CineMagic.Models.Error;
@@ -36,7 +35,7 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Rents.CreateRent
                         .WithErrorCode(CinerrorCode.NotFound);
             }
 
-            var moviesToRent = await _movieRepository.Where(m => request.RentedMovieIds.Contains(m.Id)).ToListAsync();
+            var moviesToRent = await _movieRepository.Where(movie => request.RentedMovieIds.Contains(movie.Id)).ToListAsync();
 
             var rentedItems = moviesToRent.Select(movie => new RentItemEntity()
             {

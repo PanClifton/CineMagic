@@ -29,38 +29,8 @@ public class Startup
         services.AddMemoryCache();
         services.AddDistributedMemoryCache();
 
-        services.AddIdentityCore<User>()
-            .AddEntityFrameworkStores<IdentityContext>()
-            .AddApiEndpoints();
-
-        services.AddAuthorization();
-        services.AddAuthentication(IdentityConstants.ApplicationScheme)
-            .AddCookie(IdentityConstants.ApplicationScheme)
-            .AddBearerToken(IdentityConstants.BearerScheme);
-        var identityContextConfiguration = _configuration.GetConfiguration<IdentityContextConfiguration>();
-        services.AddDbContext<IdentityContext>(options =>
-        {
-            options.UseMySQL(identityContextConfiguration.ConnectionString);
-        });
-
-        var massTransitOptions = _configuration.GetConfiguration<MassTransitConfiguration>();
-
-        services.AddMassTransit(busConfigurator =>
-        {
-            busConfigurator.SetKebabCaseEndpointNameFormatter();
-            busConfigurator
-               .AddConsumer<GenresEntityUpdatedMessageConsumer>();
-
-            busConfigurator.UsingRabbitMq((ctx, cfg) =>
-            {
-                cfg.Host(massTransitOptions.Host, "/", c =>
-                {
-                    c.Username(massTransitOptions.User);
-                    c.Password(massTransitOptions.Password);
-                });
-                cfg.ConfigureEndpoints(ctx);
-            });
-        });
+        services.AddIdentityAuthorizaitons(_configuration);
+        services.AddMassTransit(_configuration);
     }
 
     public void Configure(WebApplication app, IWebHostEnvironment env)
@@ -72,7 +42,7 @@ public class Startup
         app.UseExceptionsHandler();
         app.UseSwagger();
         app.UseSwaggerUI();
-        app.ApplyIdentityMigrations();     
+        app.ApplyIdentityMigrations();
         app.UseHttpsRedirection();
         app.AddIdentityEndpoints();
     }

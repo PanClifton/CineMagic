@@ -34,8 +34,8 @@ public class Startup
 
         services.AddAuthorization();
         services.AddAuthentication(IdentityConstants.ApplicationScheme)
-            .AddCookie(IdentityConstants.ApplicationScheme);
-            //.AddBearerToken(IdentityConstants.BearerScheme);
+            .AddCookie(IdentityConstants.ApplicationScheme)
+            .AddBearerToken(IdentityConstants.BearerScheme);
         services.AddDbContext<IdentityContext>(options =>
         {
             options.UseMySQL("server=localhost;port=3307;user=root;password=password;database=identity_database");
@@ -73,8 +73,6 @@ public class Startup
         app.ApplyIdentityMigrations();
         app.UseCookiePolicy();
         app.UseHttpsRedirection();
-
-        app.MapGroup("identity").MapIdentityApi<User>();      
-     
+        app.MapGroup("identity").MapIdentityApi<User>();
     }
 }

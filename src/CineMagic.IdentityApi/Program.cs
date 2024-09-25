@@ -1,5 +1,6 @@
 using CineMagic.Database.Identity.Context;
 using CineMagic.Database.Identity.Models;
+using CineMagic.IdentityApi.Extensions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
@@ -29,24 +30,14 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
-   // app.ApplyMigrations();
+    app.ApplyIdentityMigrations();
 }
-
-app.MapGet("users/me", async (ClaimsPrincipal claims, IdentityContext context) =>
-{
-    string userId = claims.Claims.First(c => c.Type == ClaimTypes.NameIdentifier).Value;
-
-    return await context.Users.FindAsync(userId);
-})
-.RequireAuthorization();
-
 app.UseHttpsRedirection();
-
 app.MapIdentityApi<User>();
 
 app.MapPost("/api/logout", async (SignInManager<User> signInManager) =>
 {
-    await signInManager.SignOutAsync(); // Sign out the user
+    await signInManager.SignOutAsync();
     return Results.Ok(new { message = "Logged out successfully" });
 });
 

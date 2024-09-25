@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace CineMagic.Database.Entities
+﻿namespace CineMagic.Database.Entities
 {
     public class RentEntity : TimestampEntity
     {

@@ -1,7 +1,11 @@
 ﻿using CineMagic.Api.Application.Consumers;
 using CineMagic.Api.Extensions;
+using CineMagic.Database.Identity.Context;
+using CineMagic.Database.Identity.Models;
 using CineMagic.Models.Configurations;
 using MassTransit;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace CineMagic.Api;
 
@@ -23,6 +27,18 @@ public class Startup
         services.AddMemoryCache();
         services.AddDistributedMemoryCache();
 
+        services.AddAuthorization();
+        services.AddAuthentication().AddCookie(IdentityConstants.ApplicationScheme);
+
+        services.AddIdentityCore<User>()
+            .AddEntityFrameworkStores<IdentityContext>() // 3:35
+            .AddApiEndpoints();
+
+        services.AddDbContext<IdentityContext>(options =>
+        {
+            options.UseMySQL("server=localhost;port=3307;user=root;password=password;database=identity_database");
+        });
+
         var massTransitOptions = _configuration.GetOptions<MassTransitConfiguration>();
 
         services.AddMassTransit(busConfigurator =>
@@ -43,7 +59,7 @@ public class Startup
         });
     }
 
-    public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILogger<Startup> logger)
+    public void Configure(WebApplication app, IWebHostEnvironment env)
     {
         app.UseRouting();
         app.UseAuthentication();
@@ -52,5 +68,9 @@ public class Startup
         app.UseEndpoints(endpoints => { endpoints.MapControllers(); });
         app.UseSwagger();
         app.UseSwaggerUI();
+
+        app.ApplyIdentityMigrations();
+        app.MapIdentityApi<User>();
+
     }
 }

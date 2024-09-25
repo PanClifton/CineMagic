@@ -1,6 +1,4 @@
 using Autofac;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Configuration;
 using CineMagic.Api;
 using Autofac.Extensions.DependencyInjection;
 
@@ -8,26 +6,27 @@ public class Program
 {
     public static void Main(string[] args)
     {
-        var builder = CreateHostBuilder(args);
-        builder.Build().Run();
+        WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+
+        builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());
+
+        builder.Configuration
+            .SetBasePath(Directory.GetCurrentDirectory())
+            .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+            .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json", optional: true, reloadOnChange: true);
+         
+        if (builder.Environment.IsDevelopment())
+        {
+            builder.Configuration.AddUserSecrets<Program>();
+        }
+        
+        builder.Host.ConfigureContainer<ContainerBuilder>(AutofacContainer.RegisterServices);
+        var startup = new Startup(builder.Configuration);
+        startup.ConfigureServices(builder.Services);
+                
+        var app = builder.Build();       
+        startup.Configure(app, app.Environment);                
+        app.Run();
     }
 
-    public static IHostBuilder CreateHostBuilder(string[] args) =>
-        Host.CreateDefaultBuilder(args)
-        .UseServiceProviderFactory(new AutofacServiceProviderFactory())
-        .ConfigureAppConfiguration((ctx, configBuilder) =>
-        {
-            configBuilder.SetBasePath(Directory.GetCurrentDirectory())
-            .AddJsonFile("appsettings.json", false)
-            .AddJsonFile($"appsettings.{ctx.HostingEnvironment.EnvironmentName}.json", optional: false);
-
-            if (ctx.HostingEnvironment.IsDevelopment())
-            {
-                configBuilder.AddUserSecrets<Program>();
-            }
-        })
-        .ConfigureWebHostDefaults(webBuilder =>
-        {
-            webBuilder.UseStartup<Startup>();
-        }).ConfigureContainer<ContainerBuilder>(AutofacContainer.RegisterServices);
 }

@@ -74,5 +74,11 @@ public class Startup
         app.UseCookiePolicy();
         app.UseHttpsRedirection();
         app.MapGroup("identity").MapIdentityApi<User>();
+
+        app.MapPost("identity/logout", async (SignInManager<User> signInManager) =>
+        {
+            await signInManager.SignOutAsync();
+            return Results.Ok(new { message = "Logged out successfully" });
+        });
     }
 }

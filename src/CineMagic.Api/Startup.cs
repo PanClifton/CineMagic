@@ -1,5 +1,6 @@
 ﻿using CineMagic.Api.Application.Consumers;
 using CineMagic.Api.Extensions;
+using CineMagic.Database.Identity.Configurations;
 using CineMagic.Database.Identity.Context;
 using CineMagic.Database.Identity.Models;
 using CineMagic.Models.Configurations;
@@ -36,9 +37,10 @@ public class Startup
         services.AddAuthentication(IdentityConstants.ApplicationScheme)
             .AddCookie(IdentityConstants.ApplicationScheme)
             .AddBearerToken(IdentityConstants.BearerScheme);
+        var identityContextConfiguration = _configuration.GetConfiguration<IdentityContextConfiguration>();
         services.AddDbContext<IdentityContext>(options =>
         {
-            options.UseMySQL("server=localhost;port=3307;user=root;password=password;database=identity_database");
+            options.UseMySQL(identityContextConfiguration.ConnectionString);
         });
 
         var massTransitOptions = _configuration.GetConfiguration<MassTransitConfiguration>();

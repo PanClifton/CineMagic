@@ -6,6 +6,7 @@ using CineMagic.Models.Configurations;
 using MassTransit;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace CineMagic.Api;
 
@@ -27,13 +28,14 @@ public class Startup
         services.AddMemoryCache();
         services.AddDistributedMemoryCache();
 
-        services.AddAuthorization();
-        services.AddAuthentication().AddCookie(IdentityConstants.ApplicationScheme);
-
         services.AddIdentityCore<User>()
-            .AddEntityFrameworkStores<IdentityContext>() // 3:35
+            .AddEntityFrameworkStores<IdentityContext>()
             .AddApiEndpoints();
 
+        services.AddAuthorization();
+        services.AddAuthentication(IdentityConstants.ApplicationScheme)
+            .AddCookie(IdentityConstants.ApplicationScheme);
+            //.AddBearerToken(IdentityConstants.BearerScheme);
         services.AddDbContext<IdentityContext>(options =>
         {
             options.UseMySQL("server=localhost;port=3307;user=root;password=password;database=identity_database");
@@ -64,13 +66,27 @@ public class Startup
         app.UseRouting();
         app.UseAuthentication();
         app.UseAuthorization();
+        app.MapControllers().RequireAuthorization();
         app.UseExceptionsHandler();
-        app.UseEndpoints(endpoints => { endpoints.MapControllers(); });
         app.UseSwagger();
         app.UseSwaggerUI();
-
         app.ApplyIdentityMigrations();
-        app.MapIdentityApi<User>();
+        app.UseCookiePolicy();
+        app.UseHttpsRedirection();
 
+        app.MapGroup("identity").MapIdentityApi<User>();
+
+        app.MapGet("users/me", async (ClaimsPrincipal claims, IdentityContext context) =>
+        {
+            string userId = claims.Claims.First(c => c.Type == ClaimTypes.NameIdentifier).Value;
+
+            return await context.Users.FindAsync(userId);
+        }).RequireAuthorization();
+
+        app.MapPost("/api/logout", async (SignInManager<User> signInManager) =>
+        {
+            await signInManager.SignOutAsync(); // Sign out the user
+            return Results.Ok(new { message = "Logged out successfully" });
+        });
     }
 }

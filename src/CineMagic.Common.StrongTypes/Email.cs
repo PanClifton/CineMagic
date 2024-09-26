@@ -1,6 +1,10 @@
-﻿namespace CineMagic.Common.StrongTypes
+﻿using System;
+using System.Collections;
+using System.Diagnostics.CodeAnalysis;
+
+namespace CineMagic.Common.StrongTypes
 {
-    public class Email
+    public class Email : IEqualityComparer<Email>
     {
         public string Value { get; }
 
@@ -14,6 +18,16 @@
         public static Email Create(string value)
         {
             return new Email(value);
+        }
+
+        public bool Equals(Email? x, Email? y)
+        {
+            return x?.Value == y?.Value;
+        }
+
+        public int GetHashCode([DisallowNull] Email obj)
+        {
+            return 1430287 * Value.GetHashCode();
         }
     }
 }

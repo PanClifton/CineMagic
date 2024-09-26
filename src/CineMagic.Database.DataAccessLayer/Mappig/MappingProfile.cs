@@ -10,5 +10,6 @@ public class MappingProfile : Profile
     {
         CreateMap<MovieEntity, MovieDto>().ReverseMap();
         CreateMap<GenreEntity, GenreDto>().ReverseMap();
+        CreateMap<UserEntity, UserDto>().ReverseMap();
     } 
 }

@@ -10,19 +10,24 @@ namespace CineMagic.Api.Extensions
 
         internal static void AddIdentityEndpoints(this WebApplication appBuilder)
         {
+
+            appBuilder.MapPost($"{IDENTITY_TAG.ToLower()}/login", async (SignInManager<User> signInManager, UserDto user) =>
+            {
+                var result = await signInManager.PasswordSignInAsync(user.User, user.Password, true, false);
+                if (!result.Succeeded)
+                {
+                    return Results.BadRequest();
+                }
+                return Results.Ok(new { message = "Logged in successfully." });
+
+            }).WithTags(IDENTITY_TAG);
+
             appBuilder.MapPost($"{IDENTITY_TAG.ToLower()}/logout", async (SignInManager<User> signInManager) =>
             {
                 await signInManager.SignOutAsync();
                 return Results.Ok(new { message = "Logged out successfully." });
             }).RequireAuthorization()
             .WithTags(IDENTITY_TAG);
-
-            appBuilder.MapPost($"{IDENTITY_TAG.ToLower()}/login", async (SignInManager<User> signInManager, UserDto user) =>
-            {
-                //https://stackoverflow.com/questions/73546251/c-sharp-login-function-implemented-using-signinmanager
-                var result = await signInManager.PasswordSignInAsync("bbaa@pl.com", "F@sola123", true, false);
-                return Results.Ok(new { message = "Logged in successfully." });
-            }).WithTags(IDENTITY_TAG);
         }
     }
 }

@@ -3,16 +3,15 @@ using CineMagic.Common.Utils.Extensions;
 using CineMagic.Models.Configurations;
 using MassTransit;
 
-
 namespace CineMagic.Api.Extensions
 {
-    internal static class IServiceCollectionExtensions
+    internal static class WebApplicationBuilderExtensions
     {
-        internal static void AddMassTransit(this IServiceCollection services, IConfiguration configuration)
+        internal static void AddMassTransit(this WebApplicationBuilder builder)
         {
-            var massTransitOptions = configuration.GetConfiguration<MassTransitConfiguration>();
+            var massTransitOptions = builder.Configuration.GetConfiguration<MassTransitConfiguration>();
 
-            services.AddMassTransit(busConfigurator =>
+            builder.Services.AddMassTransit(busConfigurator =>
             {
                 busConfigurator.SetKebabCaseEndpointNameFormatter();
                 busConfigurator

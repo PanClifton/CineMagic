@@ -30,12 +30,12 @@ public class Program
         builder.Services.AddDistributedMemoryCache();
 
         builder.AddIdentityAuthorizaiton();
-
-        builder.Services.AddMassTransit(builder.Configuration);
+        builder.AddMassTransit();
 
         builder.Host.ConfigureContainer<ContainerBuilder>(AutofacContainer.RegisterServices);  
                 
         var app = builder.Build();
+
         app.UseRouting();
         app.UseAuthentication();
         app.UseAuthorization();
@@ -45,6 +45,7 @@ public class Program
         app.UseSwaggerUI();
         app.UseHttpsRedirection();
         app.AddIdentityEndpoints();
+
         app.Run();
     }
 }

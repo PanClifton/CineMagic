@@ -19,6 +19,6 @@ namespace CineMagic.Api.Extensions
                     await context.Response.WriteAsync(JsonConvert.SerializeObject(error));
                 });
             });
-        }      
+        }
     }
 }

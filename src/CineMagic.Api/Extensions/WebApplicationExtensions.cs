@@ -11,9 +11,9 @@ namespace CineMagic.Api.Extensions
         internal static void AddIdentityEndpoints(this WebApplication appBuilder)
         {
 
-            appBuilder.MapPost($"{IDENTITY_TAG.ToLower()}/login", async (SignInManager<AuthUser> signInManager, UserDto user) =>
+            appBuilder.MapPost($"{IDENTITY_TAG.ToLower()}/login", async (SignInManager<AuthUser> signInManager, UserLoginDto user) =>
             {
-                var result = await signInManager.PasswordSignInAsync(user.User, user.Password, true, false);
+                var result = await signInManager.PasswordSignInAsync(user.Email, user.Password, true, false);
                 if (!result.Succeeded)
                 {
                     return Results.BadRequest();

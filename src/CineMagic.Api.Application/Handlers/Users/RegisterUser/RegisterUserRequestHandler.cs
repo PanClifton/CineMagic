@@ -10,12 +10,14 @@ using FluentResults;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
+using System.Data;
 
 namespace CineMagic.Api.Application.Handlers.Users.RegisterUser
 {
     public class RegisterUserRequestHandler : IRequestHandler<RegisterUserRequest, Result<Unit>>
     {
         private readonly ILogger<RegisterUserRequestHandler> _logger;
+
         private readonly IDataRequestDispatcher _dataRequestDispatcher;
         private readonly UserManager<AuthUser> _userManager;
 
@@ -40,13 +42,18 @@ namespace CineMagic.Api.Application.Handlers.Users.RegisterUser
             }
 
             _logger.LogInformation("Creating auth user.");
-            var authUser = new AuthUser() { Email = request.Body.Email, UserName = request.Body.Email };
+            var authUser = new AuthUser()
+            {
+                Email = request.Body.Email,
+                UserName = request.Body.Email,
+            };
+
             var identityResult = await _userManager.CreateAsync(authUser, request.Body.Password);
             if (!identityResult.Succeeded)
             {
                 _logger.LogInformation("Creating auth user failed.");
                 _logger.LogInformation("Deleting system user.");
-                
+
                 await _dataRequestDispatcher.ProcessAsync(new DeleteEntityCommand<UserEntity>(command.UserToCreate.Id), cancellationToken);
                 return Result.Fail("Creating auth user failed.")
                     .WithErrorCode(CinerrorCode.Conflict)

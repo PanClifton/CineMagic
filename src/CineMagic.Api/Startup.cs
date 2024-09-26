@@ -34,8 +34,7 @@ public class Startup
         app.MapControllers().RequireAuthorization();
         app.UseExceptionsHandler();
         app.UseSwagger();
-        app.UseSwaggerUI();
-        app.ApplyIdentityMigrations();
+        app.UseSwaggerUI();   
         app.UseHttpsRedirection();
         app.AddIdentityEndpoints();
     }

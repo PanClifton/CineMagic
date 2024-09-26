@@ -21,14 +21,6 @@ namespace CineMagic.Api.Extensions
                     await context.Response.WriteAsync(JsonConvert.SerializeObject(error));
                 });
             });
-        }
-
-        internal static void ApplyIdentityMigrations(this IApplicationBuilder appBuilder)
-        {
-            using var scope = appBuilder.ApplicationServices.CreateScope();
-            using var conext = scope.ServiceProvider.GetRequiredService<IdentityContext>();
-
-            conext.Database.Migrate();
-        }  
+        }      
     }
 }

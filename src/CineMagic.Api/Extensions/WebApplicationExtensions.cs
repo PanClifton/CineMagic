@@ -10,8 +10,6 @@ namespace CineMagic.Api.Extensions
 
         internal static void AddIdentityEndpoints(this WebApplication appBuilder)
         {
-            // appBuilder.MapGroup(IDENTITY_TAG.ToLower()).MapIdentityApi<User>().WithTags(IDENTITY_TAG);
-
             appBuilder.MapPost($"{IDENTITY_TAG.ToLower()}/logout", async (SignInManager<User> signInManager) =>
             {
                 await signInManager.SignOutAsync();

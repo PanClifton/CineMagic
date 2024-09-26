@@ -25,6 +25,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<ProjectReference Include="..\CineMagic.Common.Utils\CineMagic.Common.Utils.csproj" />
 		<ProjectReference Include="..\CineMagic.Database.Identity\CineMagic.Database.Identity.csproj" />
 	</ItemGroup>
 

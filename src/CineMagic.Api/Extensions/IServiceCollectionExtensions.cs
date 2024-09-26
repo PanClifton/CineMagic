@@ -1,4 +1,5 @@
 ﻿using CineMagic.Api.Application.Consumers;
+using CineMagic.Common.Utils.Extensions;
 using CineMagic.Database.Identity.Configurations;
 using CineMagic.Database.Identity.Context;
 using CineMagic.Database.Identity.Models;

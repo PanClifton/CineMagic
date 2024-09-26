@@ -1,6 +1,8 @@
 using Autofac;
 using CineMagic.Api;
 using Autofac.Extensions.DependencyInjection;
+using CineMagic.Database.Auth.Extensions;
+using CineMagic.Api.Extensions;
 
 public class Program
 {
@@ -19,14 +21,30 @@ public class Program
         {
             builder.Configuration.AddUserSecrets<Program>();
         }
-        
-        builder.Host.ConfigureContainer<ContainerBuilder>(AutofacContainer.RegisterServices);
-        var startup = new Startup(builder.Configuration);
-        startup.ConfigureServices(builder.Services);
+
+        builder.Services.AddControllers();
+        builder.Services.AddEndpointsApiExplorer();
+        builder.Services.AddSwaggerGen();
+
+        builder.Services.AddMemoryCache();
+        builder.Services.AddDistributedMemoryCache();
+
+        builder.AddIdentityAuthorizaiton();
+
+        builder.Services.AddMassTransit(builder.Configuration);
+
+        builder.Host.ConfigureContainer<ContainerBuilder>(AutofacContainer.RegisterServices);  
                 
-        var app = builder.Build();       
-        startup.Configure(app, app.Environment);                
+        var app = builder.Build();
+        app.UseRouting();
+        app.UseAuthentication();
+        app.UseAuthorization();
+        app.MapControllers().RequireAuthorization();
+        app.UseExceptionsHandler();
+        app.UseSwagger();
+        app.UseSwaggerUI();
+        app.UseHttpsRedirection();
+        app.AddIdentityEndpoints();
         app.Run();
     }
-
 }

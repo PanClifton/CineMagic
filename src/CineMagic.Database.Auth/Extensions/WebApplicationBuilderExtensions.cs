@@ -13,7 +13,7 @@ namespace CineMagic.Database.Auth.Extensions
     {
         public static void AddIdentityAuthorizaiton(this WebApplicationBuilder builder)
         {
-            builder.Services.AddIdentityCore<User>()
+            builder.Services.AddIdentityCore<AuthUser>()
                 .AddEntityFrameworkStores<IdentityContext>()
                 .AddApiEndpoints();
 

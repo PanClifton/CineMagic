@@ -25,5 +25,5 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 app.ApplyIdentityMigrations();
 app.MapControllers();
-app.MapGroup("auth").MapIdentityApi<User>().WithTags("Auth");
+app.MapGroup("auth").MapIdentityApi<AuthUser>().WithTags("Auth");
 app.Run();

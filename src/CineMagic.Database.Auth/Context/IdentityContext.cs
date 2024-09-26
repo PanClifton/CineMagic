@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CineMagic.Database.Auth.Context
 {
-    public class IdentityContext : IdentityDbContext<User>
+    public class IdentityContext : IdentityDbContext<AuthUser>
     {
         public IdentityContext(DbContextOptions<IdentityContext> options) : base(options)
         {

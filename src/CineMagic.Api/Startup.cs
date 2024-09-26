@@ -1,13 +1,5 @@
-﻿using CineMagic.Api.Application.Consumers;
-using CineMagic.Api.Extensions;
-using CineMagic.Database.Identity.Configurations;
-using CineMagic.Database.Identity.Context;
-using CineMagic.Database.Identity.Models;
-using CineMagic.Models.Configurations;
+﻿using CineMagic.Api.Extensions;
 using MassTransit;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
-using System.Security.Claims;
 
 namespace CineMagic.Api;
 

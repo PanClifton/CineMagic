@@ -36,13 +36,14 @@ namespace CineMagic.Api.Extensions
         internal static void AddIdentityAuthorizaiton(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddIdentityCore<User>()
-              .AddEntityFrameworkStores<IdentityContext>()
-              .AddApiEndpoints();
+                .AddEntityFrameworkStores<IdentityContext>()
+                .AddApiEndpoints();
 
             services.AddAuthorization();
             services.AddAuthentication(IdentityConstants.ApplicationScheme)
                 .AddCookie(IdentityConstants.ApplicationScheme)
                 .AddBearerToken(IdentityConstants.BearerScheme);
+
             var identityContextConfiguration = configuration.GetConfiguration<IdentityContextConfiguration>();
             services.AddDbContext<IdentityContext>(options =>
             {

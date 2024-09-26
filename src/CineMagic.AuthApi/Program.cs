@@ -1,6 +1,6 @@
 using CineMagic.AuthApi.Extensions;
-using CineMagic.Database.Identity.Extensions;
-using CineMagic.Database.Identity.Models;
+using CineMagic.Database.Auth.Extensions;
+using CineMagic.Database.Auth.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 

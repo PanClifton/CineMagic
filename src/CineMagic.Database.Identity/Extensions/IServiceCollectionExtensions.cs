@@ -1,13 +1,13 @@
-﻿using CineMagic.Database.Identity.Configurations;
-using CineMagic.Database.Identity.Context;
-using CineMagic.Database.Identity.Models;
-using Microsoft.Extensions.Configuration;
+﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using CineMagic.Common.Utils.Extensions;
+using CineMagic.Database.Auth.Configurations;
+using CineMagic.Database.Auth.Context;
+using CineMagic.Database.Auth.Models;
 
-namespace CineMagic.Database.Identity.Extensions
+namespace CineMagic.Database.Auth.Extensions
 {
     public static class IServiceCollectionExtensions
     {

@@ -41,7 +41,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CineMagic.Models.Messaging"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CineMagic.Models", "src\CineMagic.Models\CineMagic.Models.csproj", "{117F713E-E949-489D-8094-2C4C042FD28F}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CineMagic.Database.Identity", "src\CineMagic.Database.Identity\CineMagic.Database.Identity.csproj", "{8A60E7D3-84DC-4FCE-9130-F391ECE65643}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CineMagic.Database.Auth", "src\CineMagic.Database.Identity\CineMagic.Database.Auth.csproj", "{8A60E7D3-84DC-4FCE-9130-F391ECE65643}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMagic.AuthApi", "src\CineMagic.AuthApi\CineMagic.AuthApi.csproj", "{EAC01E49-CBE9-401D-880A-EE2CBC89C50D}"
 EndProject

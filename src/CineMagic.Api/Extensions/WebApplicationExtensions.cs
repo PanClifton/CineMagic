@@ -1,4 +1,4 @@
-﻿using CineMagic.Database.Identity.Models;
+﻿using CineMagic.Database.Auth.Models;
 using CineMagic.Models.DataTransferObjects;
 using Microsoft.AspNetCore.Identity;
 

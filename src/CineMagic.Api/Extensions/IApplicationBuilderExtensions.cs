@@ -1,6 +1,4 @@
-﻿using CineMagic.Database.Identity.Context;
-using Microsoft.EntityFrameworkCore;
-using System.Net;
+﻿using System.Net;
 using CineMagic.Models.Error.Models;
 using Newtonsoft.Json;
 using System.Net.Mime;

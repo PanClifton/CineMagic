@@ -1,8 +1,8 @@
-﻿using CineMagic.Database.Identity.Models;
+﻿using CineMagic.Database.Auth.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace CineMagic.Database.Identity.Context
+namespace CineMagic.Database.Auth.Context
 {
     public class IdentityContext : IdentityDbContext<User>
     {

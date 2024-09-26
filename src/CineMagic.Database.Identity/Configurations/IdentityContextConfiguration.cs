@@ -1,6 +1,6 @@
-﻿namespace CineMagic.Database.Identity.Configurations;
+﻿namespace CineMagic.Database.Auth.Configurations;
 
 public class IdentityContextConfiguration
 {
-    public string ConnectionString { get; init; } = default!;       
+    public string ConnectionString { get; init; } = default!;
 }

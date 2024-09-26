@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace CineMagic.Database.Identity.Models
+namespace CineMagic.Database.Auth.Models
 {
     public class User : IdentityUser
     {

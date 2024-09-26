@@ -1,4 +1,4 @@
-﻿using CineMagic.Database.Identity.Context;
+﻿using CineMagic.Database.Auth.Context;
 using Microsoft.EntityFrameworkCore;
 
 namespace CineMagic.AuthApi.Extensions

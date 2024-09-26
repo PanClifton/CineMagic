@@ -1,5 +1,5 @@
 ﻿using CineMagic.Api.Extensions;
-using CineMagic.Database.Identity.Extensions;
+using CineMagic.Database.Auth.Extensions;
 using MassTransit;
 
 namespace CineMagic.Api;

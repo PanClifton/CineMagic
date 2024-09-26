@@ -27,7 +27,7 @@
   <ItemGroup>
     <ProjectReference Include="..\CineMagic.Api.Application\CineMagic.Api.Application.csproj" />
     <ProjectReference Include="..\CineMagic.Common.Utils\CineMagic.Common.Utils.csproj" />
-    <ProjectReference Include="..\CineMagic.Database.Identity\CineMagic.Database.Identity.csproj" />
+    <ProjectReference Include="..\CineMagic.Database.Identity\CineMagic.Database.Auth.csproj" />
     <ProjectReference Include="..\CineMagic.Database\CineMagic.Database.csproj" />
     <ProjectReference Include="..\CineMagic.Models\CineMagic.Models.csproj" />
   </ItemGroup>

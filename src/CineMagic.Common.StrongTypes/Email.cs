@@ -29,5 +29,10 @@ namespace CineMagic.Common.StrongTypes
         {
             return 1430287 * Value.GetHashCode();
         }
+
+        public override string ToString()
+        {
+            return Value;
+        }
     }
 }

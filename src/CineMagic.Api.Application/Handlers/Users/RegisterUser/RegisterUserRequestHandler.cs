@@ -1,8 +1,14 @@
 ﻿using CineMagic.Common.StrongTypes;
+using CineMagic.Database.Auth.Models;
 using CineMagic.Database.DataAccessLayer;
+using CineMagic.Database.DataAccessLayer.Commands.Entities.DeleteEntity;
 using CineMagic.Database.DataAccessLayer.Commands.Users.CreateUser;
+using CineMagic.Database.Entities;
+using CineMagic.Models.Error;
+using CineMagic.Models.Error.Extensions;
 using FluentResults;
 using MediatR;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 
 namespace CineMagic.Api.Application.Handlers.Users.RegisterUser
@@ -10,26 +16,42 @@ namespace CineMagic.Api.Application.Handlers.Users.RegisterUser
     public class RegisterUserRequestHandler : IRequestHandler<RegisterUserRequest, Result<Unit>>
     {
         private readonly ILogger<RegisterUserRequestHandler> _logger;
-        
         private readonly IDataRequestDispatcher _dataRequestDispatcher;
+        private readonly UserManager<AuthUser> _userManager;
 
-
-        public RegisterUserRequestHandler(ILogger<RegisterUserRequestHandler> logger, IDataRequestDispatcher dataRequestDispatcher)
+        public RegisterUserRequestHandler(ILogger<RegisterUserRequestHandler> logger, IDataRequestDispatcher dataRequestDispatcher, UserManager<AuthUser> userManager)
         {
             _logger = logger;
-            _dataRequestDispatcher = dataRequestDispatcher;        
+            _dataRequestDispatcher = dataRequestDispatcher;
+            _userManager = userManager;
         }
 
         public async Task<Result<Unit>> Handle(RegisterUserRequest request, CancellationToken cancellationToken)
         {
-            _logger.LogInformation("Creating user.");
+            _logger.LogInformation("Creating system user.");
             var email = Email.Create(request.Body.Email);
             var command = CreateUserCommand.Create(request.Body.FirstName, request.Body.LastName, email);
-            var result = await _dataRequestDispatcher.ProcessAsync(command, cancellationToken);
-            if (result.IsFailed)
+
+            var databaseCommandResult = await _dataRequestDispatcher.ProcessAsync(command, cancellationToken);
+            if (databaseCommandResult.IsFailed)
             {
-                return result;
+                _logger.LogInformation("Creating system user failed.");
+                return databaseCommandResult;
             }
+
+            _logger.LogInformation("Creating auth user.");
+            var authUser = new AuthUser() { Email = request.Body.Email, UserName = request.Body.Email };
+
+            var identityResult = await _userManager.CreateAsync(authUser, request.Body.Password);
+            if (!identityResult.Succeeded)
+            {
+                _logger.LogInformation("Creating auth user failed.");
+                _logger.LogInformation("Deleting system user.");
+                var deleteCommand = new DeleteEntityCommand<UserEntity>(command.UserToCreate.Id);
+                await _dataRequestDispatcher.ProcessAsync(deleteCommand, cancellationToken);
+                return Result.Fail("error").WithErrorCode(CinerrorCode.Conflict);
+            }
+
             return Result.Ok(Unit.Value);
         }
     }

@@ -7,8 +7,8 @@ public sealed record DeleteEntityCommand<TEntity> : ICommandRequest where TEntit
 {
     public Guid EntityId { get; }
 
-    public DeleteEntityCommand(Guid movieId)
+    public DeleteEntityCommand(Guid entityId)
     {
-        EntityId = movieId;
+        EntityId = entityId;
     }
 }

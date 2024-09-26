@@ -1,0 +1,6 @@
+@CineMagic.AuthApi_HostAddress = http://localhost:5167
+
+GET {{CineMagic.AuthApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -37,11 +37,13 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CineMagic.Api.Application.T
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CineMagic.Common.StrongTypes", "src\CineMagic.Common.StrongTypes\CineMagic.Common.StrongTypes.csproj", "{AF5407C5-470C-44A1-8AB8-DBA92EE8EAB8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMagic.Models.Messaging", "src\CineMagic.Models.Messaging\CineMagic.Models.Messaging.csproj", "{945BAB10-8041-428F-9045-4F5B3BF53606}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CineMagic.Models.Messaging", "src\CineMagic.Models.Messaging\CineMagic.Models.Messaging.csproj", "{945BAB10-8041-428F-9045-4F5B3BF53606}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMagic.Models", "src\CineMagic.Models\CineMagic.Models.csproj", "{117F713E-E949-489D-8094-2C4C042FD28F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CineMagic.Models", "src\CineMagic.Models\CineMagic.Models.csproj", "{117F713E-E949-489D-8094-2C4C042FD28F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMagic.Database.Identity", "src\CineMagic.Database.Identity\CineMagic.Database.Identity.csproj", "{8A60E7D3-84DC-4FCE-9130-F391ECE65643}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CineMagic.Database.Identity", "src\CineMagic.Database.Identity\CineMagic.Database.Identity.csproj", "{8A60E7D3-84DC-4FCE-9130-F391ECE65643}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMagic.AuthApi", "src\CineMagic.AuthApi\CineMagic.AuthApi.csproj", "{EAC01E49-CBE9-401D-880A-EE2CBC89C50D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -105,6 +107,10 @@ Global
 		{8A60E7D3-84DC-4FCE-9130-F391ECE65643}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8A60E7D3-84DC-4FCE-9130-F391ECE65643}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8A60E7D3-84DC-4FCE-9130-F391ECE65643}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EAC01E49-CBE9-401D-880A-EE2CBC89C50D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EAC01E49-CBE9-401D-880A-EE2CBC89C50D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EAC01E49-CBE9-401D-880A-EE2CBC89C50D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EAC01E49-CBE9-401D-880A-EE2CBC89C50D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -128,6 +134,7 @@ Global
 		{945BAB10-8041-428F-9045-4F5B3BF53606} = {25F36FCE-F633-4F05-8CCE-3439A182208A}
 		{117F713E-E949-489D-8094-2C4C042FD28F} = {25F36FCE-F633-4F05-8CCE-3439A182208A}
 		{8A60E7D3-84DC-4FCE-9130-F391ECE65643} = {1F69ED74-B12A-4815-8CA4-3BA713A146EE}
+		{EAC01E49-CBE9-401D-880A-EE2CBC89C50D} = {D084FBBD-E0FA-46C9-B3E3-F496D99E7FCE}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {6F5EF5D4-C821-4EEE-82B4-46F94C246379}

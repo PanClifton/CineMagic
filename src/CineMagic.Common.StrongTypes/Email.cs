@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections;
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 
 namespace CineMagic.Common.StrongTypes
 {
@@ -20,9 +18,9 @@ namespace CineMagic.Common.StrongTypes
             return new Email(value);
         }
 
-        public bool Equals(Email? x, Email? y)
+        public bool Equals(Email? first, Email? other)
         {
-            return x?.Value == y?.Value;
+            return first?.Value == other?.Value;
         }
 
         public int GetHashCode([DisallowNull] Email obj)

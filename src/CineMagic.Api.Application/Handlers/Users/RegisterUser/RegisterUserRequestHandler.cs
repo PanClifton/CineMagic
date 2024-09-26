@@ -41,15 +41,16 @@ namespace CineMagic.Api.Application.Handlers.Users.RegisterUser
 
             _logger.LogInformation("Creating auth user.");
             var authUser = new AuthUser() { Email = request.Body.Email, UserName = request.Body.Email };
-
             var identityResult = await _userManager.CreateAsync(authUser, request.Body.Password);
             if (!identityResult.Succeeded)
             {
                 _logger.LogInformation("Creating auth user failed.");
                 _logger.LogInformation("Deleting system user.");
-                var deleteCommand = new DeleteEntityCommand<UserEntity>(command.UserToCreate.Id);
-                await _dataRequestDispatcher.ProcessAsync(deleteCommand, cancellationToken);
-                return Result.Fail("error").WithErrorCode(CinerrorCode.Conflict);
+                
+                await _dataRequestDispatcher.ProcessAsync(new DeleteEntityCommand<UserEntity>(command.UserToCreate.Id), cancellationToken);
+                return Result.Fail("Creating auth user failed.")
+                    .WithErrorCode(CinerrorCode.Conflict)
+                    .WithErrors(identityResult.Errors.Select(x => x.Description));
             }
 
             return Result.Ok(Unit.Value);

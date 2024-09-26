@@ -1,0 +1,29 @@
+using CineMagic.AuthApi.Extensions;
+using CineMagic.Database.Auth.Extensions;
+using CineMagic.Database.Auth.Models;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+
+builder.Services.AddControllers();
+// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+builder.AddIdentityAuthorizaiton();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+app.UseAuthorization();
+app.ApplyIdentityMigrations();
+app.MapControllers();
+app.MapGroup("auth").MapIdentityApi<AuthUser>().WithTags("Auth");
+app.Run();

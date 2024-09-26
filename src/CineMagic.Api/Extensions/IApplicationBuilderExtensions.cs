@@ -1,11 +1,11 @@
-﻿using CineMagic.Models.Error.Models;
+﻿using System.Net;
+using CineMagic.Models.Error.Models;
 using Newtonsoft.Json;
-using System.Net;
 using System.Net.Mime;
 
 namespace CineMagic.Api.Extensions
 {
-    public static class ApplicationBuilderExtensions
+    internal static class IApplicationBuilderExtensions
     {
         public static void UseExceptionsHandler(this IApplicationBuilder appBuilder)
         {

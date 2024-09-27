@@ -1,4 +1,5 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
 
 namespace CineMagic.Common.StrongTypes
@@ -20,7 +21,7 @@ namespace CineMagic.Common.StrongTypes
 
         public static Email Create(string value)
         {
-            if(!TryParse(value , out _))
+            if (!TryParse(value, out _))
             {
                 throw new InvalidOperationException("Unable to create email from string.");
             }
@@ -42,6 +43,11 @@ namespace CineMagic.Common.StrongTypes
         {
             return first?.Value == other?.Value;
         }
+
+        public static bool operator ==(Email emailFirst, Email emailSecond) => emailFirst.Value == emailSecond.Value;
+
+        public static bool operator !=(Email emailFirst, Email emailSecond) => emailFirst.Value == emailSecond.Value;
+
 
         public int GetHashCode([DisallowNull] Email obj)
         {

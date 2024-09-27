@@ -12,8 +12,6 @@ namespace CineMagic.Common.StrongTypes
 
         public bool IsEmpty() => Value == string.Empty;
 
-        private Email() { } // Required for EF Core to instantiate the object
-
         private Email(string value)
         {
             Value = value;

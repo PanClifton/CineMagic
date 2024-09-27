@@ -30,7 +30,7 @@ namespace CineMagic.Api.Application.Handlers.Rents.CreateRent
             var currentlyLoggedUserResult = await _userManager.GetCurrentlyLoggedUser();
             if (currentlyLoggedUserResult.IsFailed)
             {
-                return Result.Fail(currentlyLoggedUserResult.Errors);
+                return currentlyLoggedUserResult.ToResult();
             }
 
             _logger.LogInformation("Querying logged user.");
@@ -38,7 +38,7 @@ namespace CineMagic.Api.Application.Handlers.Rents.CreateRent
             var userResult = await _dataRequestDispatcher.ProcessAsync<UserEntity, UserDto>(getUserByEmailQuery, cancellationToken);
             if (userResult.IsFailed)
             {
-                return Result.Fail(userResult.Errors);
+                return userResult.ToResult();
             }
 
             _logger.LogInformation("Creating rent for user.");

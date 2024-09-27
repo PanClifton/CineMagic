@@ -21,8 +21,10 @@ namespace CineMagic.Api.Controllers
             _apiRequestDispatcher = apiRequestDispatcher;
         }
 
-        [AllowAnonymous]
+       
         [HttpPost]
+        [AllowAnonymous]
+        [Route("register")]
         [ProducesResponseType(typeof(void), 200)]
         public async Task<ActionResult> RegisterAsync([FromBody] RegisterUserRequestBody body, CancellationToken cancellationToken)
             => await _apiRequestDispatcher.ProcessAsync(new RegisterUserRequest(body), cancellationToken);

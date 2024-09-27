@@ -103,9 +103,7 @@ namespace CineMagic.Integration.Tests.Database
                 Email = Email.Create("asd@wp.com"),
                 FirstName = "Test",
                 LastName = "Test",
-            };
-
-            var users = await _fixture.DatabaseContext.Users.ToListAsync();
+            };  
 
             await _fixture.DatabaseContext.Users.AddAsync(user);
             await _fixture.DatabaseContext.SaveChangesAsync();

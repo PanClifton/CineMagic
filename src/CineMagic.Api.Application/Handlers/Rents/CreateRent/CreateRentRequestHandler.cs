@@ -1,5 +1,10 @@
 ﻿using CineMagic.Api.Application.Managers;
+using CineMagic.Common.StrongTypes.Extensions;
 using CineMagic.Database.DataAccessLayer;
+using CineMagic.Database.DataAccessLayer.Commands.Rents.CreateRent;
+using CineMagic.Database.DataAccessLayer.Queries.Users.GetUserByEmail;
+using CineMagic.Database.Entities;
+using CineMagic.Models.DataTransferObjects;
 using FluentResults;
 using MediatR;
 using Microsoft.Extensions.Logging;
@@ -21,10 +26,27 @@ namespace CineMagic.Api.Application.Handlers.Rents.CreateRent
 
         public async Task<Result<Unit>> Handle(CreateRentRequest request, CancellationToken cancellationToken)
         {
+            _logger.LogInformation("Getting logged user.");
             var currentlyLoggedUserResult = await _userManager.GetCurrentlyLoggedUser();
             if (currentlyLoggedUserResult.IsFailed)
             {
                 return Result.Fail(currentlyLoggedUserResult.Errors);
+            }
+
+            _logger.LogInformation("Querying logged user.");
+            var getUserByEmailQuery = new GetUserByEmailQuery(currentlyLoggedUserResult.Value.Email.ToEmail());
+            var userResult = await _dataRequestDispatcher.ProcessAsync<UserEntity, UserDto>(getUserByEmailQuery, cancellationToken);
+            if (userResult.IsFailed)
+            {
+                return Result.Fail(userResult.Errors);
+            }
+
+            _logger.LogInformation("Creating rent for user.");
+            var createRentComand = new CreateRentCommand(userResult.Value.Id, request.Body.MoviesToRentIds);
+            var createRentResult = await _dataRequestDispatcher.ProcessAsync(createRentComand, cancellationToken);
+            if (createRentResult.IsFailed)
+            {
+                return createRentResult;
             }
 
             return Result.Ok(Unit.Value);

@@ -25,7 +25,7 @@ namespace CineMagic.Api.Controllers
 
         [HttpPost]
         [ProducesResponseType(typeof(void), 200)]
-        public async Task<ActionResult> RegisterAsync(CancellationToken cancellationToken)
-            => await _apiRequestDispatcher.ProcessAsync(new CreateRentRequest(), cancellationToken);
+        public async Task<ActionResult> RegisterAsync([FromBody] CreateRentRequestBody body, CancellationToken cancellationToken)
+            => await _apiRequestDispatcher.ProcessAsync(new CreateRentRequest(body), cancellationToken);
     }
 }

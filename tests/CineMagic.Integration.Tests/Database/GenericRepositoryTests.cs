@@ -100,13 +100,15 @@ namespace CineMagic.Integration.Tests.Database
         {
             var user = new UserEntity()
             {
-                Email = Email.Create("email@wp.com"),
+                Email = Email.Create("asd@wp.com"),
                 FirstName = "Test",
                 LastName = "Test",
             };
 
             await _fixture.DatabaseContext.Users.AddAsync(user);
-            await _fixture.DatabaseContext.SaveChangesAsync(); ;
+            await _fixture.DatabaseContext.SaveChangesAsync();
+
+            await _fixture.DatabaseContext.Users.Where(x => x.Email.Value == user.Email.Value).ExecuteDeleteAsync();
         }
     }
 }

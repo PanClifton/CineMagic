@@ -2,6 +2,7 @@
 using MediatR.Extensions.Autofac.DependencyInjection.Builder;
 using MediatR.Extensions.Autofac.DependencyInjection;
 using CineMagic.Api.Application.Dispatcher;
+using CineMagic.Api.Application.Behaviors;
 
 namespace CineMagic.Api.Application.Modules
 {
@@ -19,7 +20,9 @@ namespace CineMagic.Api.Application.Modules
 
             builder
                 .RegisterType<ApiRequestDispatcher>()
-                .As<IApiRequestDispatcher>().InstancePerLifetimeScope();         
+                .As<IApiRequestDispatcher>().InstancePerLifetimeScope();
+
+            builder.RegisterGeneric(typeof(LoggingBehavior<,>)).AsImplementedInterfaces();
         }
     }
 }

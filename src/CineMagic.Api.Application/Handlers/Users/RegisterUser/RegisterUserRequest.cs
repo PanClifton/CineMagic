@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using System.ComponentModel.DataAnnotations;
 
 namespace CineMagic.Api.Application.Handlers.Users.RegisterUser;
 
@@ -16,6 +17,8 @@ public record RegisterUserRequestBody
 {
     public string FirstName { get; }
     public string LastName { get; }
+    
+    [EmailAddress]
     public string Email { get; }
     public string Password { get; }
 

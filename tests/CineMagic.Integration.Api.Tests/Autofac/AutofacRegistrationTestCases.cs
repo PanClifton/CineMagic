@@ -4,6 +4,8 @@ using CineMagic.Api.Application.Handlers.Rents.CreateRent;
 using CineMagic.Api.Application.Managers;
 using CineMagic.Api.Application.Validators;
 using CineMagic.Common.Utils.Factory;
+using FluentResults;
+using MediatR;
 using System.Reflection;
 
 namespace CineMagic.Integration.Api.Tests.Autofac
@@ -38,7 +40,7 @@ namespace CineMagic.Integration.Api.Tests.Autofac
             };
         }
 
-        public static TheoryData<Type, Func<IContainer, Type, object>,Type> ApplicationRegistrationsTestData()
+        public static TheoryData<Type, Func<IContainer, Type, object>, Type> ApplicationRegistrationsTestData()
         {
             Func<IContainer, Type, object> resolver = (container, resolvedType) => container.Resolve(resolvedType);
 
@@ -53,6 +55,11 @@ namespace CineMagic.Integration.Api.Tests.Autofac
                   typeof(IFactory<Type, IApiRequestValidator>),
                   resolver,
                   typeof(Factory<Type, IApiRequestValidator>)
+                },
+                {
+                  typeof(IRequestHandler<CreateRentRequest, Result<Unit>>),
+                  resolver,
+                  typeof(CreateRentRequestHandler)
                 }
             };
         }

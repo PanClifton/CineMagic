@@ -1,6 +1,8 @@
 ﻿using Autofac;
+using CineMagic.Api.Application.Managers;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 
 
 namespace CineMagic.Integration.Api.Tests.Autofac
@@ -8,8 +10,11 @@ namespace CineMagic.Integration.Api.Tests.Autofac
     internal class AutofacTestModule : Module
     {
         protected override void Load(ContainerBuilder builder)
-        {          
+        {
 
+            builder.Register(c => Mock.Of<IAuthUserManager>()).As<IAuthUserManager>();// to investigate
+            builder.Register(c => Mock.Of<ILoggerFactory>()).As<ILoggerFactory>();
+            builder.RegisterGeneric(typeof(Logger<>)).As(typeof(ILogger<>)).SingleInstance();
             builder.Register(c => CreateMockedConfiguration()).As<IConfiguration>();
             builder.Register(c => Mock.Of<IHttpContextAccessor>()).As<IHttpContextAccessor>();
         }

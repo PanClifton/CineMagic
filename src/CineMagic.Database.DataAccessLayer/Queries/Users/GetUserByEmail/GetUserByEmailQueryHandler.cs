@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CineMagic.Database.DataAccessLayer.Queries.Users.GetUserByEmail
 {
-    public class GetUserByEmailQueryHandler : IRequestHandler<GetUserByEmailQuery, Result<UserEntity>>
+    public sealed class GetUserByEmailQueryHandler : IRequestHandler<GetUserByEmailQuery, Result<UserEntity>>
     {
         private readonly IRepository<UserEntity> _userRepository;
 

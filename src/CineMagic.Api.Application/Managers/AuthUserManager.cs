@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace CineMagic.Api.Application.Managers
 {
-    internal class AuthUserManager : IAuthUserManager
+    internal sealed class AuthUserManager : IAuthUserManager
     {
         private readonly UserManager<AuthUser> _userManager;
         private readonly IHttpContextAccessor _httpContextAccessor;

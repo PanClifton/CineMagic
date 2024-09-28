@@ -1,4 +1,5 @@
-﻿using MediatR;
+﻿using EnsureThat;
+using MediatR;
 using System.ComponentModel.DataAnnotations;
 
 namespace CineMagic.Api.Application.Handlers.Rents.CreateRent;
@@ -11,6 +12,8 @@ public sealed record CreateRentRequest : IApiRequest<Unit>
 
     public CreateRentRequest(CreateRentRequestBody body)
     {
+        Ensure.Any.IsNotNull(body.RentedTo);
+
         RentedTo = (DateTime)body.RentedTo;
         MoviesToRentIds = body.MoviesToRentIds;
     }

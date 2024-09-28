@@ -49,6 +49,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CineMagic.Database.Auth", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMagic.Common.StrongTypes.Tests", "tests\CineMagic.Common.StrongTypes.Tests\CineMagic.Common.StrongTypes.Tests.csproj", "{4C941767-F969-4DFA-99E2-EC26862479AF}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMagic.Integration.Api.Tests", "tests\CineMagic.Integration.Api.Tests\CineMagic.Integration.Api.Tests.csproj", "{63A4BE78-0DFF-4AB2-BC9F-29084F63D62A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -123,6 +125,10 @@ Global
 		{4C941767-F969-4DFA-99E2-EC26862479AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4C941767-F969-4DFA-99E2-EC26862479AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4C941767-F969-4DFA-99E2-EC26862479AF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{63A4BE78-0DFF-4AB2-BC9F-29084F63D62A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{63A4BE78-0DFF-4AB2-BC9F-29084F63D62A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{63A4BE78-0DFF-4AB2-BC9F-29084F63D62A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{63A4BE78-0DFF-4AB2-BC9F-29084F63D62A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -149,6 +155,7 @@ Global
 		{8191BAAD-5F88-4E93-8424-044408D9CF13} = {1A36D182-F474-48D4-A070-0FFFC012DDEF}
 		{7F65958A-3ADC-4BCA-A3F9-4FF4E0AC5225} = {1F69ED74-B12A-4815-8CA4-3BA713A146EE}
 		{4C941767-F969-4DFA-99E2-EC26862479AF} = {67DA7938-6B0A-48C5-8B40-474DBDF29B1B}
+		{63A4BE78-0DFF-4AB2-BC9F-29084F63D62A} = {67DA7938-6B0A-48C5-8B40-474DBDF29B1B}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {6F5EF5D4-C821-4EEE-82B4-46F94C246379}

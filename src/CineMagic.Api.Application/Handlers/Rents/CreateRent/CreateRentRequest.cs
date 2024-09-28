@@ -1,23 +1,32 @@
 ﻿using MediatR;
+using System.ComponentModel.DataAnnotations;
 
 namespace CineMagic.Api.Application.Handlers.Rents.CreateRent;
 
-public record class CreateRentRequest : IApiRequest<Unit>
-{
-    public CreateRentRequestBody Body { get;}
+public sealed record CreateRentRequest : IApiRequest<Unit>
+{  
+    public DateTime RentedTo { get; }
+  
+    public Guid[] MoviesToRentIds { get; }
 
     public CreateRentRequest(CreateRentRequestBody body)
     {
-        Body = body;
+        RentedTo = (DateTime)body.RentedTo;
+        MoviesToRentIds = body.MoviesToRentIds;
     }
 }
 
-public record CreateRentRequestBody
+public sealed record CreateRentRequestBody
 {
+    [Required]
+    public DateTime? RentedTo { get; }
+
+    [MinLength(1)]
     public Guid[] MoviesToRentIds { get; }
 
-    public CreateRentRequestBody(Guid[] moviesToRentIds)
+    public CreateRentRequestBody(DateTime? rentedTo, Guid[] moviesToRentIds)
     {
-        MoviesToRentIds = moviesToRentIds;
+        RentedTo = rentedTo;
+        MoviesToRentIds = moviesToRentIds;        
     }
 }

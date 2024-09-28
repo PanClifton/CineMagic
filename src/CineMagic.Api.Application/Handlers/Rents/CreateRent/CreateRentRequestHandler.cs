@@ -42,7 +42,7 @@ namespace CineMagic.Api.Application.Handlers.Rents.CreateRent
             }
 
             _logger.LogInformation("Creating rent for user.");
-            var createRentComand = new CreateRentCommand(userResult.Value.Id, request.Body.MoviesToRentIds);
+            var createRentComand = new CreateRentCommand(userResult.Value.Id, request.MoviesToRentIds, request.RentedTo);
             var createRentResult = await _dataRequestDispatcher.ProcessAsync(createRentComand, cancellationToken);
             if (createRentResult.IsFailed)
             {

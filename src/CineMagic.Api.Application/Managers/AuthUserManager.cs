@@ -31,13 +31,14 @@ namespace CineMagic.Api.Application.Managers
             if (user is null)
             {
                 return Result.Fail("Can not extract user from 'HttpContext'")
-                    .WithErrorCode(CinerrorCode.NotFound);
+                        .WithErrorCode(CinerrorCode.NotFound);
             }
+
             var authUser = await _userManager.GetUserAsync(user);
             if (authUser is null)
             {
                 return Result.Fail("Can not extract auth user by ClaimPrincipal")
-                    .WithErrorCode(CinerrorCode.NotFound);
+                        .WithErrorCode(CinerrorCode.NotFound);
             }
 
             return Result.Ok(authUser);

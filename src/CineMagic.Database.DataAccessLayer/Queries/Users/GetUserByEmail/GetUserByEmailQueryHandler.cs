@@ -21,14 +21,14 @@ namespace CineMagic.Database.DataAccessLayer.Queries.Users.GetUserByEmail
         public async Task<Result<UserEntity>> Handle(GetUserByEmailQuery request, CancellationToken cancellationToken)
         {
             var user = await _userRepository
-                              .Where(m => m.Email.Value == request.Email.Value)                          
+                              .Where(m => m.Email.Value == request.Email.Value)
                               .FirstOrDefaultAsync();
 
             if (user is null)
             {
                 return Result.Fail("User not found.")
                              .WithErrorCode(CinerrorCode.NotFound);
-            }         
+            }
 
             return Result.Ok(user);
         }

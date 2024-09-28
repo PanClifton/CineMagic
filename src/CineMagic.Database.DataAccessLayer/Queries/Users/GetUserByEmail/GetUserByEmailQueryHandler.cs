@@ -21,7 +21,7 @@ namespace CineMagic.Database.DataAccessLayer.Queries.Users.GetUserByEmail
         public async Task<Result<UserEntity>> Handle(GetUserByEmailQuery request, CancellationToken cancellationToken)
         {
             var user = await _userRepository
-                              .Where(m => m.Email.Value == request.Email.Value)
+                              .Where(u => u.Email.Value == request.Email.Value)
                               .FirstOrDefaultAsync();
 
             if (user is null)

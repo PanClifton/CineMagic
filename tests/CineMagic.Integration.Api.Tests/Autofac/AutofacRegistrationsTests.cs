@@ -1,5 +1,7 @@
 ﻿using Autofac;
+using Autofac.Core;
 using CineMagic.Api.Application.Handlers.Rents.CreateRent;
+using CineMagic.Api.Application.Managers;
 using CineMagic.Api.Application.Validators;
 using CineMagic.Common.StrongTypes;
 using CineMagic.Common.Utils.Factory;
@@ -46,9 +48,40 @@ namespace CineMagic.Integration.Api.Tests.Autofac
         {
             // Arrange + act
             var resolvedObject = resolver(_fixture.Container, resolvedType);
-
+            _fixture.Container.IsRegistered(typeof(IAuthUserManager));
             // Assert
             Assert.IsType(expectedType, resolvedObject);
+        }
+
+        [Fact]
+        public void Test()
+        {
+            var result = _fixture.Container.IsRegistered(typeof(IAuthUserManager));
+            var resultTwo = _fixture.Container.ComponentRegistry.Registrations.SelectMany(x => x.Services);
+
+            if (_fixture.Container.ComponentRegistry.TryGetRegistration(
+                    new TypedService(typeof(IAuthUserManager)), out var registration))
+            {
+                // Get the concrete type (implementation) for the IAuthUserManager service
+                var concreteType = registration.Activator.LimitType;
+
+                // Assert or check if the type is the expected one
+                Console.WriteLine($"Concrete type: {concreteType.FullName}");
+                // Add assertions if needed
+                Assert.NotNull(concreteType);
+            }
+
+            //var service = new TypedService(typeof(IAuthUserManager));
+            //var re = _fixture.Container.ResolveOptionalService(service);
+
+            //if (re != null)
+            //{
+            //    // Get the concrete type of the implementation
+            //    var concreteType = componentRegistration.Activator.LimitType;
+            //    Console.WriteLine($"Concrete type: {concreteType.FullName}");
+            //    // Add assertions if needed
+            //    Assert.NotNull(concreteType);
+            //}
         }
     }
 }

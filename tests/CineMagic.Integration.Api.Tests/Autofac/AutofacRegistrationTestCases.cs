@@ -1,4 +1,5 @@
 ﻿using Autofac;
+using Autofac.Core;
 using CineMagic.Api.Application.Dispatcher;
 using CineMagic.Api.Application.Handlers.Rents.CreateRent;
 using CineMagic.Api.Application.Managers;
@@ -42,7 +43,7 @@ namespace CineMagic.Integration.Api.Tests.Autofac
 
         public static TheoryData<Type, Func<IContainer, Type, object>, Type> ApplicationRegistrationsTestData()
         {
-            Func<IContainer, Type, object> resolver = (container, resolvedType) => container.Resolve(resolvedType);
+            Func<IContainer, Type, object> resolver = ResolverOne;
 
             return new TheoryData<Type, Func<IContainer, Type, object>, Type>()
             {
@@ -63,5 +64,25 @@ namespace CineMagic.Integration.Api.Tests.Autofac
                 }
             };
         }
+
+        private static Func<IContainer, Type, object> ResolverOne =>    
+             (container, resolvedType) => container.Resolve(resolvedType);
+        
+
+        private static Func<IContainer, Type, object> Resolver()
+        {
+            return (container, resolvedType) =>
+            {
+                if (container.ComponentRegistry.TryGetRegistration(
+                     new TypedService(resolvedType), out var registration))
+                {
+                    return registration.Activator.LimitType;
+                }
+
+                return new NotRegisteredInstance();
+            };
+        }
+
+        private class NotRegisteredInstance { };
     }
 }

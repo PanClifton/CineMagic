@@ -1,17 +1,21 @@
 ﻿using Autofac;
 using Autofac.Builder;
 using CineMagic.Api;
+using CineMagic.Api.Application.Validators;
+using CineMagic.Common.Utils.Factory;
 using Microsoft.Extensions.Hosting;
 
 namespace CineMagic.Integration.Api.Tests.Autofac
 {
     public class AutofacRegistrationsTestFixture
     {
-        public  IContainer Container { get; }
+        public IFactory<Type, IApiRequestValidator> RequestValidatorFactory;
+        public IContainer Container { get; }
 
-        public AutofacRegistrationsTestFixture() 
+        public AutofacRegistrationsTestFixture()
         {
             Container = GetContainer();
+            RequestValidatorFactory = Container.Resolve<IFactory<Type, IApiRequestValidator>>();
         }
 
         private static IContainer GetContainer()

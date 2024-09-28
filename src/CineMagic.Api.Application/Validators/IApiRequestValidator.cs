@@ -3,7 +3,7 @@ using MediatR;
 
 namespace CineMagic.Api.Application.Validators
 {
-    internal interface IApiRequestValidator
+    public interface IApiRequestValidator
     {
         Task<Result<Unit>> ValidateAsync(IApiValidatableRequest apiValidatableRequest, CancellationToken cancellationToken);
     }

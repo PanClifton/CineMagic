@@ -17,7 +17,7 @@ namespace CineMagic.Integration.Api.Tests.Autofac
         }
 
         [Theory]
-        [MemberData(nameof(ApiValidatableRequestTestData), MemberType = typeof(AutofacRegistrationsTests))]
+        [MemberData(nameof(AutofacRegistrationTestCases.ApiValidatableRequestTestData), MemberType = typeof(AutofacRegistrationTestCases))]
         public void ValidatatorsShouldBeRegisteredForAllValitatableRequests(Type type)
         {
             // act
@@ -27,20 +27,28 @@ namespace CineMagic.Integration.Api.Tests.Autofac
             act.Should().NotThrow<InvalidOperationException>();
         }
 
-        public static TheoryData<Type> ApiValidatableRequestTestData()
+
+        [Theory]
+        [MemberData(nameof(AutofacRegistrationTestCases.ValidatorRegistrationTestData), MemberType = typeof(AutofacRegistrationTestCases))]
+        public void ValidatatorsShouldBeRegisteredForGivenValitatableRequests(Type requestType, Type registeredValidatorType)
         {
-            var assembly = Assembly.Load("CineMagic.Api.Application");         
+            // act
+            var registeredValiadtor = _fixture.RequestValidatorFactory.Build(requestType);
 
-            var theoryData = new TheoryData<Type>();
+            // assert
+            registeredValiadtor.GetType().Should().Be(registeredValidatorType);
+        }
 
-            foreach (var type in assembly.GetTypes()
-                                            .Where(t => typeof(IApiValidatableRequest)
-                                            .IsAssignableFrom(t) && t.IsClass && !t.IsAbstract))
-            {
-                theoryData.Add(type);
-            }
+        [Theory]
+        [MemberData(nameof(AutofacRegistrationTestCases.ApplicationRegistrationsTestData), MemberType = typeof(AutofacRegistrationTestCases))]
+        public void Processor_RegisterServices_RegistersRequiredComponent(Type resolvedType,
+        Func<IContainer, Type, object> resolver, Type expectedType)
+        {
+            // Arrange + act
+            var resolvedObject = resolver(_fixture.Container, resolvedType);
 
-            return theoryData;
+            // Assert
+            Assert.IsType(expectedType, resolvedObject);
         }
     }
 }

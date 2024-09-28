@@ -1,4 +1,5 @@
 ﻿using Autofac;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 
 
@@ -7,8 +8,10 @@ namespace CineMagic.Integration.Api.Tests.Autofac
     internal class AutofacTestModule : Module
     {
         protected override void Load(ContainerBuilder builder)
-        {
+        {          
+
             builder.Register(c => CreateMockedConfiguration()).As<IConfiguration>();
+            builder.Register(c => Mock.Of<IHttpContextAccessor>()).As<IHttpContextAccessor>();
         }
 
         private static IConfiguration CreateMockedConfiguration()

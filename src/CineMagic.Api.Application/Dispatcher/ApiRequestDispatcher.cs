@@ -20,16 +20,13 @@ namespace CineMagic.Api.Application.Dispatcher
 
         public async Task<ActionResult> ProcessAsync<Response>(IApiRequest<Response> request, CancellationToken cancellationToken)
         {
-            var validationResult = await ValidateAsync(request, cancellationToken);
-            
+            var validationResult = await ValidateAsync(request, cancellationToken);            
             if (validationResult.IsFailed)
             {
                 return validationResult.ToActionResult();
-            }
+            }         
 
-            var result = await _mediator.Send(request, cancellationToken);
-
-            return result.ToActionResult();
+            return (await _mediator.Send(request, cancellationToken)).ToActionResult();
         }
 
         private async Task<Result<Unit>> ValidateAsync<Response>(IApiRequest<Response> request, CancellationToken cancellationToken)
@@ -38,9 +35,10 @@ namespace CineMagic.Api.Application.Dispatcher
             {
                 return Result.Ok();
             }
-
-            var validator = _validationFactory.Build(request.GetType());
-            return await validator.ValidateAsync(apiValidatableRequest, cancellationToken);
+                        
+            return await _validationFactory
+                            .Build(request.GetType())
+                            .ValidateAsync(apiValidatableRequest, cancellationToken);
         }
     }
 }

@@ -43,6 +43,9 @@ namespace CineMagic.Database.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("char(36)");
 
+                    b.Property<int>("AgeRating")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)");
 
@@ -77,6 +80,9 @@ namespace CineMagic.Database.Migrations
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsOpen")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<DateTime>("LastUpdatedAt")
                         .HasColumnType("datetime(6)");
@@ -133,6 +139,9 @@ namespace CineMagic.Database.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<DateTime>("DateOfBirth")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<string>("FirstName")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -167,7 +176,7 @@ namespace CineMagic.Database.Migrations
             modelBuilder.Entity("CineMagic.Database.Entities.RentEntity", b =>
                 {
                     b.HasOne("CineMagic.Database.Entities.UserEntity", "RentedBy")
-                        .WithMany()
+                        .WithMany("Rents")
                         .HasForeignKey("RentedById")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -235,6 +244,11 @@ namespace CineMagic.Database.Migrations
             modelBuilder.Entity("CineMagic.Database.Entities.RentEntity", b =>
                 {
                     b.Navigation("RentedItems");
+                });
+
+            modelBuilder.Entity("CineMagic.Database.Entities.UserEntity", b =>
+                {
+                    b.Navigation("Rents");
                 });
 #pragma warning restore 612, 618
         }

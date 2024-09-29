@@ -43,23 +43,21 @@ namespace CineMagic.Integration.Api.Tests.Autofac
 
         public static TheoryData<Type, Func<IContainer, Type, object>, Type> ApplicationRegistrationsTestData()
         {
-            Func<IContainer, Type, object> resolver = ResolverOne;
-
             return new TheoryData<Type, Func<IContainer, Type, object>, Type>()
             {
                 {
                   typeof(IApiRequestDispatcher),
-                  resolver,
+                  Resolve(),
                   typeof(ApiRequestDispatcher)
                 },
                 {
                   typeof(IFactory<Type, IApiRequestValidator>),
-                  resolver,
+                  Resolve(),
                   typeof(Factory<Type, IApiRequestValidator>)
                 },
                 {
                   typeof(IRequestHandler<CreateRentRequest, Result<Unit>>),
-                  resolver,
+                  Resolve(),
                   typeof(CreateRentRequestHandler)
                 },
                 {
@@ -70,32 +68,11 @@ namespace CineMagic.Integration.Api.Tests.Autofac
             };
         }
 
-        private static Func<IContainer, Type, object> ResolverOne =>    
+        private static Func<IContainer, Type, object> Resolve() =>
              (container, typeToResolve) => container.Resolve(typeToResolve);
 
-        private static Func<IContainer, Type, object> ResolveNamed<T>(string name) where T : notnull
-        {
-            return (container, resolvedType) =>
-            {
-                return container.ResolveNamed<T>(name);
-            };
-        }
+        private static Func<IContainer, Type, object> ResolveNamed<T>(string name) where T : notnull =>
+            (container, typeToResolve) => container.ResolveNamed<T>(name);
 
-
-        private static Func<IContainer, Type, object> Resolver()
-        {
-            return (container, resolvedType) =>
-            {
-                if (container.ComponentRegistry.TryGetRegistration(
-                     new TypedService(resolvedType), out var registration))
-                {
-                    return registration.Activator.LimitType;
-                }
-
-                return new NotRegisteredInstance();
-            };
-        }
-
-        private class NotRegisteredInstance { };
     }
 }

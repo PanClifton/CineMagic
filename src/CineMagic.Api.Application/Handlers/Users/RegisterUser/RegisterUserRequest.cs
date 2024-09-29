@@ -17,16 +17,17 @@ public record RegisterUserRequestBody
 {
     public string FirstName { get; }
     public string LastName { get; }
-    
+    public DateTime DateOfBirth { get; }
     [EmailAddress]
     public string Email { get; }
     public string Password { get; }
 
-    public RegisterUserRequestBody(string firstName, string lastName, string email, string password)
+    public RegisterUserRequestBody(string firstName, string lastName, DateTime dateOfBirth, string email, string password)
     {
         FirstName = firstName;
         LastName = lastName;
+        DateOfBirth = dateOfBirth;
         Email = email;
-        Password = password;
+        Password = password;      
     }
 }

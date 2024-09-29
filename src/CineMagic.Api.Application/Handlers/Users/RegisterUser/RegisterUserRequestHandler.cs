@@ -33,7 +33,7 @@ namespace CineMagic.Api.Application.Handlers.Users.RegisterUser
         {
             _logger.LogInformation("Creating system user.");
             var email = Email.Create(request.Body.Email);
-            var command = CreateUserCommand.Create(request.Body.FirstName, request.Body.LastName, email);
+            var command = CreateUserCommand.Create(request.Body.FirstName, request.Body.LastName, request.Body.DateOfBirth, email);
 
             var databaseCommandResult = await _dataRequestDispatcher.ProcessAsync(command, cancellationToken);
             if (databaseCommandResult.IsFailed)

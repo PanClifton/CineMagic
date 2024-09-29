@@ -61,13 +61,26 @@ namespace CineMagic.Integration.Api.Tests.Autofac
                   typeof(IRequestHandler<CreateRentRequest, Result<Unit>>),
                   resolver,
                   typeof(CreateRentRequestHandler)
+                },
+                {
+                  typeof(IApiRequestValidator),
+                  ResolveNamed<IApiRequestValidator>(nameof(CreateRentRequestValidator)),
+                  typeof(CreateRentRequestValidator)
                 }
             };
         }
 
         private static Func<IContainer, Type, object> ResolverOne =>    
-             (container, resolvedType) => container.Resolve(resolvedType);
-        
+             (container, typeToResolve) => container.Resolve(typeToResolve);
+
+        private static Func<IContainer, Type, object> ResolveNamed<T>(string name) where T : notnull
+        {
+            return (container, resolvedType) =>
+            {
+                return container.ResolveNamed<T>(name);
+            };
+        }
+
 
         private static Func<IContainer, Type, object> Resolver()
         {

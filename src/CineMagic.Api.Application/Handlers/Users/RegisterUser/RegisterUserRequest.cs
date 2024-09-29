@@ -5,6 +5,7 @@ namespace CineMagic.Api.Application.Handlers.Users.RegisterUser;
 
 public record RegisterUserRequest : IApiRequest<Unit>
 {
+    // todo remove body
     public RegisterUserRequestBody Body { get; }
 
     public RegisterUserRequest(RegisterUserRequestBody body)

@@ -1,5 +1,4 @@
-﻿using CineMagic.Database.DataAccessLayer.Queries.Movie.GetMovieById;
-using CineMagic.Database.Entities;
+﻿using CineMagic.Database.Entities;
 using CineMagic.Database.Repository;
 using CineMagic.Models.Error;
 using CineMagic.Models.Error.Extensions;

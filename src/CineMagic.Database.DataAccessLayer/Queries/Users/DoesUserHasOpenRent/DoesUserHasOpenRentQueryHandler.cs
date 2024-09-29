@@ -18,9 +18,9 @@ namespace CineMagic.Database.DataAccessLayer.Queries.Users.DoesUserHasOpenRent
         public async Task<Result<bool>> Handle(DoesUserHasOpenRentQuery request, CancellationToken cancellationToken)
         {
             var user = await _userRepository
-                                    .Where(u => u.Id == request.UserId && 
+                                    .Where(u => u.Email.Value == request.Email.Value && 
                                            u.Rents.Any(r => r.IsOpen))
-                                    .FirstOrDefaultAsync();
+                                    .FirstOrDefaultAsync(cancellationToken);
 
             if (user is null)
             {

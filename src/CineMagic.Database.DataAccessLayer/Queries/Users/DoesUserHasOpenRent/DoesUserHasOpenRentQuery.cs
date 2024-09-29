@@ -1,8 +1,8 @@
-﻿using CineMagic.Database.DataAccessLayer.Requests;
-using CineMagic.Database.Entities;
+﻿using CineMagic.Common.StrongTypes;
+using CineMagic.Database.DataAccessLayer.Requests;
 using FluentResults;
 
 namespace CineMagic.Database.DataAccessLayer.Queries.Users.DoesUserHasOpenRent;
 
-public record DoesUserHasOpenRentQuery(Guid UserId)  : IQueryRequest<Result<bool>>;
+public record DoesUserHasOpenRentQuery(Email Email)  : IQueryRequest<Result<bool>>;
 

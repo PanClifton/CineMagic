@@ -1,6 +1,7 @@
 ﻿using CineMagic.Api.Application.Managers;
 using CineMagic.Database.DataAccessLayer;
 using CineMagic.Database.DataAccessLayer.Commands.Rents.CreateRent;
+using CineMagic.Database.DataAccessLayer.Queries.Movie.GetAgeRestrictedMovies;
 using CineMagic.Database.DataAccessLayer.Queries.Users.DoesUserHasOpenRent;
 using CineMagic.Models.Error;
 using CineMagic.Models.Error.Extensions;
@@ -37,6 +38,13 @@ namespace CineMagic.Api.Application.Handlers.Rents.CreateRent
             {
                 return Result.Fail("User has open rent already")
                              .WithErrorCode(CinerrorCode.Conflict);
+            }
+
+            var restrictedMovies = new GetAgeRestrictedMoviesQuery(currentlyLoggedUserResult.Value.DateOfBirth.GetAge(), request.MoviesToRentIds);
+            var restrictedMoviesResult = await _dataRequestDispatcher.ProcessAsync(restrictedMovies, cancellationToken);
+            if (restrictedMoviesResult.IsFailed)
+            {
+                return currentlyLoggedUserResult.ToResult();
             }
 
             _logger.LogInformation("Creating rent for user.");

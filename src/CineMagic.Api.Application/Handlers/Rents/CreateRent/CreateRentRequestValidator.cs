@@ -1,9 +1,9 @@
-﻿using CineMagic.Api.Application.Extensions;
-using CineMagic.Api.Application.Managers;
+﻿using CineMagic.Api.Application.Managers;
 using CineMagic.Api.Application.Validators;
-using CineMagic.Common.StrongTypes.Extensions;
 using CineMagic.Database.DataAccessLayer;
 using CineMagic.Database.DataAccessLayer.Queries.Users.DoesUserHasOpenRent;
+using CineMagic.Models.Error;
+using CineMagic.Models.Error.Extensions;
 using FluentResults;
 using MediatR;
 using Microsoft.Extensions.Logging;
@@ -29,7 +29,13 @@ namespace CineMagic.Api.Application.Handlers.Rents.CreateRent
             var createRentRequest = (CreateRentRequest)apiValidatableRequest;
 
             var loggedUser = await _userManager.GetCurrentlyLoggedUser();
-            var doesUserHasOpenRentQueryResult = await _dataRequestDispatcher.ProcessAsync(new DoesUserHasOpenRentQuery(loggedUser.Value.Email.ToEmail()), cancellationToken);
+            var doesUserHasOpenRentQueryResult = await _dataRequestDispatcher.ProcessAsync(new DoesUserHasOpenRentQuery(loggedUser.Value.Email), cancellationToken);
+
+            if (doesUserHasOpenRentQueryResult.Value)
+            {
+                return Result.Fail("User has open rent already")
+                             .WithErrorCode(CinerrorCode.Conflict);
+            }
 
             return Result.Ok(Unit.Value);
         }

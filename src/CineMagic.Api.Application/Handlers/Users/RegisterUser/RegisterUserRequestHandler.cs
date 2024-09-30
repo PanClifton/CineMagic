@@ -1,5 +1,6 @@
 ﻿using CineMagic.Api.Application.Managers;
 using CineMagic.Common.StrongTypes;
+using CineMagic.Common.StrongTypes.Extensions;
 using CineMagic.Database.Auth.Models;
 using CineMagic.Database.DataAccessLayer;
 using CineMagic.Database.DataAccessLayer.Commands.Entities.DeleteEntity;
@@ -32,8 +33,8 @@ namespace CineMagic.Api.Application.Handlers.Users.RegisterUser
         public async Task<Result<Unit>> Handle(RegisterUserRequest request, CancellationToken cancellationToken)
         {
             _logger.LogInformation("Creating system user.");
-            var email = Email.Create(request.Body.Email);
-            var command = CreateUserCommand.Create(request.Body.FirstName, request.Body.LastName, request.Body.DateOfBirth, email);
+    
+            var command = CreateUserCommand.Create(request.Body.FirstName, request.Body.LastName, request.Body.DateOfBirth, request.Body.Email.ToEmail());
 
             var databaseCommandResult = await _dataRequestDispatcher.ProcessAsync(command, cancellationToken);
             if (databaseCommandResult.IsFailed)

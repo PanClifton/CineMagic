@@ -2,9 +2,12 @@
 using CineMagic.Common.StrongTypes.Extensions;
 using CineMagic.Database.DataAccessLayer;
 using CineMagic.Database.DataAccessLayer.Commands.Rents.CreateRent;
+using CineMagic.Database.DataAccessLayer.Queries.Users.DoesUserHasOpenRent;
 using CineMagic.Database.DataAccessLayer.Queries.Users.GetUserByEmail;
 using CineMagic.Database.Entities;
 using CineMagic.Models.DataTransferObjects;
+using CineMagic.Models.Error;
+using CineMagic.Models.Error.Extensions;
 using FluentResults;
 using MediatR;
 using Microsoft.Extensions.Logging;
@@ -33,16 +36,15 @@ namespace CineMagic.Api.Application.Handlers.Rents.CreateRent
                 return currentlyLoggedUserResult.ToResult();
             }
 
-            _logger.LogInformation("Querying logged user.");
-            var getUserByEmailQuery = new GetUserByEmailQuery(currentlyLoggedUserResult.Value.Email.ToEmail());
-            var userResult = await _dataRequestDispatcher.ProcessAsync<UserEntity, UserDto>(getUserByEmailQuery, cancellationToken);
-            if (userResult.IsFailed)
+            var doesUserHasOpenRentQueryResult = await _dataRequestDispatcher.ProcessAsync(new DoesUserHasOpenRentQuery(currentlyLoggedUserResult.Value.Email), cancellationToken);
+            if (doesUserHasOpenRentQueryResult.Value)
             {
-                return userResult.ToResult();
+                return Result.Fail("User has open rent already")
+                             .WithErrorCode(CinerrorCode.Conflict);
             }
 
             _logger.LogInformation("Creating rent for user.");
-            var createRentComand = new CreateRentCommand(userResult.Value.Id, request.MoviesToRentIds, request.RentedTo);
+            var createRentComand = new CreateRentCommand(currentlyLoggedUserResult.Value.Id, request.MoviesToRentIds, request.RentedTo);
             var createRentResult = await _dataRequestDispatcher.ProcessAsync(createRentComand, cancellationToken);
             if (createRentResult.IsFailed)
             {

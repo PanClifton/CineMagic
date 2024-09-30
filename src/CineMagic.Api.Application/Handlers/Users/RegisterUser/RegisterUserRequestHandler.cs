@@ -31,7 +31,7 @@ namespace CineMagic.Api.Application.Handlers.Users.RegisterUser
         {
             _logger.LogInformation("Creating system user.");
     
-            var command = CreateUserCommand.Create(request.Body.FirstName, request.Body.LastName, request.Body.DateOfBirth, request.Body.Email);
+            var command = CreateUserCommand.Create(request.FirstName, request.LastName, request.DateOfBirth, request.Email);
 
             var databaseCommandResult = await _dataRequestDispatcher.ProcessAsync(command, cancellationToken);
             if (databaseCommandResult.IsFailed)
@@ -43,11 +43,11 @@ namespace CineMagic.Api.Application.Handlers.Users.RegisterUser
             _logger.LogInformation("Creating auth user.");
             var authUser = new AuthUser()
             {
-                Email = request.Body.Email,
-                UserName = request.Body.Email,
+                Email = request.Email.ToString(),
+                UserName = request.Email.ToString(),
             };
 
-            var identityResult = await _userManager.CreateAsync(authUser, request.Body.Password);
+            var identityResult = await _userManager.CreateAsync(authUser, request.Password);
             if (!identityResult.Value.Succeeded)
             {
                 _logger.LogInformation("Creating auth user failed.");

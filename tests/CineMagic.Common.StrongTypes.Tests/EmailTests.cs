@@ -11,7 +11,7 @@ namespace CineMagic.Common.StrongTypes.Tests
         public void Create_WhenCalled_ShouldCreate(string email)
         {
             // arrange
-            var result = Email.Create(email);
+            var result = Email.CreateNew(email);
 
             // assert
             result.Value.Should().Be(email);
@@ -29,13 +29,13 @@ namespace CineMagic.Common.StrongTypes.Tests
             return new TheoryData<Email, Email, bool>()
             {
                 {
-                    Email.Create("bc@wp.pl"),
-                    Email.Create("bc@wp.pl"),
+                    Email.CreateNew("bc@wp.pl"),
+                    Email.CreateNew("bc@wp.pl"),
                     true
                 },
                 {
-                    Email.Create("bc@wp.pl"),
-                    Email.Create("b_c@wp.pl"),
+                    Email.CreateNew("bc@wp.pl"),
+                    Email.CreateNew("b_c@wp.pl"),
                     false
                 },
             };

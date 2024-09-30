@@ -1,11 +1,7 @@
 ﻿using CineMagic.Api.Application.Managers;
-using CineMagic.Common.StrongTypes.Extensions;
 using CineMagic.Database.DataAccessLayer;
 using CineMagic.Database.DataAccessLayer.Commands.Rents.CreateRent;
 using CineMagic.Database.DataAccessLayer.Queries.Users.DoesUserHasOpenRent;
-using CineMagic.Database.DataAccessLayer.Queries.Users.GetUserByEmail;
-using CineMagic.Database.Entities;
-using CineMagic.Models.DataTransferObjects;
 using CineMagic.Models.Error;
 using CineMagic.Models.Error.Extensions;
 using FluentResults;

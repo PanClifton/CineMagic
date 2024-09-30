@@ -1,5 +1,4 @@
-﻿using CineMagic.Common.StrongTypes.Extensions;
-using CineMagic.Database.Auth.Models;
+﻿using CineMagic.Database.Auth.Models;
 using CineMagic.Database.DataAccessLayer;
 using CineMagic.Database.DataAccessLayer.Queries.Users.GetUserByEmail;
 using CineMagic.Database.Entities;
@@ -58,7 +57,7 @@ namespace CineMagic.Api.Application.Managers
                         .WithErrorCode(CinerrorCode.NotFound);
             }
 
-            var getUserByEmailQuery = new GetUserByEmailQuery(authUser.Email.ToEmail());
+            var getUserByEmailQuery = new GetUserByEmailQuery(authUser.Email);
             var userResult = await _dataRequestDispatcher.ProcessAsync<UserEntity, UserDto>(getUserByEmailQuery, CancellationToken.None);
             _httpContext.Items[CACHED_USER_KEY] = userResult.Value;
             return userResult;

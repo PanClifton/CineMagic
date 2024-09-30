@@ -100,7 +100,7 @@ namespace CineMagic.Integration.Tests.Database
         {
             var user = new UserEntity()
             {
-                Email = Email.Create("asd@wp.com"),
+                Email = Email.CreateNew("asd@wp.com"),
                 FirstName = "Test",
                 LastName = "Test",
             };

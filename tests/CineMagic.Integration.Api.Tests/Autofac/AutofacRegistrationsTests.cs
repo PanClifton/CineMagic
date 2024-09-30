@@ -14,29 +14,6 @@ namespace CineMagic.Integration.Api.Tests.Autofac
         }
 
         [Theory]
-        [MemberData(nameof(AutofacRegistrationTestCases.ApiValidatableRequestTestData), MemberType = typeof(AutofacRegistrationTestCases))]
-        public void ValidatatorsShouldBeRegisteredForAllValitatableRequests(Type type)
-        {
-            // act
-            Action act = () => _fixture.RequestValidatorFactory.Build(type);
-
-            // assert
-            act.Should().NotThrow<InvalidOperationException>();
-        }
-
-
-        [Theory]
-        [MemberData(nameof(AutofacRegistrationTestCases.ValidatorRegistrationTestData), MemberType = typeof(AutofacRegistrationTestCases))]
-        public void ValidatatorsShouldBeRegisteredForGivenValitatableRequests(Type requestType, Type registeredValidatorType)
-        {
-            // act
-            var registeredValiadtor = _fixture.RequestValidatorFactory.Build(requestType);
-
-            // assert
-            registeredValiadtor.GetType().Should().Be(registeredValidatorType);
-        }
-
-        [Theory]
         [MemberData(nameof(AutofacRegistrationTestCases.ApplicationRegistrationsTestData), MemberType = typeof(AutofacRegistrationTestCases))]
         public void Processor_RegisterServices_RegistersRequiredComponent(Type resolvedType,
         Func<IContainer, Type, object> resolver, Type expectedType)

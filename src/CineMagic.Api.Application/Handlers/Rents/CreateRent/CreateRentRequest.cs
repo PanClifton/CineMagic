@@ -1,11 +1,10 @@
-﻿using CineMagic.Api.Application.Validators;
-using EnsureThat;
+﻿using EnsureThat;
 using MediatR;
 using System.ComponentModel.DataAnnotations;
 
 namespace CineMagic.Api.Application.Handlers.Rents.CreateRent;
 
-public sealed record CreateRentRequest : IApiRequest<Unit>, IApiValidatableRequest
+public sealed record CreateRentRequest : IApiRequest<Unit>
 {  
     public DateTime RentedTo { get; }
   

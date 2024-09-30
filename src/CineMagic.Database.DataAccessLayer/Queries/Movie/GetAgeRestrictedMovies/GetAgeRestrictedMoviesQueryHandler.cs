@@ -19,7 +19,7 @@ namespace CineMagic.Database.DataAccessLayer.Queries.Movie.GetAgeRestrictedMovie
         {
             var movies = await _movieRepository
                      .Where(m => request.MovieIds.Contains(m.Id) &&
-                                 m.AgeRating < request.AgeToCheck)                    
+                                 m.AgeRating > request.AgeToCheck)                    
                      .ToListAsync(cancellationToken);
 
             return Result.Ok(movies.AsEnumerable());

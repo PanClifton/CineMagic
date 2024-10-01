@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Concurrent;
 
 namespace CineMagic.Common.Utils.Factory
 {
@@ -12,10 +7,7 @@ namespace CineMagic.Common.Utils.Factory
         where TKey : notnull
     {
         private readonly IDictionary<TKey, TValue> _registeredEntities;
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="Factory{TKey, TValue}"/> class.
-        /// </summary>
+              
         public Factory()
         {
             _registeredEntities = new ConcurrentDictionary<TKey, TValue>();

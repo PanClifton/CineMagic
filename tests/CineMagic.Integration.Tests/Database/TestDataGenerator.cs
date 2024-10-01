@@ -9,75 +9,37 @@ namespace CineMagic.Integration.Tests.Database
         public TestDataGenerator(DatabaseIntegrationTestFixture fixture)
         {
             _fixture = fixture;
-        }
+        }      
 
         [Fact]
-        public async Task SeedAsync()
+        public async Task SeedMoviesAsync()
         {
-            //await _fixture.DatabaseContext.Genres.AddRangeAsync(Genres);
+            await _fixture.DatabaseContext.Genres.AddRangeAsync(Genres);
+            await _fixture.DatabaseContext.SaveChangesAsync();
+
             var comedy = _fixture.DatabaseContext.Genres.First(x => x.Id == Comedy.Id);
             var darkFantasy = _fixture.DatabaseContext.Genres.First(x => x.Id == DarkFantasy.Id);
             var cyberPunk = _fixture.DatabaseContext.Genres.First(x => x.Id == CyberPunk.Id);
 
             var tankGirl = CreateMovie(Guid.Parse("8ad95abf-e644-4551-8bdd-d6b138927070"), "Tank Girl", 18, "1995", cyberPunk);
-            var matrix = CreateMovie( Guid.Parse("02c83a0a-e214-437c-bf38-116cad6235ef"), "Matrix", 18, "1999", cyberPunk);
-            var beetlejuice = CreateMovie(Guid.Parse("1334055e-9fd2-4f63-aa64-ac5ecc9ba1de"), "Beetlejuice", 18, "!995", darkFantasy, comedy);
-
+            var matrix = CreateMovie(Guid.Parse("02c83a0a-e214-437c-bf38-116cad6235ef"), "Matrix", 18, "1999", cyberPunk);
+            var beetlejuice = CreateMovie(Guid.Parse("1334055e-9fd2-4f63-aa64-ac5ecc9ba1de"), "Beetlejuice", 18, "1995", darkFantasy, comedy);
 
             await _fixture.DatabaseContext.Movies.AddRangeAsync(tankGirl, matrix, beetlejuice);
             await _fixture.DatabaseContext.SaveChangesAsync();
         }
 
-        private static IEnumerable<MovieEntity> Movies => new List<MovieEntity>()
+        private MovieEntity CreateMovie(Guid id, string title, int ageRating, string year, params GenreEntity[] genres) => new()
         {
-            Beetlejuice,
-            TankGirl,
-            Matrix
+            Id = id,
+            AgeRating = ageRating,
+            Title = title,
+            Description = "some descr",
+            Year = year,
+            Genres = [.. genres]
         };
 
-        private MovieEntity CreateMovie(Guid  id, string title, int ageRating, string year, params GenreEntity[] genres) => new ()
-            {
-                Id = id,
-                AgeRating = ageRating,
-                Title = title,
-                Description = "some descr",
-                Year = year,
-                Genres = genres.ToList()
-        };
-
-    private static MovieEntity Beetlejuice =>
-            new()
-            {
-                Id = Guid.Parse("7f58d5d8-d9cc-4ac7-9bce-1f0341601a61"),
-                AgeRating = 13,
-                Title = "Beetlejuice",
-                Description = "some descr",
-                Year = "1988"                       
-            };
-
-
-
-        private static MovieEntity TankGirl =>
-            new()
-            {
-                Id = Guid.Parse("8ad95abf-e644-4551-8bdd-d6b138927070"),
-                AgeRating = 18,
-                Title = "Tank Grl",
-                Description = "some descr",
-                Year = "1995",
-                Genres = new List<GenreEntity>() { CyberPunk }
-            };
-
-        private static MovieEntity Matrix =>
-          new()
-          {
-              Id = Guid.Parse("9b7204c7-cb2b-4a2c-b724-1687b4df85c3"),
-              AgeRating = 18,
-              Title = "Matrix",
-              Description = "some descr",
-              Year = "1999",
-          };
-
+      
         private static IEnumerable<GenreEntity> Genres => new List<GenreEntity>()
         {
             SciFi,

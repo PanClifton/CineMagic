@@ -17,26 +17,26 @@ namespace CineMagic.Common.StrongTypes.Tests
             result.Value.Should().Be(email);
         }
         [Theory]
-        [MemberData(nameof(EqualsTestData), MemberType = typeof(EmailTests))]
+        [MemberData(nameof(EqualTestData), MemberType = typeof(EmailTests))]
         public void Equal_WhenCalled_ShouldReturnExpected(Email first, Email second, bool expectedResult)
         {
             // assert
             (first == second).Should().Be(expectedResult);
         }
 
-        public static TheoryData<Email, Email, bool> EqualsTestData()
+        public static TheoryData<Email, Email, bool> EqualTestData()
         {
             return new TheoryData<Email, Email, bool>()
             {
                 {
-                    Email.CreateNew("bc@wp.pl"),
-                    Email.CreateNew("bc@wp.pl"),
+                   "bc@wp.pl",
+                   "bc@wp.pl",
                     true
                 },
                 {
-                    Email.CreateNew("bc@wp.pl"),
-                    Email.CreateNew("b_c@wp.pl"),
-                    false
+                   "bc@wp.pl",
+                   "b_c@wp.pl",
+                   false
                 },
             };
         }

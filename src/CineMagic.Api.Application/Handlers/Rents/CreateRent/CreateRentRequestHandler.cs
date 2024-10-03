@@ -44,10 +44,10 @@ namespace CineMagic.Api.Application.Handlers.Rents.CreateRent
             }
 
             _logger.LogInformation("Checking movies age restrictions.");
-            var restrictedMoviesResult = await CheckRestrictedMovies(request, currentlyLoggedUserResult, cancellationToken);
-            if (restrictedMoviesResult.IsFailed)
+            var ageRestrictedMoviesResult = await CheckAgeRestrictedMoviesAsync(request, currentlyLoggedUserResult, cancellationToken);
+            if (ageRestrictedMoviesResult.IsFailed)
             {
-                return restrictedMoviesResult.ToResult();
+                return ageRestrictedMoviesResult.ToResult();
             }
 
             _logger.LogInformation("Creating rent for user.");
@@ -61,7 +61,7 @@ namespace CineMagic.Api.Application.Handlers.Rents.CreateRent
             return Result.Ok(Unit.Value);
         }
 
-        private async Task<Result<IEnumerable<MovieEntity>>> CheckRestrictedMovies(CreateRentRequest request, Result<UserDto> currentlyLoggedUserResult, CancellationToken cancellationToken)
+        private async Task<Result<IEnumerable<MovieEntity>>> CheckAgeRestrictedMoviesAsync(CreateRentRequest request, Result<UserDto> currentlyLoggedUserResult, CancellationToken cancellationToken)
         {
             var restrictedMovies = new GetAgeRestrictedMoviesQuery(currentlyLoggedUserResult.Value.DateOfBirth.GetAge(), request.MoviesToRentIds);
             var restrictedMoviesResult = await _dataRequestDispatcher.ProcessAsync(restrictedMovies, cancellationToken);

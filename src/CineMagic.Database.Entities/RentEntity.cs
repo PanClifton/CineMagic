@@ -2,7 +2,7 @@
 {
     public class RentEntity : TimestampEntity
     {
-        public UserEntity RentedBy { get; set; } = null!;
+        public UserEntity RentedBy { get; set; } = default!;
 
         public DateTime RentedOn { get; set; }
         

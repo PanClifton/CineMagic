@@ -2,7 +2,7 @@
 {
     public record RentDto : DataTransferObject
     {
-        public UserDto RentedBy { get; } = null!;
+        public UserDto RentedBy { get; } = default!;
 
         public DateTime RentedOn { get;  }
 

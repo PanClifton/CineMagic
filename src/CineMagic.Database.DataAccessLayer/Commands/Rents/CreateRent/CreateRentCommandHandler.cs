@@ -44,6 +44,7 @@ namespace CineMagic.Database.DataAccessLayer.Commands.Rents.CreateRent
 
             var rent = new RentEntity()
             {
+                IsOpen = true,
                 RentedBy = user,
                 RentedOn = DateTime.UtcNow,
                 RentedTo = request.RentedTo,

@@ -1,5 +1,4 @@
 ﻿using CineMagic.Api.Application.Managers;
-using CineMagic.Common.StrongTypes;
 using CineMagic.Database.Auth.Models;
 using CineMagic.Database.DataAccessLayer;
 using CineMagic.Database.DataAccessLayer.Commands.Entities.DeleteEntity;
@@ -9,7 +8,6 @@ using CineMagic.Models.Error;
 using CineMagic.Models.Error.Extensions;
 using FluentResults;
 using MediatR;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 using System.Data;
 
@@ -32,8 +30,8 @@ namespace CineMagic.Api.Application.Handlers.Users.RegisterUser
         public async Task<Result<Unit>> Handle(RegisterUserRequest request, CancellationToken cancellationToken)
         {
             _logger.LogInformation("Creating system user.");
-            var email = Email.Create(request.Body.Email);
-            var command = CreateUserCommand.Create(request.Body.FirstName, request.Body.LastName, email);
+    
+            var command = CreateUserCommand.Create(request.FirstName, request.LastName, request.DateOfBirth, request.Email);
 
             var databaseCommandResult = await _dataRequestDispatcher.ProcessAsync(command, cancellationToken);
             if (databaseCommandResult.IsFailed)
@@ -45,11 +43,11 @@ namespace CineMagic.Api.Application.Handlers.Users.RegisterUser
             _logger.LogInformation("Creating auth user.");
             var authUser = new AuthUser()
             {
-                Email = request.Body.Email,
-                UserName = request.Body.Email,
+                Email = request.Email.ToString(),
+                UserName = request.Email.ToString(),
             };
 
-            var identityResult = await _userManager.CreateAsync(authUser, request.Body.Password);
+            var identityResult = await _userManager.CreateAsync(authUser, request.Password);
             if (!identityResult.Value.Succeeded)
             {
                 _logger.LogInformation("Creating auth user failed.");

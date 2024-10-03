@@ -6,6 +6,7 @@ public sealed record MovieDto : DataTransferObject
     public string Description { get; }
     public string Year { get; }
     public int Rating { get; }
+    public int AgeRating { get; set; }
     public IEnumerable<GenreDto> Genres { get; } = Enumerable.Empty<GenreDto>();
 
     public MovieDto(Guid id, string title, string description, string year, int rating) : base(id)
@@ -16,8 +17,9 @@ public sealed record MovieDto : DataTransferObject
         Rating = rating;
     }
 
-    public MovieDto(Guid id, string title, string description, string year, int rating, IEnumerable<GenreDto> genres) : this(id, title, description, year, rating)
+    public MovieDto(Guid id, string title, string description, string year, int rating, IEnumerable<GenreDto> genres, int ageRating) : this(id, title, description, year, rating)
     { 
         Genres = genres;
+        AgeRating = ageRating;
     }
 }

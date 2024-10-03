@@ -13,7 +13,7 @@ namespace CineMagic.Database.Interceptors
         private readonly IPublishEndpoint _endpoint;
         private readonly ILogger<SaveChangesOnTimestampInterceptor> _logger;
         private readonly List<EntityInfo> _entityInfos = new List<EntityInfo>();
-       
+
         public SaveChangesOnCachableInterceptor(IPublishEndpoint endpoint, ILogger<SaveChangesOnTimestampInterceptor> logger)
         {
             _endpoint = endpoint;
@@ -43,8 +43,8 @@ namespace CineMagic.Database.Interceptors
             _entityInfos.AddRange(cachableEntries);
 
             return await base.SavingChangesAsync(eventData, result, cancellationToken);
-        }      
-      
+        }
+
         public override async ValueTask<int> SavedChangesAsync(
             SaveChangesCompletedEventData eventData,
             int result,
@@ -53,15 +53,15 @@ namespace CineMagic.Database.Interceptors
             if (eventData.Context is null)
             {
                 return await base.SavedChangesAsync(eventData, result, cancellationToken);
-            }        
-                        
+            }
+
             foreach (var entityInfo in _entityInfos)
             {
                 _logger.LogDebug($"Publising event {entityInfo.EntityName}.{entityInfo.EntityState} ...");
                 await _endpoint.PublishCachableEntityUpdateMessage(entityInfo);
             }
 
-            return await base.SavedChangesAsync(eventData, result, cancellationToken); ;
-        }      
+            return await base.SavedChangesAsync(eventData, result, cancellationToken);
+        }
     }
 }

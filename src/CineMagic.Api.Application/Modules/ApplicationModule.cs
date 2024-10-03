@@ -4,6 +4,8 @@ using MediatR.Extensions.Autofac.DependencyInjection;
 using CineMagic.Api.Application.Dispatcher;
 using CineMagic.Api.Application.Behaviors;
 using CineMagic.Api.Application.Managers;
+using CineMagic.Common.Utils.Factory;
+using CineMagic.Api.Application.Handlers.Rents.CreateRent;
 
 namespace CineMagic.Api.Application.Modules
 {
@@ -26,7 +28,7 @@ namespace CineMagic.Api.Application.Modules
             builder
                 .RegisterType<AuthUserManager>()
                 .As<IAuthUserManager>();
-            builder.RegisterGeneric(typeof(LoggingBehavior<,>)).AsImplementedInterfaces();
+            builder.RegisterGeneric(typeof(LoggingBehavior<,>)).AsImplementedInterfaces();            
         }
     }
 }

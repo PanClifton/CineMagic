@@ -15,9 +15,7 @@ namespace CineMagic.Api.Application.Dispatcher
 
         public async Task<ActionResult> ProcessAsync<Response>(IApiRequest<Response> request, CancellationToken cancellationToken)
         {
-            var result =  await _mediator.Send(request, cancellationToken);
-
-            return result.ToActionResult();
+            return (await _mediator.Send(request, cancellationToken)).ToActionResult();
         }
     }
 }

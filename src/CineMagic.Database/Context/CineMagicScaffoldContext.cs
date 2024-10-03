@@ -37,6 +37,10 @@ namespace CineMagic.Database.Context
                     email.Property(e => e.Value).HasColumnName("Email");
                     email.Property(e => e.Value).IsRequired();
                     email.HasIndex(e => e.Value).IsUnique();
+                }).OwnsOne(u => u.DateOfBirth, email =>
+                {
+                    email.Property(e => e.Value).HasColumnName("DateOfBirth");
+                    email.Property(e => e.Value).IsRequired();                  
                 });
 
             modelBuilder.Entity<GenreEntity>().HasIndex(e => e.Genre).IsUnique();

@@ -45,5 +45,10 @@ namespace CineMagic.Database.DataAccessLayer
         {
            return await _mediator.Send(request, cancellationToken); 
         }
+
+        public async Task<Result<TResult>> ProcessAsync<TResult>(IQueryRequest<Result<TResult>> request, CancellationToken cancellationToken)
+        {
+           return await _mediator.Send(request, cancellationToken);
+        }
     }
 }

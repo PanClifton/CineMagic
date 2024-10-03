@@ -17,7 +17,7 @@ namespace CineMagic.Common.StrongTypes
             Value = value;
         }
 
-        public static Email Create(string value)
+        public static Email CreateNew(string value)
         {
             if (!TryParse(value, out _))
             {
@@ -46,6 +46,12 @@ namespace CineMagic.Common.StrongTypes
 
         public static bool operator !=(Email emailFirst, Email emailSecond) => emailFirst.Value == emailSecond.Value;
 
+        public static implicit operator Email(string? value)
+        {
+            ArgumentNullException.ThrowIfNull(value);
+
+            return new(value);
+        }
 
         public int GetHashCode([DisallowNull] Email obj)
         {

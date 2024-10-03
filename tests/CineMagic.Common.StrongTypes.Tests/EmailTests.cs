@@ -11,32 +11,32 @@ namespace CineMagic.Common.StrongTypes.Tests
         public void Create_WhenCalled_ShouldCreate(string email)
         {
             // arrange
-            var result = Email.Create(email);
+            var result = Email.CreateNew(email);
 
             // assert
             result.Value.Should().Be(email);
         }
         [Theory]
-        [MemberData(nameof(EqualsTestData), MemberType = typeof(EmailTests))]
+        [MemberData(nameof(EqualTestData), MemberType = typeof(EmailTests))]
         public void Equal_WhenCalled_ShouldReturnExpected(Email first, Email second, bool expectedResult)
         {
             // assert
             (first == second).Should().Be(expectedResult);
         }
 
-        public static TheoryData<Email, Email, bool> EqualsTestData()
+        public static TheoryData<Email, Email, bool> EqualTestData()
         {
             return new TheoryData<Email, Email, bool>()
             {
                 {
-                    Email.Create("bc@wp.pl"),
-                    Email.Create("bc@wp.pl"),
+                   "bc@wp.pl",
+                   "bc@wp.pl",
                     true
                 },
                 {
-                    Email.Create("bc@wp.pl"),
-                    Email.Create("b_c@wp.pl"),
-                    false
+                   "bc@wp.pl",
+                   "b_c@wp.pl",
+                   false
                 },
             };
         }

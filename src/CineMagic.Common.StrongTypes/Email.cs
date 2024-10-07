@@ -44,7 +44,7 @@ namespace CineMagic.Common.StrongTypes
 
         public static bool operator ==(Email emailFirst, Email emailSecond) => emailFirst.Value == emailSecond.Value;
 
-        public static bool operator !=(Email emailFirst, Email emailSecond) => emailFirst.Value == emailSecond.Value;
+        public static bool operator !=(Email emailFirst, Email emailSecond) => emailFirst.Value != emailSecond.Value;
 
         public static implicit operator Email(string? value)
         {

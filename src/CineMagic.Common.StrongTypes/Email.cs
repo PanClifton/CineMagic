@@ -62,5 +62,5 @@ namespace CineMagic.Common.StrongTypes
         {
             return Value;
         }
-    }
+    } 
 }

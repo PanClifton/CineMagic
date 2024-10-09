@@ -17,7 +17,6 @@ namespace CineMagic.Common.StrongTypes.Tests
             result.Value.Should().Be(email);
         }
 
-
         [Theory]
         [InlineData("bc@wp.pl", "bc@wp.pl", true)]
         [InlineData("bc@wp.pl", "b_c@wp.pl", false)]
